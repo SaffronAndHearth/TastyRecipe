@@ -7,7 +7,7 @@
     <title>Saffron &amp; Hearth – Modern Desi &amp; Global Kitchen Recipes</title>
     <meta
       name="description"
-      content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
+      content="Fast, kitchen-tested recipes spanning 15-minute meals, curries and mains, street food and sides, and drinks and desserts with interactive serving scaling."
     />
     <link rel="canonical" id="canonical-link" href="" />
     <meta property="og:type" content="website" />
@@ -16,14 +16,14 @@
     <meta property="og:title" content="Saffron & Hearth – Modern Desi & Global Kitchen Recipes" />
     <meta
       property="og:description"
-      content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
+      content="Fast, kitchen-tested recipes spanning 15-minute meals, curries and mains, street food and sides, and drinks and desserts with interactive serving scaling."
     />
     <meta property="og:image" content="https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Saffron & Hearth – Modern Desi & Global Kitchen Recipes" />
     <meta
       name="twitter:description"
-      content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
+      content="Fast, kitchen-tested recipes spanning 15-minute meals, curries and mains, street food and sides, and drinks and desserts with interactive serving scaling."
     />
     <meta name="twitter:image" content="https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" />
 
@@ -41,7 +41,7 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Saffron & Hearth",
-        "description": "Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks."
+        "description": "Fast, kitchen-tested recipes spanning 15-minute meals, curries and mains, street food and sides, and drinks and desserts."
       }
     </script>
 
@@ -1604,12 +1604,10 @@
         <div class="container">
           <div class="category-bar" role="tablist" aria-label="Recipe categories" id="category-bar">
             <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
-            <button type="button" class="cat-btn" role="tab" data-category="Trending 2026" aria-pressed="false">Trending 2026</button>
             <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
-            <button type="button" class="cat-btn" role="tab" data-category="Desi Classics" aria-pressed="false">Desi Classics</button>
-            <button type="button" class="cat-btn" role="tab" data-category="Street Food" aria-pressed="false">Street Food</button>
+            <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
+            <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
             <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
-            <button type="button" class="cat-btn" role="tab" data-category="Global Comfort" aria-pressed="false">Global Comfort</button>
           </div>
         </div>
       </div>
@@ -1713,18 +1711,16 @@
           <div>
             <h3 class="footer-heading">Categories</h3>
             <ul class="footer-links">
-              <li><button type="button" class="footer-link-btn" data-jump-category="Trending 2026">Trending 2026</button></li>
               <li><button type="button" class="footer-link-btn" data-jump-category="15-Minute Meals">15-Minute Meals</button></li>
-              <li><button type="button" class="footer-link-btn" data-jump-category="Desi Classics">Desi Classics</button></li>
-              <li><button type="button" class="footer-link-btn" data-jump-category="Street Food">Street Food</button></li>
+              <li><button type="button" class="footer-link-btn" data-jump-category="Curries & Mains">Curries &amp; Mains</button></li>
+              <li><button type="button" class="footer-link-btn" data-jump-category="Street Food & Sides">Street Food &amp; Sides</button></li>
               <li><button type="button" class="footer-link-btn" data-jump-category="Drinks & Desserts">Drinks &amp; Desserts</button></li>
-              <li><button type="button" class="footer-link-btn" data-jump-category="Global Comfort">Global Comfort</button></li>
               <li><a href="recipes/index.html" class="footer-link-btn">All 60 Recipe Guides (A–Z)</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading">New &amp; Global Comfort</h3>
+            <h3 class="footer-heading">Latest Recipes</h3>
             <ul class="footer-links">
               <li><a href="recipes/15-minute-creamy-garlic-parmesan-pasta.html" class="footer-link-btn">15-Minute Creamy Garlic Parmesan Pasta</a></li>
               <li><a href="recipes/crispy-korean-fried-chicken-bites.html" class="footer-link-btn">Crispy Korean Fried Chicken Bites</a></li>
@@ -2036,7 +2032,7 @@
           name: "Saffron & Hearth",
           url: window.location.origin + window.location.pathname,
           description:
-            "Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks."
+            "Fast, kitchen-tested recipes spanning 15-minute meals, curries and mains, street food and sides, and drinks and desserts."
         };
         dom.jsonLdScript.textContent = JSON.stringify(schema, null, 2);
       }
@@ -2324,9 +2320,7 @@
        * ===================================================================
        */
       function normalizeCategoryName(name) {
-        const val = String(name || "").trim();
-        if (val === "Quick 15-Min" || val === "15-Minute Meals") return "15-Minute Meals";
-        return val;
+        return String(name || "").trim();
       }
 
       function getFilteredRecipes() {
@@ -2367,8 +2361,7 @@
 
       function renderHero() {
         const featured = RECIPES.find((r) => r.featured) || RECIPES[0];
-        const showHero =
-          !state.searchQuery.trim() && (state.activeCategory === "All" || state.activeCategory === "Trending 2026");
+        const showHero = !state.searchQuery.trim() && state.activeCategory === "All";
 
         dom.heroSection.hidden = !showHero;
         if (!showHero || !featured) return;
@@ -2380,7 +2373,7 @@
             ${renderDishVisual(featured, false)}
           </div>
           <div class="hero-content">
-            <span class="kicker-line">Trending Now &middot; ${escapeHtml(featured.category)}</span>
+            <span class="kicker-line">Featured &middot; ${escapeHtml(featured.category)}</span>
             <h1 class="hero-title">${escapeHtml(featured.title)}</h1>
             <p class="hero-desc">${escapeHtml(getRecipeSummary(featured))}</p>
             <div class="meta-row">
@@ -2439,6 +2432,8 @@
                 role="button"
                 aria-label="Open recipe: ${escapeHtml(recipe.title)}"
                 data-open-recipe="${escapeHtml(recipe.slug)}"
+                data-category="${escapeHtml(recipe.category)}"
+                data-categories="${escapeHtml((Array.isArray(recipe.categories) ? recipe.categories : [recipe.category]).join("|"))}"
               >
                 <div class="card-media">
                   ${renderDishVisual(recipe, true)}
@@ -2716,13 +2711,14 @@
             </p>
             <h3>How We Test Every Recipe</h3>
             <p>
-              Every dish in our collection—from charcoal-finished Desi classics to 15-minute weeknight noodles—is tested in standard home kitchens using widely available cookware. Measurements are written cleanly so our serving size adjuster scales accurately from 1x to 3x.
+              Every dish in our collection—from slow-simmered curries and mains to 15-minute weeknight noodles—is tested in standard home kitchens using widely available cookware. Measurements are written cleanly so our serving size adjuster scales accurately from 1x to 3x.
             </p>
             <h3>What We Publish</h3>
             <ul>
-              <li><strong>Desi Classics:</strong> Traditional South Asian karahis, kebabs, and chutneys balanced for modern schedules.</li>
               <li><strong>15-Minute Meals:</strong> High-impact pantry sauces, noodles, pasta, and skillet dishes ready faster than delivery.</li>
-              <li><strong>Global Comfort &amp; Street Food:</strong> Cozy skillets, sliders, smash burgers, and night-market staples adapted for home pans.</li>
+              <li><strong>Curries &amp; Mains:</strong> Charcoal karahis, slow-simmered stews, and hearty dinner mains balanced for home kitchens.</li>
+              <li><strong>Street Food &amp; Sides:</strong> Crispy handhelds, smash burgers, sliders, chaats, and crowd-pleasing sides.</li>
+              <li><strong>Drinks &amp; Desserts:</strong> Spiced teas, chilled drinks, and quick or comforting desserts.</li>
             </ul>
           `
         },

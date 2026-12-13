@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
     <title>All 60 Recipe Guides (A–Z) – Saffron &amp; Hearth</title>
-    <meta name="description" content="Browse all 60 kitchen-tested Desi classics, global comfort dishes, 15-minute meals, street food, and drinks on Saffron & Hearth." />
+    <meta name="description" content="Browse all 60 kitchen-tested 15-minute meals, curries & mains, street food & sides, and drinks & desserts on Saffron & Hearth." />
     <link rel="canonical" id="canonical-link" href="https://zainbro00.github.io/TastyRecipe/recipes/index.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saffron & Hearth" />
@@ -13,120 +13,188 @@
     <meta property="og:description" content="Browse all 60 kitchen-tested recipes with serving scaling and step-by-step cooking guides." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
       h1, h2 { font-family: "Fraunces", serif; }
       .top-link { display: inline-block; margin-bottom: 16px; color: #b84314; font-weight: 600; text-decoration: none; }
-      .cat-section { margin-top: 28px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
-      .cat-section h2 { margin: 0 0 12px; font-size: 1.35rem; color: #1c1917; }
-      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .dir-header-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .dir-count { font-size: 0.92rem; font-weight: 600; color: #b84314; }
+      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+      .cat-btn { appearance: none; border: 1px solid #e4ddd0; background: #fff; color: #44403c; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+      .cat-btn:hover { border-color: #b84314; color: #b84314; }
+      .cat-btn[aria-pressed="true"] { background: #b84314; border-color: #b84314; color: #fff; }
+      .cat-section { margin-top: 22px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
+      .cat-section[hidden] { display: none; }
+      .cat-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .cat-section h2 { margin: 0; font-size: 1.35rem; color: #1c1917; }
+      .section-badge { font-size: 0.78rem; font-weight: 600; color: #78716c; }
+      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 10px; }
       @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); column-gap: 24px; } }
+      li[hidden] { display: none; }
       a { color: #1c1917; text-decoration: none; }
       a:hover { color: #b84314; text-decoration: underline; }
       .meta { color: #78716c; font-size: 0.82rem; }
+      .cat-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.72rem; font-weight: 600; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; vertical-align: middle; }
     </style>
   </head>
   <body>
     <main class="wrap">
       <a class="top-link" href="../index.html">&larr; Back to Saffron &amp; Hearth Home</a>
-      <h1>All 60 Kitchen-Tested Recipe Guides</h1>
+      <div class="dir-header-row">
+        <h1>All 60 Kitchen-Tested Recipe Guides</h1>
+        <span class="dir-count" id="dir-count">60 recipes</span>
+      </div>
       <p>Direct search-indexed cooking guides with 1x–3x serving scalers and step-by-step instructions.</p>
-      <section class="cat-section">
-        <h2>Desi Classics</h2>
+      <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
+        <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
+      </div>
+      <section class="cat-section" data-section-category="15-Minute Meals">
+        <div class="cat-section-head">
+          <h2>15-Minute Meals</h2>
+          <span class="section-badge">15 recipes</span>
+        </div>
         <ul>
-          <li><a href="smoky-charcoal-butter-chicken-karahi.html"><strong>Smoky Charcoal Butter Chicken Karahi</strong></a> <span class="meta">(20 min prep &middot; 25 min cook)</span></li>
-          <li><a href="lahori-chargha-spiced-crispy-chicken-skewers.html"><strong>Lahori Chargha-Spiced Crispy Chicken Skewers</strong></a> <span class="meta">(15 min prep &middot; 18 min cook)</span></li>
-          <li><a href="hyderabadi-dum-chicken-biryani.html"><strong>Hyderabadi Dum Chicken Biryani</strong></a> <span class="meta">(30 min prep &middot; 45 min cook)</span></li>
-          <li><a href="charred-garlic-butter-paneer-masala.html"><strong>Charred Garlic Butter Paneer Masala</strong></a> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-          <li><a href="slow-simmered-beef-nihari.html"><strong>Slow-Simmered Beef Nihari with Ginger &amp; Lemon</strong></a> <span class="meta">(20 min prep &middot; 120 min cook)</span></li>
-          <li><a href="creamy-black-dal-makhani.html"><strong>Creamy Black Dal Makhani</strong></a> <span class="meta">(15 min prep &middot; 45 min cook)</span></li>
-          <li><a href="peshawari-charsi-mutton-karahi.html"><strong>Peshawari Charsi Mutton Karahi</strong></a> <span class="meta">(10 min prep &middot; 45 min cook)</span></li>
-          <li><a href="smoky-aloo-gobhi-toasted-cumin.html"><strong>Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</strong></a> <span class="meta">(15 min prep &middot; 22 min cook)</span></li>
-          <li><a href="kashmiri-rogan-josh-lamb-curry.html"><strong>Kashmiri Rogan Josh Lamb Curry</strong></a> <span class="meta">(15 min prep &middot; 75 min cook)</span></li>
-          <li><a href="palak-paneer-charred-garlic-tadka.html"><strong>Palak Paneer with Charred Garlic Tadka</strong></a> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-          <li><a href="lahori-chana-masala-pickled-onions.html"><strong>Lahori Chana Masala with Pickled Red Onions</strong></a> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
-          <li><a href="seekh-kebab-skillet-bake-mint-raita.html"><strong>Seekh Kebab Skillet Bake with Mint Raita</strong></a> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li><a href="saffron-mutton-yakhni-pulao.html"><strong>Saffron Mutton Yakhni Pulao</strong></a> <span class="meta">(20 min prep &middot; 60 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-chili-crisp-smash-parathas.html"><strong>Crispy Chili-Crisp Smash Parathas with Jammy Egg</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-garlic-chili-oil-hand-cut-noodles.html"><strong>15-Minute Garlic Chili Oil Hand-Cut Noodles</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-crispy-hot-honey-halloumi-bowls.html"><strong>15-Minute Crispy Hot-Honey Halloumi Rice Bowls</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="10-minute-garlic-tadka-masoor-dal.html"><strong>10-Minute Garlic Tadka Masoor Dal</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(2 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-ginger-scallion-chicken-lettuce-cups.html"><strong>15-Minute Ginger-Scallion Chicken Lettuce Cups</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="12-minute-creamy-gochujang-butter-udon.html"><strong>12-Minute Creamy Gochujang &amp; Butter Udon</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(3 min prep &middot; 9 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="15-minute-crispy-masala-egg-bhurji-toast.html"><strong>15-Minute Crispy Masala Egg Bhurji Toast</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="15-minute-lemon-herb-tandoori-shrimp.html"><strong>15-Minute Lemon Herb Tandoori Shrimp Skillet</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(7 min prep &middot; 6 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="10-minute-whipped-feta-red-pepper-flatbread.html"><strong>10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-chili-crisp-cucumber-tofu-salad.html"><strong>15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(7 min prep &middot; 8 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="15-minute-garlic-butter-naan-margherita.html"><strong>15-Minute Garlic Butter Naan Margherita Pizza</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-rice-paper-tteokbokki-chili-crisp.html"><strong>Crispy Rice Paper Tteokbokki with Chili Crisp</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(8 min prep &middot; 7 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-smashed-taco-quesadillas-chutney.html"><strong>Crispy Smashed Taco Quesadillas with Green Chutney</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="crispy-honey-garlic-salmon-bites.html"><strong>Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(10 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="15-minute-creamy-garlic-parmesan-pasta.html"><strong>15-Minute Creamy Garlic Parmesan Pasta</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
         </ul>
       </section>
-      <section class="cat-section">
-        <h2>Trending 2026</h2>
+      <section class="cat-section" data-section-category="Curries &amp; Mains">
+        <div class="cat-section-head">
+          <h2>Curries &amp; Mains</h2>
+          <span class="section-badge">18 recipes</span>
+        </div>
         <ul>
-          <li><a href="crispy-chili-crisp-smash-parathas.html"><strong>Crispy Chili-Crisp Smash Parathas with Jammy Egg</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li><a href="cranberry-rosemary-baked-feta-rigatoni.html"><strong>Cranberry-Rosemary Baked Feta Rigatoni</strong></a> <span class="meta">(10 min prep &middot; 30 min cook)</span></li>
-          <li><a href="crispy-rice-paper-tteokbokki-chili-crisp.html"><strong>Crispy Rice Paper Tteokbokki with Chili Crisp</strong></a> <span class="meta">(8 min prep &middot; 7 min cook)</span></li>
-          <li><a href="whipped-ricotta-hot-honey-carrots.html"><strong>Whipped Ricotta &amp; Hot-Honey Charred Carrots</strong></a> <span class="meta">(10 min prep &middot; 25 min cook)</span></li>
-          <li><a href="miso-brown-butter-mushroom-congee.html"><strong>Miso Brown-Butter Mushroom Congee</strong></a> <span class="meta">(10 min prep &middot; 35 min cook)</span></li>
-          <li><a href="crispy-smashed-taco-quesadillas-chutney.html"><strong>Crispy Smashed Taco Quesadillas with Green Chutney</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li><a href="roasted-tomato-coconut-curry-dumpling-bake.html"><strong>Roasted Tomato &amp; Coconut Curry Dumpling Bake</strong></a> <span class="meta">(5 min prep &middot; 22 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="smoky-charcoal-butter-chicken-karahi.html"><strong>Smoky Charcoal Butter Chicken Karahi</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 25 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides"><a href="lahori-chargha-spiced-crispy-chicken-skewers.html"><strong>Lahori Chargha-Spiced Crispy Chicken Skewers</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 18 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="cranberry-rosemary-baked-feta-rigatoni.html"><strong>Cranberry-Rosemary Baked Feta Rigatoni</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 30 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="hyderabadi-dum-chicken-biryani.html"><strong>Hyderabadi Dum Chicken Biryani</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(30 min prep &middot; 45 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="charred-garlic-butter-paneer-masala.html"><strong>Charred Garlic Butter Paneer Masala</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="slow-simmered-beef-nihari.html"><strong>Slow-Simmered Beef Nihari with Ginger &amp; Lemon</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 120 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="creamy-black-dal-makhani.html"><strong>Creamy Black Dal Makhani</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 45 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="peshawari-charsi-mutton-karahi.html"><strong>Peshawari Charsi Mutton Karahi</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 45 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="smoky-aloo-gobhi-toasted-cumin.html"><strong>Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 22 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="kashmiri-rogan-josh-lamb-curry.html"><strong>Kashmiri Rogan Josh Lamb Curry</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 75 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="palak-paneer-charred-garlic-tadka.html"><strong>Palak Paneer with Charred Garlic Tadka</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="lahori-chana-masala-pickled-onions.html"><strong>Lahori Chana Masala with Pickled Red Onions</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides"><a href="seekh-kebab-skillet-bake-mint-raita.html"><strong>Seekh Kebab Skillet Bake with Mint Raita</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="saffron-mutton-yakhni-pulao.html"><strong>Saffron Mutton Yakhni Pulao</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 60 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="miso-brown-butter-mushroom-congee.html"><strong>Miso Brown-Butter Mushroom Congee</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 35 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="roasted-tomato-coconut-curry-dumpling-bake.html"><strong>Roasted Tomato &amp; Coconut Curry Dumpling Bake</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(5 min prep &middot; 22 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="creamy-tuscan-marry-me-chicken.html"><strong>Creamy Tuscan Marry Me Chicken</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="brown-butter-sage-pumpkin-ravioli.html"><strong>Brown Butter Sage Pumpkin Ravioli</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(6 min prep &middot; 12 min cook)</span></li>
         </ul>
       </section>
-      <section class="cat-section">
-        <h2>15-Minute Meals</h2>
+      <section class="cat-section" data-section-category="Street Food &amp; Sides">
+        <div class="cat-section-head">
+          <h2>Street Food &amp; Sides</h2>
+          <span class="section-badge">16 recipes</span>
+        </div>
         <ul>
-          <li><a href="15-minute-garlic-chili-oil-hand-cut-noodles.html"><strong>15-Minute Garlic Chili Oil Hand-Cut Noodles</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li><a href="15-minute-crispy-hot-honey-halloumi-bowls.html"><strong>15-Minute Crispy Hot-Honey Halloumi Rice Bowls</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li><a href="10-minute-garlic-tadka-masoor-dal.html"><strong>10-Minute Garlic Tadka Masoor Dal</strong></a> <span class="meta">(2 min prep &middot; 10 min cook)</span></li>
-          <li><a href="15-minute-ginger-scallion-chicken-lettuce-cups.html"><strong>15-Minute Ginger-Scallion Chicken Lettuce Cups</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li><a href="12-minute-creamy-gochujang-butter-udon.html"><strong>12-Minute Creamy Gochujang &amp; Butter Udon</strong></a> <span class="meta">(3 min prep &middot; 9 min cook)</span></li>
-          <li><a href="15-minute-crispy-masala-egg-bhurji-toast.html"><strong>15-Minute Crispy Masala Egg Bhurji Toast</strong></a> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
-          <li><a href="15-minute-lemon-herb-tandoori-shrimp.html"><strong>15-Minute Lemon Herb Tandoori Shrimp Skillet</strong></a> <span class="meta">(7 min prep &middot; 6 min cook)</span></li>
-          <li><a href="10-minute-whipped-feta-red-pepper-flatbread.html"><strong>10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</strong></a> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
-          <li><a href="15-minute-chili-crisp-cucumber-tofu-salad.html"><strong>15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</strong></a> <span class="meta">(7 min prep &middot; 8 min cook)</span></li>
-          <li><a href="15-minute-garlic-butter-naan-margherita.html"><strong>15-Minute Garlic Butter Naan Margherita Pizza</strong></a> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
-          <li><a href="crispy-honey-garlic-salmon-bites.html"><strong>Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</strong></a> <span class="meta">(10 min prep &middot; 10 min cook)</span></li>
-          <li><a href="15-minute-creamy-garlic-parmesan-pasta.html"><strong>15-Minute Creamy Garlic Parmesan Pasta</strong></a> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="karachi-bun-kebab-green-tamarind-chutney.html"><strong>Karachi Bun Kebab with Green Tamarind Chutney</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(20 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-punjabi-samosa-chaat.html"><strong>Crispy Punjabi Samosa Chaat</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-tandoori-masala-loaded-fries.html"><strong>Crispy Tandoori Masala Loaded Fries</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-aloo-tikki-burger-tamarind-slaw.html"><strong>Crispy Aloo Tikki Burger with Tamarind Slaw</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="mumbai-masala-cheese-toastie.html"><strong>Mumbai Masala Cheese Toastie</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 8 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="crispy-pani-puri-spiced-mint-water.html"><strong>Crispy Pani Puri Shots with Spiced Mint Water</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="chicken-tikka-kathi-roll.html"><strong>Chicken Tikka Kathi Roll in Flaky Paratha</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-hot-honey-smashed-potato-platter.html"><strong>Crispy Hot-Honey Smashed Potato Party Platter</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="street-style-paneer-bhurji-pav.html"><strong>Street-Style Paneer Bhurji Pav</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(8 min prep &middot; 12 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="crunchy-bhel-puri-puffed-rice.html"><strong>Crunchy Bhel Puri with Puffed Rice &amp; Mango</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="korean-desi-fried-chicken-bao.html"><strong>Crispy Korean-Desi Fried Chicken Bao Buns</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="whipped-ricotta-hot-honey-carrots.html"><strong>Whipped Ricotta &amp; Hot-Honey Charred Carrots</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 25 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-smashed-potatoes-garlic-herb-aioli.html"><strong>Crispy Smashed Potatoes with Garlic Herb Aioli</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-korean-fried-chicken-bites.html"><strong>Crispy Korean Fried Chicken Bites</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="loaded-philly-cheesesteak-sliders.html"><strong>Loaded Philly Cheesesteak Sliders</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="caramelized-onion-gruyere-smash-burgers.html"><strong>Caramelized Onion &amp; Gruyère Smash Burgers</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
         </ul>
       </section>
-      <section class="cat-section">
-        <h2>Street Food</h2>
+      <section class="cat-section" data-section-category="Drinks &amp; Desserts">
+        <div class="cat-section-head">
+          <h2>Drinks &amp; Desserts</h2>
+          <span class="section-badge">11 recipes</span>
+        </div>
         <ul>
-          <li><a href="karachi-bun-kebab-green-tamarind-chutney.html"><strong>Karachi Bun Kebab with Green Tamarind Chutney</strong></a> <span class="meta">(20 min prep &middot; 20 min cook)</span></li>
-          <li><a href="crispy-punjabi-samosa-chaat.html"><strong>Crispy Punjabi Samosa Chaat</strong></a> <span class="meta">(15 min prep &middot; 10 min cook)</span></li>
-          <li><a href="crispy-tandoori-masala-loaded-fries.html"><strong>Crispy Tandoori Masala Loaded Fries</strong></a> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
-          <li><a href="crispy-aloo-tikki-burger-tamarind-slaw.html"><strong>Crispy Aloo Tikki Burger with Tamarind Slaw</strong></a> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li><a href="mumbai-masala-cheese-toastie.html"><strong>Mumbai Masala Cheese Toastie</strong></a> <span class="meta">(10 min prep &middot; 8 min cook)</span></li>
-          <li><a href="crispy-pani-puri-spiced-mint-water.html"><strong>Crispy Pani Puri Shots with Spiced Mint Water</strong></a> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
-          <li><a href="chicken-tikka-kathi-roll.html"><strong>Chicken Tikka Kathi Roll in Flaky Paratha</strong></a> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li><a href="crispy-hot-honey-smashed-potato-platter.html"><strong>Crispy Hot-Honey Smashed Potato Party Platter</strong></a> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
-          <li><a href="street-style-paneer-bhurji-pav.html"><strong>Street-Style Paneer Bhurji Pav</strong></a> <span class="meta">(8 min prep &middot; 12 min cook)</span></li>
-          <li><a href="crunchy-bhel-puri-puffed-rice.html"><strong>Crunchy Bhel Puri with Puffed Rice &amp; Mango</strong></a> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li><a href="korean-desi-fried-chicken-bao.html"><strong>Crispy Korean-Desi Fried Chicken Bao Buns</strong></a> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li><a href="crispy-korean-fried-chicken-bites.html"><strong>Crispy Korean Fried Chicken Bites</strong></a> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li><a href="caramelized-onion-gruyere-smash-burgers.html"><strong>Caramelized Onion &amp; Gruyère Smash Burgers</strong></a> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-        </ul>
-      </section>
-      <section class="cat-section">
-        <h2>Drinks &amp; Desserts</h2>
-        <ul>
-          <li><a href="saffron-pistachio-mango-lassi-float.html"><strong>Saffron Pistachio Mango Lassi Float</strong></a> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li><a href="toasted-hojicha-brown-sugar-oat-latte.html"><strong>Toasted Hojicha Brown Sugar Oat Latte</strong></a> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
-          <li><a href="pistachio-kunafa-crack-shell-tiramisu.html"><strong>Pistachio Kunafa Crack-Shell Chocolate Tiramisu</strong></a> <span class="meta">(25 min prep &middot; 10 min cook)</span></li>
-          <li><a href="spiced-karak-masala-chai.html"><strong>Spiced Karak Masala Chai</strong></a> <span class="meta">(3 min prep &middot; 8 min cook)</span></li>
-          <li><a href="warm-gulab-jamun-cardamom-cheesecake-tart.html"><strong>Warm Gulab Jamun Cardamom Cheesecake Tart</strong></a> <span class="meta">(20 min prep &middot; 35 min cook)</span></li>
-          <li><a href="snow-globe-rosemary-cranberry-winter-spritz.html"><strong>Snow Globe Rosemary &amp; Cranberry Winter Spritz</strong></a> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li><a href="brown-butter-cranberry-orange-babka.html"><strong>Brown-Butter Cranberry Orange Swirl Babka</strong></a> <span class="meta">(30 min prep &middot; 40 min cook)</span></li>
-          <li><a href="salted-pistachio-rosewater-kulfi-pops.html"><strong>Salted Pistachio &amp; Rosewater Kulfi Pops</strong></a> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
-          <li><a href="cardamom-spiced-dark-hot-chocolate.html"><strong>Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</strong></a> <span class="meta">(4 min prep &middot; 6 min cook)</span></li>
-          <li><a href="no-bake-biscoff-cheesecake-cups.html"><strong>No-Bake Biscoff Lotus Cheesecake Cups</strong></a> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
-          <li><a href="warm-chocolate-lava-mug-cake.html"><strong>Warm Chocolate Lava Mug Cake</strong></a> <span class="meta">(3 min prep &middot; 2 min cook)</span></li>
-        </ul>
-      </section>
-      <section class="cat-section">
-        <h2>Global Comfort</h2>
-        <ul>
-          <li><a href="creamy-tuscan-marry-me-chicken.html"><strong>Creamy Tuscan Marry Me Chicken</strong></a> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
-          <li><a href="brown-butter-sage-pumpkin-ravioli.html"><strong>Brown Butter Sage Pumpkin Ravioli</strong></a> <span class="meta">(6 min prep &middot; 12 min cook)</span></li>
-          <li><a href="crispy-smashed-potatoes-garlic-herb-aioli.html"><strong>Crispy Smashed Potatoes with Garlic Herb Aioli</strong></a> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
-          <li><a href="loaded-philly-cheesesteak-sliders.html"><strong>Loaded Philly Cheesesteak Sliders</strong></a> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="saffron-pistachio-mango-lassi-float.html"><strong>Saffron Pistachio Mango Lassi Float</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="toasted-hojicha-brown-sugar-oat-latte.html"><strong>Toasted Hojicha Brown Sugar Oat Latte</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="pistachio-kunafa-crack-shell-tiramisu.html"><strong>Pistachio Kunafa Crack-Shell Chocolate Tiramisu</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(25 min prep &middot; 10 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="spiced-karak-masala-chai.html"><strong>Spiced Karak Masala Chai</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(3 min prep &middot; 8 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="warm-gulab-jamun-cardamom-cheesecake-tart.html"><strong>Warm Gulab Jamun Cardamom Cheesecake Tart</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(20 min prep &middot; 35 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="snow-globe-rosemary-cranberry-winter-spritz.html"><strong>Snow Globe Rosemary &amp; Cranberry Winter Spritz</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="brown-butter-cranberry-orange-babka.html"><strong>Brown-Butter Cranberry Orange Swirl Babka</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(30 min prep &middot; 40 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="salted-pistachio-rosewater-kulfi-pops.html"><strong>Salted Pistachio &amp; Rosewater Kulfi Pops</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="cardamom-spiced-dark-hot-chocolate.html"><strong>Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(4 min prep &middot; 6 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="no-bake-biscoff-cheesecake-cups.html"><strong>No-Bake Biscoff Lotus Cheesecake Cups</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
+          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="warm-chocolate-lava-mug-cake.html"><strong>Warm Chocolate Lava Mug Cake</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(3 min prep &middot; 2 min cook)</span></li>
         </ul>
       </section>
     </main>
     <script>
       var c = document.getElementById("canonical-link");
       if (c) c.href = window.location.origin + window.location.pathname;
+
+      (function () {
+        var bar = document.getElementById("dir-category-bar");
+        var countEl = document.getElementById("dir-count");
+        var sections = Array.prototype.slice.call(document.querySelectorAll(".cat-section"));
+        var items = Array.prototype.slice.call(document.querySelectorAll(".dir-recipe-item"));
+        if (!bar || !countEl) return;
+
+        function applyFilter(selected) {
+          var buttons = bar.querySelectorAll(".cat-btn");
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === selected ? "true" : "false");
+          }
+
+          var totalVisible = 0;
+          for (var s = 0; s < sections.length; s++) {
+            var sec = sections[s];
+            var secCat = sec.getAttribute("data-section-category");
+            var secItems = sec.querySelectorAll(".dir-recipe-item");
+            var secVisible = 0;
+            for (var j = 0; j < secItems.length; j++) {
+              var li = secItems[j];
+              var cats = (li.getAttribute("data-categories") || li.getAttribute("data-category") || "").split("|");
+              var show = selected === "All" || cats.indexOf(selected) !== -1 || secCat === selected;
+              li.hidden = !show;
+              if (show) {
+                secVisible++;
+                totalVisible++;
+              }
+            }
+            sec.hidden = secVisible === 0;
+            var badge = sec.querySelector(".section-badge");
+            if (badge) badge.textContent = secVisible + (secVisible === 1 ? " recipe" : " recipes");
+          }
+          countEl.textContent = totalVisible + (totalVisible === 1 ? " recipe" : " recipes");
+        }
+
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest(".cat-btn");
+          if (!btn) return;
+          applyFilter(btn.getAttribute("data-category") || "All");
+        });
+
+        applyFilter("All");
+      })();
     </script>
   </body>
 </html>

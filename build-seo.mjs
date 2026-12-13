@@ -245,7 +245,15 @@ function buildRecipePageHtml(recipe, allRecipes) {
 }
 
 function buildDirectoryHtml(recipes) {
-  const categories = [...new Set(recipes.map((r) => r.category))];
+  const orderedCategories = [
+    "15-Minute Meals",
+    "Curries & Mains",
+    "Street Food & Sides",
+    "Drinks & Desserts"
+  ];
+  const categories = orderedCategories.filter((cat) =>
+    recipes.some((r) => r.category === cat)
+  );
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -253,7 +261,7 @@ function buildDirectoryHtml(recipes) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
     <title>All ${recipes.length} Recipe Guides (A–Z) – Saffron &amp; Hearth</title>
-    <meta name="description" content="Browse all ${recipes.length} kitchen-tested Desi classics, global comfort dishes, 15-minute meals, street food, and drinks on Saffron & Hearth." />
+    <meta name="description" content="Browse all ${recipes.length} kitchen-tested 15-minute meals, curries & mains, street food & sides, and drinks & desserts on Saffron & Hearth." />
     <link rel="canonical" id="canonical-link" href="${escapeHtml(SITE_URL + "/recipes/index.html")}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saffron & Hearth" />
@@ -261,45 +269,115 @@ function buildDirectoryHtml(recipes) {
     <meta property="og:description" content="Browse all ${recipes.length} kitchen-tested recipes with serving scaling and step-by-step cooking guides." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
       h1, h2 { font-family: "Fraunces", serif; }
       .top-link { display: inline-block; margin-bottom: 16px; color: #b84314; font-weight: 600; text-decoration: none; }
-      .cat-section { margin-top: 28px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
-      .cat-section h2 { margin: 0 0 12px; font-size: 1.35rem; color: #1c1917; }
-      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .dir-header-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .dir-count { font-size: 0.92rem; font-weight: 600; color: #b84314; }
+      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+      .cat-btn { appearance: none; border: 1px solid #e4ddd0; background: #fff; color: #44403c; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+      .cat-btn:hover { border-color: #b84314; color: #b84314; }
+      .cat-btn[aria-pressed="true"] { background: #b84314; border-color: #b84314; color: #fff; }
+      .cat-section { margin-top: 22px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
+      .cat-section[hidden] { display: none; }
+      .cat-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .cat-section h2 { margin: 0; font-size: 1.35rem; color: #1c1917; }
+      .section-badge { font-size: 0.78rem; font-weight: 600; color: #78716c; }
+      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 10px; }
       @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); column-gap: 24px; } }
+      li[hidden] { display: none; }
       a { color: #1c1917; text-decoration: none; }
       a:hover { color: #b84314; text-decoration: underline; }
       .meta { color: #78716c; font-size: 0.82rem; }
+      .cat-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.72rem; font-weight: 600; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; vertical-align: middle; }
     </style>
   </head>
   <body>
     <main class="wrap">
       <a class="top-link" href="../index.html">&larr; Back to Saffron &amp; Hearth Home</a>
-      <h1>All ${recipes.length} Kitchen-Tested Recipe Guides</h1>
+      <div class="dir-header-row">
+        <h1>All ${recipes.length} Kitchen-Tested Recipe Guides</h1>
+        <span class="dir-count" id="dir-count">${recipes.length} recipes</span>
+      </div>
       <p>Direct search-indexed cooking guides with 1x–3x serving scalers and step-by-step instructions.</p>
+      <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
+        <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
+        <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
+      </div>
       ${categories
-        .map(
-          (cat) => `<section class="cat-section">
-        <h2>${escapeHtml(cat)}</h2>
+        .map((cat) => {
+          const sectionRecipes = recipes.filter((r) => r.category === cat);
+          return `<section class="cat-section" data-section-category="${escapeHtml(cat)}">
+        <div class="cat-section-head">
+          <h2>${escapeHtml(cat)}</h2>
+          <span class="section-badge">${sectionRecipes.length} recipes</span>
+        </div>
         <ul>
-          ${recipes
-            .filter((r) => r.category === cat)
-            .map(
-              (r) => `<li><a href="${escapeHtml(r.slug)}.html"><strong>${escapeHtml(r.title)}</strong></a> <span class="meta">(${escapeHtml(r.prepTime)} prep &middot; ${escapeHtml(r.cookTime)} cook)</span></li>`
-            )
+          ${sectionRecipes
+            .map((r) => {
+              const cats = Array.isArray(r.categories) && r.categories.length ? r.categories : [r.category];
+              return `<li class="dir-recipe-item" data-category="${escapeHtml(r.category)}" data-categories="${escapeHtml(cats.join("|"))}"><a href="${escapeHtml(r.slug)}.html"><strong>${escapeHtml(r.title)}</strong></a> <span class="cat-badge">${escapeHtml(r.category)}</span> <span class="meta">(${escapeHtml(r.prepTime)} prep &middot; ${escapeHtml(r.cookTime)} cook)</span></li>`;
+            })
             .join("\n          ")}
         </ul>
-      </section>`
-        )
+      </section>`;
+        })
         .join("\n      ")}
     </main>
     <script>
       var c = document.getElementById("canonical-link");
       if (c) c.href = window.location.origin + window.location.pathname;
+
+      (function () {
+        var bar = document.getElementById("dir-category-bar");
+        var countEl = document.getElementById("dir-count");
+        var sections = Array.prototype.slice.call(document.querySelectorAll(".cat-section"));
+        var items = Array.prototype.slice.call(document.querySelectorAll(".dir-recipe-item"));
+        if (!bar || !countEl) return;
+
+        function applyFilter(selected) {
+          var buttons = bar.querySelectorAll(".cat-btn");
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === selected ? "true" : "false");
+          }
+
+          var totalVisible = 0;
+          for (var s = 0; s < sections.length; s++) {
+            var sec = sections[s];
+            var secCat = sec.getAttribute("data-section-category");
+            var secItems = sec.querySelectorAll(".dir-recipe-item");
+            var secVisible = 0;
+            for (var j = 0; j < secItems.length; j++) {
+              var li = secItems[j];
+              var cats = (li.getAttribute("data-categories") || li.getAttribute("data-category") || "").split("|");
+              var show = selected === "All" || cats.indexOf(selected) !== -1 || secCat === selected;
+              li.hidden = !show;
+              if (show) {
+                secVisible++;
+                totalVisible++;
+              }
+            }
+            sec.hidden = secVisible === 0;
+            var badge = sec.querySelector(".section-badge");
+            if (badge) badge.textContent = secVisible + (secVisible === 1 ? " recipe" : " recipes");
+          }
+          countEl.textContent = totalVisible + (totalVisible === 1 ? " recipe" : " recipes");
+        }
+
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest(".cat-btn");
+          if (!btn) return;
+          applyFilter(btn.getAttribute("data-category") || "All");
+        });
+
+        applyFilter("All");
+      })();
     </script>
   </body>
 </html>
