@@ -79,7 +79,7 @@ function buildKeywords(recipe) {
   }
 
   if (recipe.category) {
-    rawKeywords.push(recipe.category === "US & European" ? "US and European recipes" : `${recipe.category} recipes`);
+    rawKeywords.push(`${recipe.category} recipes`);
   }
 
   if (cookMins === 0 && recipe.category === "Drinks & Desserts") {
@@ -253,7 +253,7 @@ function buildDirectoryHtml(recipes) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
     <title>All ${recipes.length} Recipe Guides (A–Z) – Saffron &amp; Hearth</title>
-    <meta name="description" content="Browse all ${recipes.length} kitchen-tested Desi classics, US and European dishes, 15-minute noodles, street food, and drinks on Saffron & Hearth." />
+    <meta name="description" content="Browse all ${recipes.length} kitchen-tested Desi classics, global comfort dishes, 15-minute meals, street food, and drinks on Saffron & Hearth." />
     <link rel="canonical" id="canonical-link" href="${escapeHtml(SITE_URL + "/recipes/index.html")}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saffron & Hearth" />

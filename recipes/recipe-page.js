@@ -132,7 +132,7 @@
         '<span>&copy; 2026 Saffron &amp; Hearth</span>' +
         '<nav class="footer-links" aria-label="Footer navigation">' +
           '<a href="../index.html">Home</a>' +
-          '<a href="index.html">All 55 Recipe Guides</a>' +
+          '<a href="index.html">All 60 Recipe Guides</a>' +
           '<a href="../index.html#about">About</a>' +
           '<a href="../index.html#privacy">Privacy</a>' +
         '</nav>' +

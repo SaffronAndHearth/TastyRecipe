@@ -342,4 +342,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-creamy-garlic-parmesan-pasta.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-korean-fried-chicken-bites.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/loaded-philly-cheesesteak-sliders.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/caramelized-onion-gruyere-smash-burgers.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/warm-chocolate-lava-mug-cake.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
