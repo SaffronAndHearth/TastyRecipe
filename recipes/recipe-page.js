@@ -35,8 +35,18 @@
   var baseServings = Number(recipe.baseServings || recipe.servings || 2);
   var summary = recipe.summary || recipe.description || "";
   var relImage = "../" + String(recipe.image || "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg").replace(/^\//, "");
-  var tips = Array.isArray(recipe.tips) ? recipe.tips.slice(0, 3) : [];
-  var related = RECIPES.filter(function (r) { return r.slug !== recipe.slug && r.category === recipe.category; }).slice(0, 3);
+  var tips = Array.isArray(recipe.tips) ? recipe.tips.slice(0, 4) : [];
+  var currentIdx = RECIPES.findIndex(function (r) { return r.slug === recipe.slug; });
+  var rotated = currentIdx >= 0
+    ? RECIPES.slice(currentIdx + 1).concat(RECIPES.slice(0, currentIdx))
+    : RECIPES.filter(function (r) { return r.slug !== recipe.slug; });
+  var sameCat = rotated.filter(function (r) { return r.category === recipe.category; });
+  var sharedCat = rotated.filter(function (r) {
+    return r.category !== recipe.category && Array.isArray(r.categories) && r.categories.indexOf(recipe.category) !== -1;
+  });
+  var related = sameCat.concat(sharedCat, rotated).filter(function (r, idx, arr) {
+    return r.slug !== recipe.slug && arr.findIndex(function (x) { return x.slug === r.slug; }) === idx;
+  }).slice(0, 3);
 
   rootEl.innerHTML =
     '<header class="site-header">' +
@@ -71,7 +81,7 @@
           '<div><span class="stat-label">Calories</span><span class="stat-value">' + recipe.calories + ' kcal</span></div>' +
         '</div>' +
         '<div class="recipe-hero-img-wrap">' +
-          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title) + '" />' +
+          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title) + '" referrerpolicy="no-referrer" />' +
         '</div>' +
         '<section aria-labelledby="ingredients-heading">' +
           '<div class="ingredients-header">' +
@@ -95,17 +105,17 @@
           '<h2 class="subhead" id="steps-heading">Step-by-Step Instructions</h2>' +
           '<ol class="steps-list">' +
             recipe.steps.map(function (step, idx) {
-              return '<li class="step-item"><span class="step-num">' + String(idx + 1).padStart(2, "0") + '</span><p class="step-text">' + esc(step) + '</p></li>';
+              return '<li class="step-item" id="step' + (idx + 1) + '"><span class="step-num">' + String(idx + 1).padStart(2, "0") + '</span><p class="step-text">' + esc(step) + '</p></li>';
             }).join("") +
           '</ol>' +
         '</section>' +
         (tips.length > 0
-          ? '<section class="chef-notes-box" aria-label="Quick Tips"><h3 class="notes-col-title">Quick Tips</h3><ul class="notes-list">' +
+          ? '<section class="chef-notes-box" aria-label="Quick Tips & Storage"><h2 class="notes-col-title">Quick Tips &amp; Storage</h2><ul class="notes-list">' +
             tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
             "</ul></section>"
           : "") +
         (related.length > 0
-          ? '<section class="related-section" aria-label="More Recipes"><h2 class="subhead">More ' + esc(recipe.category) + '</h2><div class="related-grid">' +
+          ? '<section class="related-section" aria-label="Related Recipes"><h2 class="subhead">Related Recipes</h2><div class="related-grid">' +
             related.map(function (r) {
               return '<a class="related-card" href="' + esc(r.slug) + '.html"><span class="related-kicker">' + esc(r.prepTime) + ' prep &middot; ' + esc(r.cookTime) + ' cook</span><span class="related-title">' + esc(r.title) + '</span></a>';
             }).join("") +
@@ -122,7 +132,7 @@
         '<span>&copy; 2026 Saffron &amp; Hearth</span>' +
         '<nav class="footer-links" aria-label="Footer navigation">' +
           '<a href="../index.html">Home</a>' +
-          '<a href="index.html">All 50 Recipe Guides</a>' +
+          '<a href="index.html">All 55 Recipe Guides</a>' +
           '<a href="../index.html#about">About</a>' +
           '<a href="../index.html#privacy">Privacy</a>' +
         '</nav>' +

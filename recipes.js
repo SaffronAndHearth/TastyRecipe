@@ -1760,5 +1760,633 @@ const RECIPES = [
       "Chop chocolate finely and whisk off the heat so cocoa butter stays emulsified and velvety.",
       "A tiny pinch of flaky sea salt sharpens deep dark chocolate flavor."
     ]
+  },
+  {
+    id: 51,
+    slug: "crispy-honey-garlic-salmon-bites",
+    title: "Crispy Honey Garlic Salmon Bites (20-Minute Skillet)",
+    category: "US & European",
+    categories: ["US & European", "Trending 2026", "Quick 15-Min"],
+    featured: false,
+    prepTime: "10 min",
+    cookTime: "10 min",
+    servings: 4,
+    calories: 390,
+    image: "src/assets/images/honey_garlic_salmon_1797151399805.jpg",
+    tags: ["american", "salmon", "honey garlic", "skillet", "20 minute", "high protein"],
+    summary:
+      "Bite-sized salmon cubes seared crisp in butter and tossed in a glossy honey, garlic, soy, and fresh lemon glaze.",
+    ingredients: [
+      { amount: 1.5, unit: "lb", item: "skinless center-cut salmon fillet, cut into 1-inch cubes" },
+      { amount: 1.5, unit: "tbsp", item: "cornstarch" },
+      { amount: 1, unit: "tsp", item: "garlic powder, smoked paprika, and kosher salt blend" },
+      { amount: 2, unit: "tbsp", item: "avocado oil or neutral oil" },
+      { amount: 2, unit: "tbsp", item: "unsalted butter" },
+      { amount: 5, unit: "cloves", item: "garlic, finely minced" },
+      { amount: 3, unit: "tbsp", item: "wildflower honey" },
+      { amount: 2, unit: "tbsp", item: "low-sodium soy sauce" },
+      { amount: 1, unit: "tbsp", item: "fresh lemon juice" },
+      { amount: 1, unit: "tbsp", item: "toasted sesame seeds and sliced scallions for garnish" }
+    ],
+    steps: [
+      "Pat salmon cubes completely dry, then toss gently in a bowl with cornstarch, garlic powder, smoked paprika, and salt.",
+      "Heat oil in a cast-iron skillet over medium-high heat until shimmering. Sear salmon cubes in one uncrowded layer for 2 minutes per side until crisp and golden.",
+      "Lower heat to medium-low. Push salmon aside, melt butter in the center, and saute minced garlic 30 seconds until fragrant.",
+      "Pour in honey, soy sauce, and lemon juice; simmer 60 seconds until bubbly and syrupy, then gently fold salmon bites into the glaze and finish with sesame seeds and scallions."
+    ],
+    tips: [
+      "Pat salmon bone-dry before dusting with cornstarch so every cube develops a crisp golden crust instead of steaming.",
+      "Swap: Use firm tofu cubes or peeled jumbo shrimp for a quick variation, or maple syrup in place of honey.",
+      "Storage: Refrigerate cooked salmon bites airtight up to 3 days and warm gently in an air fryer at 350°F for 3 minutes (skip freezing cooked glaze).",
+      "Pairings: Serve over warm jasmine rice, cauliflower rice, or crisp cucumber-avocado bowls."
+    ]
+  },
+  {
+    id: 52,
+    slug: "creamy-tuscan-marry-me-chicken",
+    title: "Creamy Tuscan Marry Me Chicken",
+    category: "US & European",
+    categories: ["US & European", "Trending 2026"],
+    featured: false,
+    prepTime: "10 min",
+    cookTime: "20 min",
+    servings: 4,
+    calories: 510,
+    image: "src/assets/images/tuscan_marry_chicken_1797151398832.jpg",
+    tags: ["italian", "european", "chicken", "marry me chicken", "skillet", "parmesan"],
+    summary:
+      "Golden pan-seared chicken cutlets simmered in a rich sun-dried tomato, garlic, parmesan, and basil cream sauce with spinach.",
+    ingredients: [
+      { amount: 1.5, unit: "lb", item: "boneless skinless chicken breasts, halved horizontally into thin cutlets" },
+      { amount: 2, unit: "tbsp", item: "all-purpose flour or gluten-free blend" },
+      { amount: 2, unit: "tbsp", item: "olive oil (plus 1 tbsp oil from sun-dried tomato jar)" },
+      { amount: 4, unit: "cloves", item: "garlic, minced" },
+      { amount: 0.5, unit: "cup", item: "oil-packed sun-dried tomatoes, chopped" },
+      { amount: 1, unit: "cup", item: "low-sodium chicken broth" },
+      { amount: 1, unit: "cup", item: "heavy cream" },
+      { amount: 0.5, unit: "cup", item: "freshly grated Parmigiano Reggiano" },
+      { amount: 2, unit: "cups", item: "baby spinach and torn fresh basil leaves" },
+      { amount: 0.5, unit: "tsp", item: "Italian oregano and crushed red pepper flakes" }
+    ],
+    steps: [
+      "Season chicken cutlets with salt, pepper, and flour. Sear in olive oil over medium-high heat for 4 minutes per side until golden; transfer to a plate.",
+      "Add sun-dried tomato oil, minced garlic, chopped sun-dried tomatoes, oregano, and chili flakes to the skillet; cook 60 seconds until aromatic.",
+      "Deglaze with chicken broth, scraping up browned bits, then stir in heavy cream and simmer 3 minutes until velvety.",
+      "Whisk in Parmigiano Reggiano and fold in baby spinach until wilted. Nestle chicken cutlets back in, simmer 3 minutes, and finish with fresh basil."
+    ],
+    tips: [
+      "Slicing thick breasts into even cutlets helps them sear golden without drying out.",
+      "Swap: Substitute boneless skinless chicken thighs or seared portobello caps, and use coconut cream plus nutritional yeast for dairy-free plates.",
+      "Storage: Refrigerate airtight up to 4 days (freeze plain un-creamed chicken and tomatoes 2 months, since cream sauces split when thawed).",
+      "Pairings: Serve hot with crusty sourdough bread, garlic mashed potatoes, or al dente fettuccine pasta."
+    ]
+  },
+  {
+    id: 53,
+    slug: "brown-butter-sage-pumpkin-ravioli",
+    title: "Brown Butter Sage Pumpkin Ravioli",
+    category: "US & European",
+    categories: ["US & European", "Trending 2026"],
+    featured: false,
+    prepTime: "6 min",
+    cookTime: "12 min",
+    servings: 4,
+    calories: 470,
+    image: "src/assets/images/sage_pumpkin_ravioli_1797151401681.jpg",
+    tags: ["italian", "european", "pasta", "ravioli", "brown butter", "pumpkin"],
+    summary:
+      "Tender pumpkin-filled pasta tossed in nutty browned butter with crispy fried sage leaves, toasted hazelnuts, and shaved Parmigiano.",
+    ingredients: [
+      { amount: 18, unit: "oz", item: "fresh refrigerated or frozen pumpkin ravioli" },
+      { amount: 5, unit: "tbsp", item: "unsalted European-style butter" },
+      { amount: 14, unit: "leaves", item: "fresh sage, whole" },
+      { amount: 0.25, unit: "cup", item: "roasted hazelnuts or walnuts, roughly chopped" },
+      { amount: 0.25, unit: "cup", item: "starchy pasta cooking water" },
+      { amount: 1, unit: "pinch", item: "freshly grated nutmeg and black pepper" },
+      { amount: 1, unit: "tsp", item: "fresh lemon juice" },
+      { amount: 0.5, unit: "cup", item: "shaved Parmigiano Reggiano" }
+    ],
+    steps: [
+      "Bring salted water to a gentle simmer (not a rolling boil so delicate pasta stays sealed) and cook pumpkin ravioli 3 to 4 minutes until floating.",
+      "Meanwhile, melt butter in a wide pale-bottom skillet over medium heat. Swirl 3 minutes until foaming subsides and milk solids turn toasted amber.",
+      "Drop whole sage leaves and chopped hazelnuts into the sizzling butter for 30 seconds until sage turns crisp and fragrant.",
+      "Transfer ravioli with a slotted spoon into the skillet along with pasta water, nutmeg, pepper, and lemon juice; toss 60 seconds and top with Parmigiano ribbons."
+    ],
+    tips: [
+      "Watch brown butter closely in a light-colored skillet and pull off heat once amber flecks appear.",
+      "Swap: Use butternut squash ravioli or potato gnocchi instead of pumpkin ravioli, and swap toasted pecans or pepitas for hazelnuts.",
+      "Storage: Refrigerate leftovers up to 3 days and warm gently in a skillet with 1 tbsp water (avoid freezing already-sauced cooked pasta).",
+      "Pairings: Pair alongside balsamic-dressed arugula salad or roasted balsamic Brussels sprouts."
+    ]
+  },
+  {
+    id: 54,
+    slug: "crispy-smashed-potatoes-garlic-herb-aioli",
+    title: "Crispy Smashed Potatoes with Garlic Herb Aioli",
+    category: "US & European",
+    categories: ["US & European", "Street Food"],
+    featured: false,
+    prepTime: "15 min",
+    cookTime: "35 min",
+    servings: 4,
+    calories: 340,
+    image: "src/assets/images/garlic_smashed_potatoes_1797151401415.jpg",
+    tags: ["american", "potatoes", "aioli", "roasted", "appetizer", "side dish"],
+    summary:
+      "Boiled baby gold potatoes pressed flat with crisp lacy oven-baked edges, sea salt, rosemary, and a bright garlic herb aioli.",
+    ingredients: [
+      { amount: 1.5, unit: "lb", item: "baby Yukon gold potatoes, uniform size" },
+      { amount: 3, unit: "tbsp", item: "extra-virgin olive oil" },
+      { amount: 1, unit: "tbsp", item: "unsalted butter, melted" },
+      { amount: 1, unit: "tbsp", item: "fresh rosemary and flat-leaf parsley, finely chopped" },
+      { amount: 0.75, unit: "tsp", item: "flaky sea salt and cracked black pepper" },
+      { amount: 0.5, unit: "cup", item: "thick mayonnaise" },
+      { amount: 2, unit: "cloves", item: "garlic, finely grated into a paste" },
+      { amount: 1, unit: "tbsp", item: "fresh lemon juice and Dijon mustard" }
+    ],
+    steps: [
+      "Boil baby potatoes in well-salted water for 15 minutes until fork-tender, then drain and steam dry in the colander for 5 minutes.",
+      "Arrange on a parchment-lined baking sheet and flatten each potato gently to 1/2-inch thickness with the bottom of a flat drinking glass.",
+      "Brush generously with olive oil and melted butter, sprinkle with flaky sea salt and pepper, and roast at 450°F (230°C) for 25 minutes until deep golden and crisp.",
+      "Whisk mayonnaise, grated garlic, lemon juice, Dijon, and chopped herbs together; scatter fresh rosemary over hot potatoes and serve with aioli."
+    ],
+    tips: [
+      "Letting boiled potatoes steam dry for 5 minutes ensures maximum oven crunch without soggy centers.",
+      "Swap: Replace mayonnaise with thick Greek yogurt or vegan mayo, and omit butter for a 100% plant-based dish.",
+      "Storage: Refrigerate smashed potatoes up to 4 days (freeze boiled un-roasted potatoes 2 months) and re-crisp 6 minutes at 425°F.",
+      "Pairings: Serve hot next to crispy honey garlic salmon bites, seared steak, or Tuscan skillet chicken."
+    ]
+  },
+  {
+    id: 55,
+    slug: "no-bake-biscoff-cheesecake-cups",
+    title: "No-Bake Biscoff Lotus Cheesecake Cups",
+    category: "US & European",
+    categories: ["US & European", "Drinks & Desserts", "Trending 2026"],
+    featured: false,
+    prepTime: "15 min",
+    cookTime: "0 min",
+    servings: 6,
+    calories: 440,
+    image: "src/assets/images/biscoff_cheesecake_cups_1797151403166.jpg",
+    tags: ["european", "biscoff", "cheesecake", "no-bake", "dessert", "lotus"],
+    summary:
+      "Layered caramelized speculoos biscuit crust, silky vanilla cream cheese mousse, melted Biscoff spread, and crisp whipped topping.",
+    ingredients: [
+      { amount: 24, unit: "biscuits", item: "Lotus Biscoff caramelized cookies (18 crushed, 6 whole for garnish)" },
+      { amount: 4, unit: "tbsp", item: "unsalted butter, melted" },
+      { amount: 8, unit: "oz", item: "full-fat block cream cheese, softened" },
+      { amount: 0.75, unit: "cup", item: "smooth Lotus Biscoff cookie butter spread, divided" },
+      { amount: 0.33, unit: "cup", item: "powdered confectioners sugar" },
+      { amount: 1, unit: "tsp", item: "pure vanilla extract and a pinch of fine salt" },
+      { amount: 1, unit: "cup", item: "cold heavy whipping cream" }
+    ],
+    steps: [
+      "Pulse 18 Biscoff biscuits into fine crumbs, mix with melted butter, and press 2 tbsp cleanly into the bottom of 6 dessert glasses; chill 10 minutes.",
+      "Whip cold heavy cream in a chilled bowl to stiff peaks. In another bowl, beat softened cream cheese, 1/2 cup cookie butter, powdered sugar, vanilla, and salt until silky.",
+      "Fold whipped cream gently into the cream cheese mixture until airy and smooth, then pipe or spoon evenly over the chilled biscuit bases.",
+      "Warm remaining 1/4 cup cookie butter for 15 seconds until pourable, spoon over each cup, chill at least 2 hours, and crown with whipped cream and a whole Biscoff biscuit."
+    ],
+    tips: [
+      "Use room-temperature block cream cheese (not tub spread) so your cheesecake mousse sets firm without gelatin.",
+      "Swap: Replace Biscoff cookies and butter with graham crackers and hazelnut-chocolate spread, or use whipped coconut cream for lighter cups.",
+      "Storage: Refrigerate covered up to 4 days or freeze un-garnished cups wrapped airtight up to 1 month; add whole biscuits just before serving.",
+      "Pairings: Enjoy chilled after pasta or skillet dinners alongside hot black espresso or spiced karak chai."
+    ]
   }
 ];
+
+const SEO_ENHANCEMENTS = {
+  "smoky-charcoal-butter-chicken-karahi": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Make Smoky Charcoal Butter Chicken Karahi in 45 minutes with blistered Roma tomatoes, cultured butter, kasuri methi, and classic dhungar charcoal smoke.",
+    extraTips: [
+      "Swap: Use boneless chicken breast seared 3 minutes, or pan-charred paneer cubes for a vegetarian karahi; store leftovers refrigerated 4 days or frozen 2 months and pair with garlic naan."
+    ],
+    replaceTips: false
+  },
+  "crispy-chili-crisp-smash-parathas": {
+    cuisine: "South Asian Fusion",
+    metaDescription: "Make Crispy Chili-Crisp Smash Parathas with Jammy Egg in 15 minutes using flaky lachha paratha, scallions, sesame seeds, and crunchy chili oil.",
+    extraTips: [
+      "Swap & Pair: Use flour tortillas or roti if out of lachha paratha, and swap jammy egg for spiced paneer bhurji; serve immediately with cool mint yogurt raita.",
+      "Storage: Best eaten crisp off the skillet; wrap leftover cooked parathas in foil and refrigerate up to 2 days, then re-crisp in a dry skillet over medium heat."
+    ]
+  },
+  "15-minute-garlic-chili-oil-hand-cut-noodles": {
+    cuisine: "Chinese Fusion",
+    metaDescription: "Cook 15-Minute Garlic Chili Oil Hand-Cut Noodles tossed in sizzling garlic, gochugaru, black vinegar, soy sauce, and crispy shallots for quick dinners.",
+    extraTips: [
+      "Swap & Storage: Substitute udon or rice noodles for wheat noodles and balsamic plus lime for black vinegar; refrigerate cooked noodles 3 days and warm with a splash of water.",
+      "Pairings: Serve hot alongside smashed cucumber salad, crispy fried egg, or steamed bok choy."
+    ]
+  },
+  "karachi-bun-kebab-green-tamarind-chutney": {
+    cuisine: "Pakistani Street Food",
+    metaDescription: "Cook authentic Karachi Bun Kebab with spiced chana dal beef patties, frothy egg coating, mint chutney, sweet tamarind glaze, and red onion on toasted buns.",
+    extraTips: [
+      "Swap: Replace ground beef with ground lamb, chicken, or mashed boiled potatoes for a classic vegetarian aloo bun kebab.",
+      "Storage & Pairing: Refrigerate cooked shami patties 4 days or freeze uncooked shaped patties 2 months; serve hot with pickled red onions and masala fries."
+    ]
+  },
+  "lahori-chargha-spiced-crispy-chicken-skewers": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Grill Lahori Chargha-Spiced Crispy Chicken Skewers marinated in yogurt, lemon, cumin, amchoor, and chaat masala. Quick 33-minute air-fryer recipe.",
+    extraTips: [
+      "Swap & Storage: Swap boneless chicken thighs for firm paneer or cauliflower florets; refrigerate cooked skewers 4 days or freeze marinated raw chicken 2 months.",
+      "Pairings: Serve hot over saffron basmati rice or wrapped inside warm flaky parathas with mint chutney and pickled onions."
+    ]
+  },
+  "saffron-pistachio-mango-lassi-float": {
+    cuisine: "South Asian",
+    metaDescription: "Blend Saffron Pistachio Mango Lassi Float in 10 minutes with chilled Alphonso mango pulp, whole yogurt, green cardamom, vanilla ice cream, and pistachios.",
+    extraTips: [
+      "Swap & Storage: Use coconut yogurt and dairy-free vanilla ice cream for a vegan float, or honey instead of sugar; refrigerate blended lassi base airtight up to 2 days.",
+      "Pairings: Serve chilled alongside spicy chaat, biryani, or grilled tikka skewers to cool the palate."
+    ]
+  },
+  "cranberry-rosemary-baked-feta-rigatoni": {
+    cuisine: "Mediterranean Fusion",
+    metaDescription: "Bake Cranberry-Rosemary Baked Feta Rigatoni in 40 minutes with sheep-milk feta, blistered cranberries, roasted garlic, honey, and chili pasta sauce.",
+    extraTips: [
+      "Swap & Storage: Swap rigatoni for penne or gluten-free pasta and goat cheese for feta; refrigerate leftovers up to 4 days and reheat gently with a splash of water.",
+      "Pairings: Serve warm with toasted garlic sourdough and a crisp lemon-arugula salad."
+    ]
+  },
+  "toasted-hojicha-brown-sugar-oat-latte": {
+    cuisine: "Japanese Cafe",
+    metaDescription: "Whisk a cozy Toasted Hojicha Brown Sugar Oat Latte in 10 minutes using roasted green tea powder, dark muscovado sugar, steamed oat milk, and salted foam.",
+    extraTips: [
+      "Swap & Storage: Use whole dairy milk or barista soy milk instead of oat milk, and swap maple syrup for brown sugar; whisk hot hojicha concentrate fresh or chill iced 2 days.",
+      "Pairings: Enjoy hot or over ice alongside warm cardamom babka, shortbread cookies, or buttery toast."
+    ]
+  },
+  "pistachio-kunafa-crack-shell-tiramisu": {
+    cuisine: "Middle Eastern Fusion",
+    metaDescription: "Layer Pistachio Kunafa Crack-Shell Chocolate Tiramisu with espresso ladyfingers, mascarpone cream, toasted kataifi pistachio crunch, and dark chocolate.",
+    extraTips: [
+      "Swap & Storage: Use crushed crisp phyllo pastry if kataifi is unavailable, and decaf espresso for kid-friendly servings; chill covered 3 days or freeze 1 month.",
+      "Pairings: Serve chilled in crisp squares after spiced dinner parties with hot black coffee or karak masala chai."
+    ]
+  },
+  "hyderabadi-dum-chicken-biryani": {
+    cuisine: "Indian / South Asian",
+    metaDescription: "Make Hyderabadi Dum Chicken Biryani layered with aged basmati rice, spiced yogurt chicken, crispy shallots, fresh mint, ghee, and aromatic saffron milk.",
+    extraTips: [
+      "Swap & Storage: Swap chicken for cubed paneer and cauliflower for veg dum biryani; refrigerate leftovers 4 days or freeze 2 months, reheating covered with 2 tbsp water.",
+      "Pairings: Serve steaming hot with chilled cucumber-mint raita and salan."
+    ]
+  },
+  "crispy-punjabi-samosa-chaat": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Assemble Crispy Punjabi Samosa Chaat in 25 minutes with flaky potato samosas, warm spiced chole, cool yogurt, mint-tamarind chutneys, and crunchy sev.",
+    extraTips: [
+      "Swap & Storage: Use baked aloo tikki patties instead of samosas, or vegan yogurt for dairy-free plates; refrigerate cooked chole and chutneys separately up to 5 days.",
+      "Pairings: Serve immediately as a vibrant party starter paired with hot spiced masala chai."
+    ]
+  },
+  "charred-garlic-butter-paneer-masala": {
+    cuisine: "Indian / South Asian",
+    metaDescription: "Cook Charred Garlic Butter Paneer Masala in 35 minutes with seared paneer cubes, tomato-cashew butter gravy, roasted garlic, and crushed kasuri methi.",
+    extraTips: [
+      "Swap: Substitute extra-firm tofu and vegan butter for dairy-free paneer masala, or use heavy cream if skipping cashews.",
+      "Storage & Pairing: Refrigerate leftover curry up to 4 days or freeze 1 month; pair hot with butter garlic naan or steamed jeera cumin basmati rice."
+    ]
+  },
+  "spiced-karak-masala-chai": {
+    cuisine: "South Asian",
+    metaDescription: "Brew Spiced Karak Masala Chai in 11 minutes with Assam CTC tea leaves, crushed green cardamom, smashed ginger, cinnamon, sugar, and aerated whole milk.",
+    extraTips: [
+      "Swap & Storage: Use barista oat milk or evaporated milk for ultra-creamy dairy-free karak chai, and jaggery instead of cane sugar; best brewed fresh, or chill leftover concentrate 2 days.",
+      "Pairings: Pour steaming into clay cups alongside samosa chaat, toastie sandwiches, or pistachio desserts."
+    ]
+  },
+  "crispy-tandoori-masala-loaded-fries": {
+    cuisine: "Desi Street Food",
+    metaDescription: "Make Crispy Tandoori Masala Loaded Fries in 30 minutes tossed with smoky tandoori spice, chaat masala, garlic yogurt crema, tamarind glaze, and jalapenos.",
+    extraTips: [
+      "Swap & Storage: Swap potato fries for crispy sweet potato wedges or air-fried potato tots, and use plant-based yogurt; store leftover garlic crema and tamarind sauce chilled 5 days.",
+      "Pairings: Serve hot on game night alongside Karachi bun kebabs or charred chicken skewers."
+    ]
+  },
+  "warm-gulab-jamun-cardamom-cheesecake-tart": {
+    cuisine: "Indian Fusion",
+    metaDescription: "Bake Warm Gulab Jamun Cardamom Cheesecake Tart on a spiced biscuit crust with cardamom filling, syrup-glazed gulab jamun, pistachios, and rose petals.",
+    extraTips: [
+      "Swap & Storage: Use gingersnap cookies for the crust or bake in mini muffin tins for party tartlets; refrigerate covered up to 4 days or freeze baked crust-and-filling 1 month.",
+      "Pairings: Serve chilled or lightly warmed alongside unsweetened espresso or spiced karak chai."
+    ]
+  },
+  "slow-simmered-beef-nihari": {
+    cuisine: "Pakistani / Mughlai",
+    metaDescription: "Simmer Slow-Simmered Beef Nihari with bone-in shank, toasted wheat flour, fennel, dry ginger, and garam masala gravy topped with fresh ginger and lemon.",
+    extraTips: [
+      "Swap: Use bone-in lamb shanks or chicken drumsticks (reduce simmer time to 35 minutes for chicken) if preferred.",
+      "Storage & Pairing: Nihari tastes even richer the next day—refrigerate 4 days or freeze up to 3 months; serve steaming hot with khameeri roti or buttered naan."
+    ]
+  },
+  "creamy-black-dal-makhani": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Cook Creamy Black Dal Makhani with slow-simmered whole black urad lentils, Kashmiri chili, ginger, tomato puree, cultured butter, cream, and crushed methi.",
+    extraTips: [
+      "Swap & Storage: Use coconut cream and vegan butter for plant-based dal makhani; refrigerate 5 days or freeze up to 3 months and thin with hot water when reheating.",
+      "Pairings: Serve hot swirled with butter alongside garlic naan, laccha paratha, or steamed jeera rice."
+    ]
+  },
+  "peshawari-charsi-mutton-karahi": {
+    cuisine: "Pakistani",
+    metaDescription: "Make authentic Peshawari Charsi Mutton Karahi with tender lamb, sweet Roma tomatoes, minced garlic, cracked black pepper, green chilies, and fresh ginger.",
+    extraTips: [
+      "Swap & Storage: Substitute bone-in chicken (cut cook time to 25 minutes) or fatty lamb ribs; refrigerate cooked karahi 4 days or freeze up to 2 months.",
+      "Pairings: Scoop straight from the hot iron karahi with blistered tandoori naan and crisp sliced red onions."
+    ]
+  },
+  "smoky-aloo-gobhi-toasted-cumin": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Roast Smoky Aloo Gobhi with crisp cauliflower florets, Yukon gold potatoes, whole cumin seeds, turmeric, ginger, and tangy amchoor in a 37-minute skillet.",
+    extraTips: [
+      "Swap & Storage: Swap yellow potatoes for cubed sweet potatoes and use fresh lemon juice if out of amchoor; refrigerate up to 4 days and re-crisp in a hot skillet or air fryer.",
+      "Pairings: Serve warm with whole-wheat chapati, masoor dal, and cool cucumber yogurt raita."
+    ]
+  },
+  "kashmiri-rogan-josh-lamb-curry": {
+    cuisine: "Kashmiri / Indian",
+    metaDescription: "Braise Kashmiri Rogan Josh Lamb Curry in ghee with vibrant crimson Kashmiri chili, toasted fennel, cardamom, dry ginger, yogurt, and warm saffron water.",
+    extraTips: [
+      "Swap & Storage: Swap lamb shoulder for bone-in goat or beef chuck, and use sweet Hungarian paprika plus a pinch of cayenne if out of Kashmiri chili; refrigerate 4 days or freeze 3 months.",
+      "Pairings: Serve hot over fluffy saffron basmati rice or alongside flaky butter naan."
+    ]
+  },
+  "palak-paneer-charred-garlic-tadka": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Make emerald Palak Paneer with Charred Garlic Tadka featuring blanched spinach puree, ginger, creamy paneer cubes, and sizzling golden garlic ghee.",
+    extraTips: [
+      "Swap & Storage: Swap paneer for seared extra-firm tofu or boiled potatoes (aloo palak), and use coconut milk instead of cream; refrigerate 4 days or freeze base up to 2 months.",
+      "Pairings: Enjoy hot with warm buttered roti, garlic naan, or jeera cumin rice."
+    ]
+  },
+  "lahori-chana-masala-pickled-onions": {
+    cuisine: "Pakistani",
+    metaDescription: "Simmer Lahori Chana Masala in 25 minutes with tender chickpeas, caramelized onions, dark roasted cumin, black pepper, amchoor, and pickled red onions.",
+    extraTips: [
+      "Swap & Storage: Swap ghee for neutral oil for an easy vegan curry, and add 1 diced potato for extra heartiness; refrigerate 5 days or freeze up to 3 months.",
+      "Pairings: Serve hot alongside crispy puri, flaky halwa-style paratha, or steamed basmati rice."
+    ]
+  },
+  "seekh-kebab-skillet-bake-mint-raita": {
+    cuisine: "Pakistani / Indian",
+    metaDescription: "Sear juicy Seekh Kebab Skillet Bake in 30 minutes with spiced minced lamb or beef, blistered bell peppers, red onions, and cooling green mint yogurt raita.",
+    extraTips: [
+      "Swap & Storage: Use ground chicken thighs mixed with 1 tbsp melted butter for lighter kebabs; refrigerate cooked kebabs 4 days or freeze raw shaped logs up to 2 months.",
+      "Pairings: Serve sizzling over warm naan flatbread with sliced lime, pickled onions, and mint raita."
+    ]
+  },
+  "saffron-mutton-yakhni-pulao": {
+    cuisine: "Pakistani / Mughlai",
+    metaDescription: "Cook fragrant Saffron Mutton Yakhni Pulao with tender lamb steeped in whole-spice coriander-fennel bone broth, caramelized onions, ghee, and saffron milk.",
+    extraTips: [
+      "Swap & Storage: Swap lamb for bone-in chicken thighs (simmer yakhni 25 minutes) or browned mushrooms with vegetable broth; refrigerate leftover pulao 4 days or freeze 1 month.",
+      "Pairings: Serve steaming with cool cucumber-tomato kachumber salad and roasted cumin raita."
+    ]
+  },
+  "15-minute-crispy-hot-honey-halloumi-bowls": {
+    cuisine: "Mediterranean Fusion",
+    metaDescription: "Make 15-Minute Crispy Hot-Honey Halloumi Rice Bowls seared golden in chili honey over warm jasmine rice, crisp Persian cucumber, creamy avocado, and lime.",
+    extraTips: [
+      "Swap & Storage: Swap halloumi for firm paneer or grilled chicken, and use quinoa or cauliflower rice instead of jasmine rice; store prepped veggies chilled 3 days, sear halloumi fresh.",
+      "Pairings: Finish with extra chili crisp, pickled red onions, or toasted pita triangles on the side."
+    ]
+  },
+  "10-minute-garlic-tadka-masoor-dal": {
+    cuisine: "South Asian",
+    metaDescription: "Simmer 10-Minute Garlic Tadka Masoor Dal with fast-cooking split red lentils, turmeric, and sizzling whole cumin, sliced garlic, and red chili ghee tadka.",
+    extraTips: [
+      "Swap & Storage: Use coconut oil or olive oil instead of ghee for vegan dal, and stir in baby spinach at the end; refrigerate 5 days or freeze up to 3 months, adding water when reheating.",
+      "Pairings: Spoon hot over steamed basmati rice with tangy mango pickle (achaar) or crisp papadum."
+    ]
+  },
+  "15-minute-ginger-scallion-chicken-lettuce-cups": {
+    cuisine: "Asian Fusion",
+    metaDescription: "Cook 15-Minute Ginger-Scallion Chicken Lettuce Cups seared with fresh ginger, garlic, soy sauce, and hoisin glaze tucked into crisp butter lettuce leaves.",
+    extraTips: [
+      "Swap & Storage: Swap ground chicken for ground turkey, lean pork, or finely crumbled extra-firm tofu; refrigerate cooked filling 4 days and spoon warm or cold into fresh leaves.",
+      "Pairings: Top with chopped roasted peanuts, sriracha mayo, or serve beside steamed jasmine rice."
+    ]
+  },
+  "12-minute-creamy-gochujang-butter-udon": {
+    cuisine: "Korean Fusion",
+    metaDescription: "Whip up 12-Minute Creamy Gochujang & Butter Udon tossed in melted butter, sweet-spicy Korean chili paste, garlic, heavy cream, soy sauce, and scallions.",
+    extraTips: [
+      "Swap & Storage: Swap udon for chewy rice cakes or thick ramen noodles, and use full-fat coconut milk instead of cream; best served hot off the stove, refrigerate up to 2 days.",
+      "Pairings: Crown bowls with a crispy fried egg, toasted crushed nori, or seared shrimp."
+    ]
+  },
+  "15-minute-crispy-masala-egg-bhurji-toast": {
+    cuisine: "Indian Cafe",
+    metaDescription: "Make 15-Minute Crispy Masala Egg Bhurji Toast with soft-scrambled cumin turmeric eggs, diced tomatoes, green chili, and cilantro over buttery sourdough.",
+    extraTips: [
+      "Swap & Storage: Swap eggs for crumbled soft tofu with black salt for vegan bhurji, or use toasted brioche and pav rolls; best eaten fresh, though cooked spiced base keeps chilled 2 days.",
+      "Pairings: Serve hot alongside salted buttered toast points, sliced avocado, and steaming masala chai."
+    ]
+  },
+  "15-minute-lemon-herb-tandoori-shrimp": {
+    cuisine: "Indo-Coastal",
+    metaDescription: "Sear 15-Minute Lemon Herb Tandoori Shrimp Skillet in garlic butter with smoky tandoori spices, Kashmiri chili, bright lemon juice, and fresh cilantro.",
+    extraTips: [
+      "Swap & Storage: Swap jumbo shrimp for cubed white fish, scallops, or seared paneer; refrigerate cooked shrimp up to 2 days and enjoy chilled over salads rather than overcooking on reheat.",
+      "Pairings: Serve over warm basmati rice, garlic butter naan flatbread, or cool avocado cucumber bowls."
+    ]
+  },
+  "10-minute-whipped-feta-red-pepper-flatbread": {
+    cuisine: "Mediterranean",
+    metaDescription: "Assemble 10-Minute Whipped Feta & Roasted Red Pepper Flatbread on blistered naan with airy Greek yogurt feta whip, za'atar spice, and pomegranate molasses.",
+    extraTips: [
+      "Swap & Storage: Swap naan for pita bread or gluten-free flatbread, and drizzle honey plus lemon if out of pomegranate molasses; keep whipped feta refrigerated airtight up to 5 days.",
+      "Pairings: Cut into wedges and serve as a quick lunch or appetizer alongside crispy chickpeas and iced mint tea."
+    ]
+  },
+  "15-minute-chili-crisp-cucumber-tofu-salad": {
+    cuisine: "Asian Fusion",
+    metaDescription: "Toss 15-Minute Chili Crisp Cucumber Salad with Crispy Tofu, smashed Persian cucumbers, black vinegar, soy sauce, and pan-seared cornstarch-crusted tofu.",
+    extraTips: [
+      "Swap & Storage: Swap tofu for shelled edamame or crispy chickpeas, and use rice vinegar plus a pinch of sugar for black vinegar; store dressing and sliced cucumbers separately up to 2 days.",
+      "Pairings: Serve cold alongside garlic chili oil hand-cut noodles, seared ginger-scallion lettuce cups, or steaming hot jasmine rice bowls."
+    ]
+  },
+  "15-minute-garlic-butter-naan-margherita": {
+    cuisine: "Fusion Pizza",
+    metaDescription: "Bake 15-Minute Garlic Butter Naan Margherita Pizza on crispy oven-baked garlic naan topped with crushed tomatoes, torn mozzarella, basil, and chili flakes.",
+    extraTips: [
+      "Swap & Storage: Use warm pita bread or gluten-free flatbread instead of garlic naan, and add thinly sliced red onion or pepperoni; refrigerate leftover slices up to 3 days and re-crisp 4 minutes in a 400°F air fryer or dry skillet.",
+      "Pairings: Drizzle hot crust edges with chili hot honey or extra-virgin olive oil and serve beside a crisp lemon-herb arugula salad."
+    ]
+  },
+  "crispy-aloo-tikki-burger-tamarind-slaw": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Build Crispy Aloo Tikki Burger with Tamarind Slaw using golden spiced potato-pea patties, toasted brioche buns, mint chutney mayo, and crunchy red cabbage.",
+    extraTips: [
+      "Swap & Storage: Swap panko for crushed cornflakes for gluten-free crunch and use vegan mayo; freeze uncooked breaded aloo patties between parchment up to 2 months and fry straight from frozen.",
+      "Pairings: Serve hot with tandoori masala fries and chilled mango lassi."
+    ]
+  },
+  "mumbai-masala-cheese-toastie": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Grill Mumbai Masala Cheese Toastie stuffed with spiced turmeric mashed potato, green mint chutney, crisp cucumber, tomato, chaat masala, and sharp cheddar.",
+    extraTips: [
+      "Swap & Storage: Swap sharp cheddar for Amul processed cheese or dairy-free slices, and add sliced beetroot; refrigerate leftover spiced potato mash 4 days for fast weekday sandwiches.",
+      "Pairings: Slice into quarters and serve hot with green chutney, tomato ketchup, and steaming karak chai."
+    ]
+  },
+  "crispy-pani-puri-spiced-mint-water": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Make Crispy Pani Puri Shots with Spiced Mint Water featuring hollow crunchy shells stuffed with potato-chickpea filling and chilled tamarind-mint pani.",
+    extraTips: [
+      "Swap & Storage: Swap boiled potato for sprouted mung beans or sweet boondi crunch; keep puri shells airtight at room temp 1 week and refrigerate spiced mint pani up to 3 days.",
+      "Pairings: Serve ice-cold at parties alongside crunchy bhel puri and Punjabi samosa chaat."
+    ]
+  },
+  "chicken-tikka-kathi-roll": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Roll Chicken Tikka Kathi Roll in Flaky Paratha lined with thin griddled egg, charred yogurt-marinated tikka strips, lime-pickled onions, and mint chutney.",
+    extraTips: [
+      "Swap & Storage: Swap chicken for seared paneer tikka strips and omit the egg for vegetarian wraps; refrigerate cooked tikka strips 4 days or freeze raw marinated chicken 2 months.",
+      "Pairings: Serve wrapped in parchment paper with extra mint chutney and chilled sparkling lemon soda."
+    ]
+  },
+  "crispy-hot-honey-smashed-potato-platter": {
+    cuisine: "Modern Street Food",
+    metaDescription: "Roast Crispy Hot-Honey Smashed Potato Party Platter with baby Yukon potatoes, Parmigiano-Reggiano, creamy sour cream swipe, hot honey, and pomegranate.",
+    extraTips: [
+      "Swap & Storage: Swap sour cream for thick Greek yogurt or whipped labneh, and skip cheese for dairy-free plates; refrigerate roasted potatoes 3 days and re-crisp 5 minutes in a 425°F air fryer.",
+      "Pairings: Serve warm as a shareable appetizer beside grilled chicken skewers or smashed taco quesadillas."
+    ]
+  },
+  "street-style-paneer-bhurji-pav": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Cook Street-Style Paneer Bhurji Pav in 20 minutes with crumbled paneer sautéed in butter, onions, tomatoes, pav bhaji masala, and toasted slider rolls.",
+    extraTips: [
+      "Swap & Storage: Swap paneer for crumbled firm tofu or boiled eggs, and use burger buns if out of ladi pav; refrigerate paneer bhurji airtight up to 3 days and reheat with 1 tbsp water.",
+      "Pairings: Serve hot with butter-toasted pav, crisp diced red onion, lemon wedges, and spiced masala chai."
+    ]
+  },
+  "crunchy-bhel-puri-puffed-rice": {
+    cuisine: "Indian Street Food",
+    metaDescription: "Toss Crunchy Bhel Puri in 10 minutes with crisp murmura puffed rice, crushed papdi, green mango, tomato, red onion, tamarind-mint chutneys, and fine sev.",
+    extraTips: [
+      "Swap & Storage: Swap green mango for crisp Granny Smith apple and add roasted spiced peanuts for extra crunch; store dry puffed rice and sev airtight 2 weeks and chutneys chilled 5 days.",
+      "Pairings: Serve immediately in paper cones alongside crispy pani puri and chilled masala chai."
+    ]
+  },
+  "korean-desi-fried-chicken-bao": {
+    cuisine: "Korean-Desi Fusion",
+    metaDescription: "Make Crispy Korean-Desi Fried Chicken Bao Buns stuffed with crisp chicken tenders glazed in gochujang-tamarind sauce and quick-pickled sliced cucumbers.",
+    extraTips: [
+      "Swap & Storage: Swap chicken for extra-firm tofu strips or cauliflower florets; refrigerate fried chicken 3 days (re-crisp in air fryer before glazing) and keep frozen bao buns up to 2 months.",
+      "Pairings: Serve warm dusted with sesame seeds alongside garlic chili noodles or chili crisp cucumber salad."
+    ]
+  },
+  "crispy-rice-paper-tteokbokki-chili-crisp": {
+    cuisine: "Korean Fusion",
+    metaDescription: "Cook Crispy Rice Paper Tteokbokki in 15 minutes using chewy rolled rice paper cylinders seared blistered and glazed in gochujang, chili crisp, and cheese.",
+    extraTips: [
+      "Swap & Storage: Skip mozzarella or use vegan shreds for dairy-free tteokbokki, and add steamed dumplings into the sauce; best enjoyed hot off the pan within 15 minutes.",
+      "Pairings: Serve sizzling topped with scallions alongside crispy tofu salad or ginger-scallion lettuce cups."
+    ]
+  },
+  "whipped-ricotta-hot-honey-carrots": {
+    cuisine: "Mediterranean Fusion",
+    metaDescription: "Roast Whipped Ricotta & Hot-Honey Charred Carrots spiced with ground cumin and caramelized in chili honey over lemon-zested ricotta and toasted pistachios.",
+    extraTips: [
+      "Swap & Storage: Swap ricotta for thick Greek yogurt or labneh, and substitute roasted sweet potato wedges for carrots; refrigerate roasted carrots and ricotta dip separately up to 4 days.",
+      "Pairings: Serve warm with blistered garlic naan flatbread, toasted sourdough slices, or alongside Lahori roasted chicken skewers."
+    ]
+  },
+  "miso-brown-butter-mushroom-congee": {
+    cuisine: "East Asian Comfort",
+    metaDescription: "Simmer Miso Brown-Butter Mushroom Congee into velvety jasmine rice porridge with white miso, browned-butter shiitake mushrooms, jammy eggs, and chili oil.",
+    extraTips: [
+      "Swap & Storage: Use vegan butter and vegetable broth for plant-based congee, or swap jasmine rice for leftover cooked rice (simmer 12 minutes); refrigerate plain congee 4 days.",
+      "Pairings: Serve steaming in deep bowls topped with chili crisp, crisp shallots, and toasted sesame."
+    ]
+  },
+  "crispy-smashed-taco-quesadillas-chutney": {
+    cuisine: "Desi-Mex Fusion",
+    metaDescription: "Sear Crispy Smashed Taco Quesadillas in 15 minutes with spiced ground beef pressed thin onto tortillas, melted cheddar, red onion, and green chutney crema.",
+    extraTips: [
+      "Swap & Storage: Swap ground beef for seasoned ground turkey, lamb, or refried black beans; refrigerate cooked quesadillas 3 days and re-crisp in a dry hot skillet over medium heat.",
+      "Pairings: Serve folded hot with pickled jalapenos, extra mint chutney crema, and lime wedges."
+    ]
+  },
+  "roasted-tomato-coconut-curry-dumpling-bake": {
+    cuisine: "Thai-Asian Fusion",
+    metaDescription: "Bake Roasted Tomato & Coconut Curry Dumpling Bake in 27 minutes with frozen potstickers simmered in red curry coconut milk, blistered tomatoes, and herbs.",
+    extraTips: [
+      "Swap & Storage: Use vegan vegetable potstickers and tamari for a 100% plant-based bake, or add baby spinach during the final 3 minutes; refrigerate leftovers up to 3 days.",
+      "Pairings: Scoop straight from the baking dish with steamed jasmine rice or crusty sourdough to soak up the curry."
+    ]
+  },
+  "snow-globe-rosemary-cranberry-winter-spritz": {
+    cuisine: "Seasonal Mocktail",
+    metaDescription: "Pour Snow Globe Rosemary & Cranberry Winter Spritz over a frozen rosemary-cranberry ice dome with 100% cranberry juice, spiced pear syrup, and ginger beer.",
+    extraTips: [
+      "Swap & Storage: Swap ginger beer for sparkling dry apple cider or soda water for lower sugar; freeze rosemary ice globes in glasses up to 1 week ahead covered with wrap.",
+      "Pairings: Serve frosty at holiday brunches or winter dinners alongside warm savory samosa chaat, smashed potato platters, and flatbreads."
+    ]
+  },
+  "brown-butter-cranberry-orange-babka": {
+    cuisine: "Bakery & Pastry",
+    metaDescription: "Bake Brown-Butter Cranberry Orange Swirl Babka braided from brioche dough with tart cranberry-orange jam, browned butter, cardamom, and warm citrus glaze.",
+    extraTips: [
+      "Swap & Storage: Swap fresh cranberries for chopped raspberries or sour cherries, and add dark chocolate chips; keep tightly wrapped at room temp 3 days or freeze whole loaf 2 months.",
+      "Pairings: Slice thick and serve slightly toasted with salted butter alongside toasted hojicha latte or masala chai."
+    ]
+  },
+  "salted-pistachio-rosewater-kulfi-pops": {
+    cuisine: "South Asian Dessert",
+    metaDescription: "Freeze Salted Pistachio & Rosewater Kulfi Pops made without churning from caramelized condensed and evaporated milk, cardamom, saffron, and pistachios.",
+    extraTips: [
+      "Swap & Storage: Swap roasted pistachios for toasted slivered almonds, crushed cashews, or chopped dark chocolate, and omit rosewater for pure cardamom kulfi; store frozen kulfi pops wrapped individually in airtight freezer bags up to 2 months.",
+      "Pairings: Serve frosty straight from the freezer after spicy biryani, butter chicken karahi, or street chaat dinners for a cooling finish."
+    ]
+  },
+  "cardamom-spiced-dark-hot-chocolate": {
+    cuisine: "Cozy Cafe Drinks",
+    metaDescription: "Whisk Cardamom Spiced Dark Hot Chocolate in 10 minutes with melted 70% dark chocolate, cocoa powder, cardamom, cinnamon, whole milk, and cold foam.",
+    extraTips: [
+      "Swap & Storage: Use barista oat milk and dairy-free whipped topping for vegan hot chocolate, or stir in 1/4 tsp cayenne for Mexican-Desi heat; chill extra base 3 days and rewarm gently.",
+      "Pairings: Serve piping hot dusted with cocoa powder beside spiced biscuits or cranberry orange babka."
+    ]
+  },
+  "crispy-honey-garlic-salmon-bites": {
+    cuisine: "American",
+    metaDescription: "Sear Crispy Honey Garlic Salmon Bites in 20 minutes with golden salmon cubes glazed in sweet honey, soy sauce, fresh garlic, lemon juice, and sesame."
+  },
+  "creamy-tuscan-marry-me-chicken": {
+    cuisine: "European/Italian",
+    metaDescription: "Make Creamy Tuscan Marry Me Chicken in one skillet with golden chicken breasts simmered in sun-dried tomato garlic parmesan cream sauce and spinach."
+  },
+  "brown-butter-sage-pumpkin-ravioli": {
+    cuisine: "European/Italian",
+    metaDescription: "Toss Brown Butter Sage Pumpkin Ravioli in 18 minutes with toasted hazelnut butter, crispy sage leaves, warm nutmeg, black pepper, and Parmigiano."
+  },
+  "crispy-smashed-potatoes-garlic-herb-aioli": {
+    cuisine: "American",
+    metaDescription: "Roast Crispy Smashed Potatoes baked golden with olive oil, sea salt, rosemary, and parsley served hot alongside creamy roasted garlic herb aioli."
+  },
+  "no-bake-biscoff-cheesecake-cups": {
+    cuisine: "European/Italian",
+    metaDescription: "Layer No-Bake Biscoff Lotus Cheesecake Cups with crushed caramelized cookie crust, whipped cream cheese mousse, melted cookie butter, and biscuits."
+  }
+};
+
+RECIPES.forEach((recipe) => {
+  const extra = SEO_ENHANCEMENTS[recipe.slug];
+  if (!extra) return;
+  if (extra.cuisine) recipe.cuisine = extra.cuisine;
+  if (extra.metaDescription) recipe.metaDescription = extra.metaDescription;
+  if (Array.isArray(extra.extraTips)) {
+    const baseTips = Array.isArray(recipe.tips) ? recipe.tips.slice(0, 2) : [];
+    recipe.tips = baseTips.concat(extra.extraTips).slice(0, 4);
+  }
+});
+
