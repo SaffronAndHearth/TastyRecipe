@@ -239,6 +239,7 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <script>window.RECIPE_SLUG = ${JSON.stringify(recipe.slug)};</script>
     <script src="../recipes.js"></script>
     <script src="recipe-page.js"></script>
+    <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>
   </body>
 </html>
 `;
@@ -379,6 +380,7 @@ function buildDirectoryHtml(recipes) {
         applyFilter("All");
       })();
     </script>
+    <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>
   </body>
 </html>
 `;

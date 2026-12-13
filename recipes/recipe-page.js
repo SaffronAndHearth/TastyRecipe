@@ -184,17 +184,28 @@
 
   renderIngs();
 
-  function mountAd(containerId, key, width, height) {
-    var el = document.getElementById(containerId);
-    if (!el) return;
-    window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
+  var adQueue = [
+    { containerId: "ad-slot-header-inner", key: "85a8d7fb2b59a9d93d26e5fadd242f06", width: 320, height: 50 },
+    { containerId: "ad-slot-recipe-mid-inner", key: "a92ad75fd7fec5af1c3c99dfd63386c7", width: 300, height: 250 },
+    { containerId: "ad-slot-footer-inner", key: "a92ad75fd7fec5af1c3c99dfd63386c7", width: 300, height: 250 }
+  ];
+
+  function mountNextAd(index) {
+    if (index >= adQueue.length) return;
+    var item = adQueue[index];
+    var el = document.getElementById(item.containerId);
+    if (!el) {
+      mountNextAd(index + 1);
+      return;
+    }
+    window.atOptions = { key: item.key, format: "iframe", height: item.height, width: item.width, params: {} };
     var s = document.createElement("script");
     s.setAttribute("data-cfasync", "false");
-    s.src = "https://bauval.org/22/" + key;
+    s.src = "https://bauval.org/22/" + item.key;
+    s.onload = function () { mountNextAd(index + 1); };
+    s.onerror = function () { mountNextAd(index + 1); };
     el.appendChild(s);
   }
 
-  mountAd("ad-slot-header-inner", "85a8d7fb2b59a9d93d26e5fadd242f06", 320, 50);
-  mountAd("ad-slot-recipe-mid-inner", "a92ad75fd7fec5af1c3c99dfd63386c7", 300, 250);
-  mountAd("ad-slot-footer-inner", "a92ad75fd7fec5af1c3c99dfd63386c7", 300, 250);
+  mountNextAd(0);
 })();
