@@ -3,7 +3,7 @@ import path from "path";
 import vm from "vm";
 
 const SITE_URL = (process.env.SITE_URL || "https://zainbro00.github.io/TastyRecipe").replace(/\/+$/, "");
-const TODAY = "2026-12-13";
+const TODAY = "2026-12-16";
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -246,15 +246,6 @@ function buildRecipePageHtml(recipe, allRecipes) {
 }
 
 function buildDirectoryHtml(recipes) {
-  const orderedCategories = [
-    "15-Minute Meals",
-    "Curries & Mains",
-    "Street Food & Sides",
-    "Drinks & Desserts"
-  ];
-  const categories = orderedCategories.filter((cat) =>
-    recipes.some((r) => r.category === cat)
-  );
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -270,30 +261,48 @@ function buildDirectoryHtml(recipes) {
     <meta property="og:description" content="Browse all ${recipes.length} kitchen-tested recipes with serving scaling and step-by-step cooking guides." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
+      *, *::before, *::after { box-sizing: border-box; }
       body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; }
-      .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
-      h1, h2 { font-family: "Fraunces", serif; }
-      .top-link { display: inline-block; margin-bottom: 16px; color: #b84314; font-weight: 600; text-decoration: none; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 18px 64px; }
+      h1, h2, h3 { font-family: "Fraunces", serif; }
+      .top-link { display: inline-block; margin-bottom: 14px; color: #b84314; font-weight: 600; text-decoration: none; font-size: 0.94rem; }
+      .top-link:hover { text-decoration: underline; }
       .dir-header-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
-      .dir-count { font-size: 0.92rem; font-weight: 600; color: #b84314; }
-      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+      .dir-header-row h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
+      .dir-count { font-size: 0.95rem; font-weight: 700; color: #b84314; }
+      .dir-lead { margin: 8px 0 18px; color: #57534e; max-width: 68ch; }
+      .controls-bar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+      .search-wrap { position: relative; max-width: 480px; width: 100%; }
+      .search-input { width: 100%; padding: 11px 40px 11px 14px; border: 1px solid #d6cec0; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.95rem; color: #1c1917; }
+      .search-input:focus { outline: none; border-color: #b84314; box-shadow: 0 0 0 3px rgba(184, 67, 20, 0.12); }
+      .search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #78716c; font-size: 1.15rem; cursor: pointer; display: none; padding: 4px 6px; line-height: 1; }
+      .search-clear.visible { display: inline-block; }
+      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; }
       .cat-btn { appearance: none; border: 1px solid #e4ddd0; background: #fff; color: #44403c; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
       .cat-btn:hover { border-color: #b84314; color: #b84314; }
       .cat-btn[aria-pressed="true"] { background: #b84314; border-color: #b84314; color: #fff; }
-      .cat-section { margin-top: 22px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
-      .cat-section[hidden] { display: none; }
-      .cat-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-      .cat-section h2 { margin: 0; font-size: 1.35rem; color: #1c1917; }
-      .section-badge { font-size: 0.78rem; font-weight: 600; color: #78716c; }
-      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-      @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); column-gap: 24px; } }
-      li[hidden] { display: none; }
-      a { color: #1c1917; text-decoration: none; }
-      a:hover { color: #b84314; text-decoration: underline; }
-      .meta { color: #78716c; font-size: 0.82rem; }
-      .cat-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.72rem; font-weight: 600; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; vertical-align: middle; }
+      .dir-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 640px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .dir-grid { grid-template-columns: repeat(3, 1fr); } }
+      .dir-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+      .dir-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06); }
+      .dir-card[hidden] { display: none; }
+      .card-media { aspect-ratio: 4 / 3; background: #f3efe7; overflow: hidden; display: block; }
+      .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+      .cat-badge { align-self: flex-start; display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; margin-bottom: 8px; }
+      .card-title { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.3; }
+      .card-title a { color: #1c1917; text-decoration: none; }
+      .card-title a:hover { color: #b84314; text-decoration: underline; }
+      .card-desc { margin: 0 0 14px; font-size: 0.88rem; color: #57534e; line-height: 1.5; flex: 1; }
+      .card-footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #f3efe7; font-size: 0.78rem; color: #78716c; }
+      .card-open-cue { color: #b84314; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .card-open-cue:hover { text-decoration: underline; }
+      .empty-state { margin-top: 28px; padding: 28px 20px; text-align: center; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; }
+      .empty-state[hidden] { display: none; }
+      .btn-reset { appearance: none; border: none; background: #b84314; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
     </style>
   </head>
   <body>
@@ -303,33 +312,59 @@ function buildDirectoryHtml(recipes) {
         <h1>All ${recipes.length} Kitchen-Tested Recipe Guides</h1>
         <span class="dir-count" id="dir-count">${recipes.length} recipes</span>
       </div>
-      <p>Direct search-indexed cooking guides with 1x–3x serving scalers and step-by-step instructions.</p>
-      <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
-        <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
-        <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
-      </div>
-      ${categories
-        .map((cat) => {
-          const sectionRecipes = recipes.filter((r) => r.category === cat);
-          return `<section class="cat-section" data-section-category="${escapeHtml(cat)}">
-        <div class="cat-section-head">
-          <h2>${escapeHtml(cat)}</h2>
-          <span class="section-badge">${sectionRecipes.length} recipes</span>
+      <p class="dir-lead">Complete static recipe index with 1x–3x serving scalers, step-by-step instructions, and quick storage tips.</p>
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <input type="search" id="dir-search-input" class="search-input" placeholder="Search all ${recipes.length} recipes by dish or ingredient..." aria-label="Search recipes" />
+          <button type="button" id="dir-search-clear" class="search-clear" aria-label="Clear search">&times;</button>
         </div>
-        <ul>
-          ${sectionRecipes
-            .map((r) => {
-              const cats = Array.isArray(r.categories) && r.categories.length ? r.categories : [r.category];
-              return `<li class="dir-recipe-item" data-category="${escapeHtml(r.category)}" data-categories="${escapeHtml(cats.join("|"))}"><a href="${escapeHtml(r.slug)}.html"><strong>${escapeHtml(r.title)}</strong></a> <span class="cat-badge">${escapeHtml(r.category)}</span> <span class="meta">(${escapeHtml(r.prepTime)} prep &middot; ${escapeHtml(r.cookTime)} cook)</span></li>`;
-            })
-            .join("\n          ")}
-        </ul>
-      </section>`;
-        })
-        .join("\n      ")}
+        <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
+          <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
+          <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
+        </div>
+      </div>
+      <div class="dir-grid" id="dir-grid">
+        ${recipes
+          .map((r) => {
+            const cats = Array.isArray(r.categories) && r.categories.length ? r.categories : [r.category];
+            const totalMin = parseMinutes(r.prepTime) + parseMinutes(r.cookTime);
+            const rawImage = String(r.image || "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg").replace(/^\//, "");
+            const summary = r.summary || r.description || "";
+            const searchBlob = [
+              r.title,
+              summary,
+              r.category,
+              r.cuisine || "",
+              ...(Array.isArray(r.tags) ? r.tags : []),
+              ...(Array.isArray(r.ingredients) ? r.ingredients.map((i) => i.item) : [])
+            ]
+              .join(" ")
+              .toLowerCase();
+            return `<article class="dir-card" data-category="${escapeHtml(r.category)}" data-categories="${escapeHtml(cats.join("|"))}" data-search="${escapeHtml(searchBlob)}">
+          <a class="card-media" href="${escapeHtml(r.slug)}.html" tabindex="-1" aria-hidden="true">
+            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(r.title)}" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">${escapeHtml(r.category)}</span>
+            <h2 class="card-title"><a href="${escapeHtml(r.slug)}.html">${escapeHtml(r.title)}</a></h2>
+            <p class="card-desc">${escapeHtml(summary)}</p>
+            <div class="card-footer-meta">
+              <span>${totalMin} min &middot; ${Number(r.baseServings ?? r.servings ?? 2)} servings &middot; ${r.calories} kcal</span>
+              <a class="card-open-cue" href="${escapeHtml(r.slug)}.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>`;
+          })
+          .join("\n        ")}
+      </div>
+      <div class="empty-state" id="dir-empty" hidden>
+        <h3>No matching recipes found</h3>
+        <p>Try another ingredient or reset your category filter.</p>
+        <button type="button" class="btn-reset" id="dir-reset-btn">Show All ${recipes.length} Recipes</button>
+      </div>
     </main>
     <script>
       var c = document.getElementById("canonical-link");
@@ -337,47 +372,66 @@ function buildDirectoryHtml(recipes) {
 
       (function () {
         var bar = document.getElementById("dir-category-bar");
+        var searchInput = document.getElementById("dir-search-input");
+        var searchClear = document.getElementById("dir-search-clear");
         var countEl = document.getElementById("dir-count");
-        var sections = Array.prototype.slice.call(document.querySelectorAll(".cat-section"));
-        var items = Array.prototype.slice.call(document.querySelectorAll(".dir-recipe-item"));
+        var emptyEl = document.getElementById("dir-empty");
+        var resetBtn = document.getElementById("dir-reset-btn");
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".dir-card"));
         if (!bar || !countEl) return;
 
-        function applyFilter(selected) {
+        var activeCat = "All";
+
+        function applyFilters() {
+          var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+          if (searchClear) searchClear.classList.toggle("visible", q.length > 0);
+
           var buttons = bar.querySelectorAll(".cat-btn");
           for (var i = 0; i < buttons.length; i++) {
-            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === selected ? "true" : "false");
+            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === activeCat ? "true" : "false");
           }
 
-          var totalVisible = 0;
-          for (var s = 0; s < sections.length; s++) {
-            var sec = sections[s];
-            var secCat = sec.getAttribute("data-section-category");
-            var secItems = sec.querySelectorAll(".dir-recipe-item");
-            var secVisible = 0;
-            for (var j = 0; j < secItems.length; j++) {
-              var li = secItems[j];
-              var cats = (li.getAttribute("data-categories") || li.getAttribute("data-category") || "").split("|");
-              var show = selected === "All" || cats.indexOf(selected) !== -1 || secCat === selected;
-              li.hidden = !show;
-              if (show) {
-                secVisible++;
-                totalVisible++;
-              }
-            }
-            sec.hidden = secVisible === 0;
-            var badge = sec.querySelector(".section-badge");
-            if (badge) badge.textContent = secVisible + (secVisible === 1 ? " recipe" : " recipes");
+          var visible = 0;
+          for (var j = 0; j < cards.length; j++) {
+            var card = cards[j];
+            var cats = (card.getAttribute("data-categories") || card.getAttribute("data-category") || "").split("|");
+            var matchesCat = activeCat === "All" || cats.indexOf(activeCat) !== -1;
+            var matchesSearch = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+            var show = matchesCat && matchesSearch;
+            card.hidden = !show;
+            if (show) visible++;
           }
-          countEl.textContent = totalVisible + (totalVisible === 1 ? " recipe" : " recipes");
+
+          countEl.textContent = visible + (visible === 1 ? " recipe" : " recipes");
+          if (emptyEl) emptyEl.hidden = visible > 0;
         }
 
         bar.addEventListener("click", function (e) {
           var btn = e.target.closest(".cat-btn");
           if (!btn) return;
-          applyFilter(btn.getAttribute("data-category") || "All");
+          activeCat = btn.getAttribute("data-category") || "All";
+          applyFilters();
         });
 
-        applyFilter("All");
+        if (searchInput) {
+          searchInput.addEventListener("input", applyFilters);
+        }
+        if (searchClear && searchInput) {
+          searchClear.addEventListener("click", function () {
+            searchInput.value = "";
+            applyFilters();
+            searchInput.focus();
+          });
+        }
+        if (resetBtn && searchInput) {
+          resetBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            activeCat = "All";
+            applyFilters();
+          });
+        }
+
+        applyFilters();
       })();
     </script>
     <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>
@@ -413,11 +467,59 @@ ${urls
 `;
 }
 
+function buildSitemapTxt(recipes) {
+  return [
+    `${SITE_URL}/`,
+    `${SITE_URL}/recipes/index.html`,
+    ...recipes.map((r) => `${SITE_URL}/recipes/${r.slug}.html`)
+  ].join("\n");
+}
+
 function buildRobotsTxt() {
   return `User-agent: *
 Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.txt
 `;
+}
+
+function buildFooterDirectoryHtml(recipes) {
+  const orderedCategories = [
+    "15-Minute Meals",
+    "Curries & Mains",
+    "Street Food & Sides",
+    "Drinks & Desserts"
+  ];
+  return orderedCategories
+    .map((cat) => {
+      const items = recipes.filter((r) => r.category === cat);
+      return `            <div class="footer-dir-col">
+              <h4 class="footer-dir-cat">${escapeHtml(cat)} (${items.length})</h4>
+              <ul class="footer-dir-list">
+                ${items
+                  .map(
+                    (r) =>
+                      `<li><a href="recipes/${escapeHtml(r.slug)}.html">${escapeHtml(r.title)}</a></li>`
+                  )
+                  .join("\n                ")}
+              </ul>
+            </div>`;
+    })
+    .join("\n");
+}
+
+function syncIndexFooterDirectory(recipes) {
+  if (!fs.existsSync("index.html")) return;
+  const html = fs.readFileSync("index.html", "utf8");
+  const startMarker = "<!-- FOOTER_DIRECTORY_START -->";
+  const endMarker = "<!-- FOOTER_DIRECTORY_END -->";
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return;
+
+  const replacement = `${startMarker}\n${buildFooterDirectoryHtml(recipes)}\n            ${endMarker}`;
+  const updated = html.slice(0, startIdx) + replacement + html.slice(endIdx + endMarker.length);
+  writeIfChanged("index.html", updated);
 }
 
 const recipes = loadRecipes();
@@ -426,6 +528,8 @@ for (const recipe of recipes) {
   writeIfChanged(path.join("recipes", `${recipe.slug}.html`), buildRecipePageHtml(recipe, recipes));
 }
 writeIfChanged(path.join("recipes", "index.html"), buildDirectoryHtml(recipes));
+syncIndexFooterDirectory(recipes);
 writeIfChanged("sitemap.xml", buildSitemapXml(recipes));
+writeIfChanged("sitemap.txt", buildSitemapTxt(recipes));
 writeIfChanged("robots.txt", buildRobotsTxt());
-console.log(`Synced ${recipes.length} compact static recipe pages, recipes/index.html, sitemap.xml, and robots.txt.`);
+console.log(`Synced ${recipes.length} compact static recipe pages, recipes/index.html, index.html footer directory, sitemap.xml, sitemap.txt, and robots.txt.`);

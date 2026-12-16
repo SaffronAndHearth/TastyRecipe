@@ -13,30 +13,48 @@
     <meta property="og:description" content="Browse all 60 kitchen-tested recipes with serving scaling and step-by-step cooking guides." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
+      *, *::before, *::after { box-sizing: border-box; }
       body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; }
-      .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
-      h1, h2 { font-family: "Fraunces", serif; }
-      .top-link { display: inline-block; margin-bottom: 16px; color: #b84314; font-weight: 600; text-decoration: none; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 18px 64px; }
+      h1, h2, h3 { font-family: "Fraunces", serif; }
+      .top-link { display: inline-block; margin-bottom: 14px; color: #b84314; font-weight: 600; text-decoration: none; font-size: 0.94rem; }
+      .top-link:hover { text-decoration: underline; }
       .dir-header-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
-      .dir-count { font-size: 0.92rem; font-weight: 600; color: #b84314; }
-      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+      .dir-header-row h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
+      .dir-count { font-size: 0.95rem; font-weight: 700; color: #b84314; }
+      .dir-lead { margin: 8px 0 18px; color: #57534e; max-width: 68ch; }
+      .controls-bar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+      .search-wrap { position: relative; max-width: 480px; width: 100%; }
+      .search-input { width: 100%; padding: 11px 40px 11px 14px; border: 1px solid #d6cec0; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.95rem; color: #1c1917; }
+      .search-input:focus { outline: none; border-color: #b84314; box-shadow: 0 0 0 3px rgba(184, 67, 20, 0.12); }
+      .search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #78716c; font-size: 1.15rem; cursor: pointer; display: none; padding: 4px 6px; line-height: 1; }
+      .search-clear.visible { display: inline-block; }
+      .category-bar { display: flex; flex-wrap: wrap; gap: 8px; }
       .cat-btn { appearance: none; border: 1px solid #e4ddd0; background: #fff; color: #44403c; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
       .cat-btn:hover { border-color: #b84314; color: #b84314; }
       .cat-btn[aria-pressed="true"] { background: #b84314; border-color: #b84314; color: #fff; }
-      .cat-section { margin-top: 22px; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px 24px; }
-      .cat-section[hidden] { display: none; }
-      .cat-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-      .cat-section h2 { margin: 0; font-size: 1.35rem; color: #1c1917; }
-      .section-badge { font-size: 0.78rem; font-weight: 600; color: #78716c; }
-      ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-      @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); column-gap: 24px; } }
-      li[hidden] { display: none; }
-      a { color: #1c1917; text-decoration: none; }
-      a:hover { color: #b84314; text-decoration: underline; }
-      .meta { color: #78716c; font-size: 0.82rem; }
-      .cat-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.72rem; font-weight: 600; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; vertical-align: middle; }
+      .dir-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 640px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .dir-grid { grid-template-columns: repeat(3, 1fr); } }
+      .dir-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+      .dir-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06); }
+      .dir-card[hidden] { display: none; }
+      .card-media { aspect-ratio: 4 / 3; background: #f3efe7; overflow: hidden; display: block; }
+      .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+      .cat-badge { align-self: flex-start; display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; margin-bottom: 8px; }
+      .card-title { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.3; }
+      .card-title a { color: #1c1917; text-decoration: none; }
+      .card-title a:hover { color: #b84314; text-decoration: underline; }
+      .card-desc { margin: 0 0 14px; font-size: 0.88rem; color: #57534e; line-height: 1.5; flex: 1; }
+      .card-footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #f3efe7; font-size: 0.78rem; color: #78716c; }
+      .card-open-cue { color: #b84314; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .card-open-cue:hover { text-decoration: underline; }
+      .empty-state { margin-top: 28px; padding: 28px 20px; text-align: center; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; }
+      .empty-state[hidden] { display: none; }
+      .btn-reset { appearance: none; border: none; background: #b84314; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
     </style>
   </head>
   <body>
@@ -46,106 +64,867 @@
         <h1>All 60 Kitchen-Tested Recipe Guides</h1>
         <span class="dir-count" id="dir-count">60 recipes</span>
       </div>
-      <p>Direct search-indexed cooking guides with 1x–3x serving scalers and step-by-step instructions.</p>
-      <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
-        <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
-        <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
-        <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
+      <p class="dir-lead">Complete static recipe index with 1x–3x serving scalers, step-by-step instructions, and quick storage tips.</p>
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <input type="search" id="dir-search-input" class="search-input" placeholder="Search all 60 recipes by dish or ingredient..." aria-label="Search recipes" />
+          <button type="button" id="dir-search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="category-bar" role="tablist" aria-label="Recipe categories" id="dir-category-bar">
+          <button type="button" class="cat-btn" role="tab" data-category="All" aria-pressed="true">All</button>
+          <button type="button" class="cat-btn" role="tab" data-category="15-Minute Meals" aria-pressed="false">15-Minute Meals</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Curries & Mains" aria-pressed="false">Curries &amp; Mains</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Street Food & Sides" aria-pressed="false">Street Food &amp; Sides</button>
+          <button type="button" class="cat-btn" role="tab" data-category="Drinks & Desserts" aria-pressed="false">Drinks &amp; Desserts</button>
+        </div>
       </div>
-      <section class="cat-section" data-section-category="15-Minute Meals">
-        <div class="cat-section-head">
-          <h2>15-Minute Meals</h2>
-          <span class="section-badge">15 recipes</span>
-        </div>
-        <ul>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-chili-crisp-smash-parathas.html"><strong>Crispy Chili-Crisp Smash Parathas with Jammy Egg</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-garlic-chili-oil-hand-cut-noodles.html"><strong>15-Minute Garlic Chili Oil Hand-Cut Noodles</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-crispy-hot-honey-halloumi-bowls.html"><strong>15-Minute Crispy Hot-Honey Halloumi Rice Bowls</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="10-minute-garlic-tadka-masoor-dal.html"><strong>10-Minute Garlic Tadka Masoor Dal</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(2 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-ginger-scallion-chicken-lettuce-cups.html"><strong>15-Minute Ginger-Scallion Chicken Lettuce Cups</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="12-minute-creamy-gochujang-butter-udon.html"><strong>12-Minute Creamy Gochujang &amp; Butter Udon</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(3 min prep &middot; 9 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="15-minute-crispy-masala-egg-bhurji-toast.html"><strong>15-Minute Crispy Masala Egg Bhurji Toast</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="15-minute-lemon-herb-tandoori-shrimp.html"><strong>15-Minute Lemon Herb Tandoori Shrimp Skillet</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(7 min prep &middot; 6 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="10-minute-whipped-feta-red-pepper-flatbread.html"><strong>10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals"><a href="15-minute-chili-crisp-cucumber-tofu-salad.html"><strong>15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(7 min prep &middot; 8 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="15-minute-garlic-butter-naan-margherita.html"><strong>15-Minute Garlic Butter Naan Margherita Pizza</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 8 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-rice-paper-tteokbokki-chili-crisp.html"><strong>Crispy Rice Paper Tteokbokki with Chili Crisp</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(8 min prep &middot; 7 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides"><a href="crispy-smashed-taco-quesadillas-chutney.html"><strong>Crispy Smashed Taco Quesadillas with Green Chutney</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="crispy-honey-garlic-salmon-bites.html"><strong>Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(10 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains"><a href="15-minute-creamy-garlic-parmesan-pasta.html"><strong>15-Minute Creamy Garlic Parmesan Pasta</strong></a> <span class="cat-badge">15-Minute Meals</span> <span class="meta">(5 min prep &middot; 10 min cook)</span></li>
-        </ul>
-      </section>
-      <section class="cat-section" data-section-category="Curries &amp; Mains">
-        <div class="cat-section-head">
-          <h2>Curries &amp; Mains</h2>
-          <span class="section-badge">18 recipes</span>
-        </div>
-        <ul>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="smoky-charcoal-butter-chicken-karahi.html"><strong>Smoky Charcoal Butter Chicken Karahi</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 25 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides"><a href="lahori-chargha-spiced-crispy-chicken-skewers.html"><strong>Lahori Chargha-Spiced Crispy Chicken Skewers</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 18 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="cranberry-rosemary-baked-feta-rigatoni.html"><strong>Cranberry-Rosemary Baked Feta Rigatoni</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 30 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="hyderabadi-dum-chicken-biryani.html"><strong>Hyderabadi Dum Chicken Biryani</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(30 min prep &middot; 45 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="charred-garlic-butter-paneer-masala.html"><strong>Charred Garlic Butter Paneer Masala</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="slow-simmered-beef-nihari.html"><strong>Slow-Simmered Beef Nihari with Ginger &amp; Lemon</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 120 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="creamy-black-dal-makhani.html"><strong>Creamy Black Dal Makhani</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 45 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="peshawari-charsi-mutton-karahi.html"><strong>Peshawari Charsi Mutton Karahi</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 45 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="smoky-aloo-gobhi-toasted-cumin.html"><strong>Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 22 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="kashmiri-rogan-josh-lamb-curry.html"><strong>Kashmiri Rogan Josh Lamb Curry</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 75 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="palak-paneer-charred-garlic-tadka.html"><strong>Palak Paneer with Charred Garlic Tadka</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="lahori-chana-masala-pickled-onions.html"><strong>Lahori Chana Masala with Pickled Red Onions</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides"><a href="seekh-kebab-skillet-bake-mint-raita.html"><strong>Seekh Kebab Skillet Bake with Mint Raita</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="saffron-mutton-yakhni-pulao.html"><strong>Saffron Mutton Yakhni Pulao</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(20 min prep &middot; 60 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="miso-brown-butter-mushroom-congee.html"><strong>Miso Brown-Butter Mushroom Congee</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 35 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="roasted-tomato-coconut-curry-dumpling-bake.html"><strong>Roasted Tomato &amp; Coconut Curry Dumpling Bake</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(5 min prep &middot; 22 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="creamy-tuscan-marry-me-chicken.html"><strong>Creamy Tuscan Marry Me Chicken</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains"><a href="brown-butter-sage-pumpkin-ravioli.html"><strong>Brown Butter Sage Pumpkin Ravioli</strong></a> <span class="cat-badge">Curries &amp; Mains</span> <span class="meta">(6 min prep &middot; 12 min cook)</span></li>
-        </ul>
-      </section>
-      <section class="cat-section" data-section-category="Street Food &amp; Sides">
-        <div class="cat-section-head">
-          <h2>Street Food &amp; Sides</h2>
-          <span class="section-badge">16 recipes</span>
-        </div>
-        <ul>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="karachi-bun-kebab-green-tamarind-chutney.html"><strong>Karachi Bun Kebab with Green Tamarind Chutney</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(20 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-punjabi-samosa-chaat.html"><strong>Crispy Punjabi Samosa Chaat</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-tandoori-masala-loaded-fries.html"><strong>Crispy Tandoori Masala Loaded Fries</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-aloo-tikki-burger-tamarind-slaw.html"><strong>Crispy Aloo Tikki Burger with Tamarind Slaw</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="mumbai-masala-cheese-toastie.html"><strong>Mumbai Masala Cheese Toastie</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 8 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="crispy-pani-puri-spiced-mint-water.html"><strong>Crispy Pani Puri Shots with Spiced Mint Water</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="chicken-tikka-kathi-roll.html"><strong>Chicken Tikka Kathi Roll in Flaky Paratha</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-hot-honey-smashed-potato-platter.html"><strong>Crispy Hot-Honey Smashed Potato Party Platter</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="street-style-paneer-bhurji-pav.html"><strong>Street-Style Paneer Bhurji Pav</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(8 min prep &middot; 12 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals"><a href="crunchy-bhel-puri-puffed-rice.html"><strong>Crunchy Bhel Puri with Puffed Rice &amp; Mango</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="korean-desi-fried-chicken-bao.html"><strong>Crispy Korean-Desi Fried Chicken Bao Buns</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="whipped-ricotta-hot-honey-carrots.html"><strong>Whipped Ricotta &amp; Hot-Honey Charred Carrots</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(10 min prep &middot; 25 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-smashed-potatoes-garlic-herb-aioli.html"><strong>Crispy Smashed Potatoes with Garlic Herb Aioli</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 35 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="crispy-korean-fried-chicken-bites.html"><strong>Crispy Korean Fried Chicken Bites</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="loaded-philly-cheesesteak-sliders.html"><strong>Loaded Philly Cheesesteak Sliders</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides"><a href="caramelized-onion-gruyere-smash-burgers.html"><strong>Caramelized Onion &amp; Gruyère Smash Burgers</strong></a> <span class="cat-badge">Street Food &amp; Sides</span> <span class="meta">(15 min prep &middot; 20 min cook)</span></li>
-        </ul>
-      </section>
-      <section class="cat-section" data-section-category="Drinks &amp; Desserts">
-        <div class="cat-section-head">
-          <h2>Drinks &amp; Desserts</h2>
-          <span class="section-badge">11 recipes</span>
-        </div>
-        <ul>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="saffron-pistachio-mango-lassi-float.html"><strong>Saffron Pistachio Mango Lassi Float</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="toasted-hojicha-brown-sugar-oat-latte.html"><strong>Toasted Hojicha Brown Sugar Oat Latte</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(5 min prep &middot; 5 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="pistachio-kunafa-crack-shell-tiramisu.html"><strong>Pistachio Kunafa Crack-Shell Chocolate Tiramisu</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(25 min prep &middot; 10 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="spiced-karak-masala-chai.html"><strong>Spiced Karak Masala Chai</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(3 min prep &middot; 8 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="warm-gulab-jamun-cardamom-cheesecake-tart.html"><strong>Warm Gulab Jamun Cardamom Cheesecake Tart</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(20 min prep &middot; 35 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="snow-globe-rosemary-cranberry-winter-spritz.html"><strong>Snow Globe Rosemary &amp; Cranberry Winter Spritz</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 0 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="brown-butter-cranberry-orange-babka.html"><strong>Brown-Butter Cranberry Orange Swirl Babka</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(30 min prep &middot; 40 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="salted-pistachio-rosewater-kulfi-pops.html"><strong>Salted Pistachio &amp; Rosewater Kulfi Pops</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(10 min prep &middot; 15 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="cardamom-spiced-dark-hot-chocolate.html"><strong>Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(4 min prep &middot; 6 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts"><a href="no-bake-biscoff-cheesecake-cups.html"><strong>No-Bake Biscoff Lotus Cheesecake Cups</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(15 min prep &middot; 0 min cook)</span></li>
-          <li class="dir-recipe-item" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals"><a href="warm-chocolate-lava-mug-cake.html"><strong>Warm Chocolate Lava Mug Cake</strong></a> <span class="cat-badge">Drinks &amp; Desserts</span> <span class="meta">(3 min prep &middot; 2 min cook)</span></li>
-        </ul>
-      </section>
+      <div class="dir-grid" id="dir-grid">
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="smoky charcoal butter chicken karahi seared chicken thighs simmered in a blistered tomato-butter gravy and finished with live dhungar charcoal smoke. curries &amp; mains pakistani / indian boneless skinless chicken thighs, cut into 1.5-inch pieces unsalted cultured butter, divided neutral cooking oil or ghee ripe roma tomatoes, halved fresh ginger-garlic paste kashmiri red chili powder freshly crushed coriander seeds roasted ground cumin heavy cream dried fenugreek leaves (kasuri methi), crushed green finger chilies, slit lengthwise">
+          <a class="card-media" href="smoky-charcoal-butter-chicken-karahi.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" alt="Smoky Charcoal Butter Chicken Karahi" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="smoky-charcoal-butter-chicken-karahi.html">Smoky Charcoal Butter Chicken Karahi</a></h2>
+            <p class="card-desc">Seared chicken thighs simmered in a blistered tomato-butter gravy and finished with live dhungar charcoal smoke.</p>
+            <div class="card-footer-meta">
+              <span>45 min &middot; 4 servings &middot; 540 kcal</span>
+              <a class="card-open-cue" href="smoky-charcoal-butter-chicken-karahi.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="crispy chili-crisp smash parathas with jammy egg flaky layered parathas pan-crisped in chili oil with blistered scallions, toasted sesame, and a soft-set yolk. 15-minute meals south asian fusion layered lachha parathas (frozen or fresh) crunchy chili crisp oil with sediment eggs green scallions, cut into 2-inch batons toasted white and black sesame seeds flaky sea salt fresh cilantro leaves, chopped">
+          <a class="card-media" href="crispy-chili-crisp-smash-parathas.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg" alt="Crispy Chili-Crisp Smash Parathas with Jammy Egg" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="crispy-chili-crisp-smash-parathas.html">Crispy Chili-Crisp Smash Parathas with Jammy Egg</a></h2>
+            <p class="card-desc">Flaky layered parathas pan-crisped in chili oil with blistered scallions, toasted sesame, and a soft-set yolk.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 2 servings &middot; 430 kcal</span>
+              <a class="card-open-cue" href="crispy-chili-crisp-smash-parathas.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals" data-search="15-minute garlic chili oil hand-cut noodles chewy wide wheat noodles tossed in a sizzling pour-over of garlic chili oil, black vinegar, and crisp shallots. 15-minute meals chinese fusion wide knife-cut or fresh wheat noodles garlic, finely minced crushed red chili flakes or gochugaru light soy sauce chinkiang black vinegar neutral high-heat oil toasted sesame oil crispy fried shallots scallions, thinly sliced">
+          <a class="card-media" href="15-minute-garlic-chili-oil-hand-cut-noodles.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg" alt="15-Minute Garlic Chili Oil Hand-Cut Noodles" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-garlic-chili-oil-hand-cut-noodles.html">15-Minute Garlic Chili Oil Hand-Cut Noodles</a></h2>
+            <p class="card-desc">Chewy wide wheat noodles tossed in a sizzling pour-over of garlic chili oil, black vinegar, and crisp shallots.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 2 servings &middot; 465 kcal</span>
+              <a class="card-open-cue" href="15-minute-garlic-chili-oil-hand-cut-noodles.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="karachi bun kebab with green tamarind chutney spiced chana dal and beef shami patties dipped in frothy egg, griddled crisp, and layered on toasted buns with mint chutney. street food &amp; sides pakistani street food lean ground beef chana dal (split chickpeas), soaked 1 hour and drained whole cumin seeds crushed red chili flakes garam masala eggs, whisked until frothy soft sesame burger buns, halved green mint-cilantro chutney sweet-tangy tamarind glaze red onion, thinly sliced into rings">
+          <a class="card-media" href="karachi-bun-kebab-green-tamarind-chutney.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg" alt="Karachi Bun Kebab with Green Tamarind Chutney" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="karachi-bun-kebab-green-tamarind-chutney.html">Karachi Bun Kebab with Green Tamarind Chutney</a></h2>
+            <p class="card-desc">Spiced chana dal and beef shami patties dipped in frothy egg, griddled crisp, and layered on toasted buns with mint chutney.</p>
+            <div class="card-footer-meta">
+              <span>40 min &middot; 4 servings &middot; 495 kcal</span>
+              <a class="card-open-cue" href="karachi-bun-kebab-green-tamarind-chutney.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides" data-search="lahori chargha-spiced crispy chicken skewers tangy yogurt-marinated chicken skewers crusted in roasted cumin, amchoor, and chaat masala, charred crisp with lemon. curries &amp; mains pakistani / indian boneless chicken thighs, cut into 2-inch chunks thick strained greek yogurt fresh lemon juice ginger-garlic paste chaat masala, divided ground cumin kashmiri chili powder dried mango powder (amchoor) mustard oil or melted ghee">
+          <a class="card-media" href="lahori-chargha-spiced-crispy-chicken-skewers.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg" alt="Lahori Chargha-Spiced Crispy Chicken Skewers" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="lahori-chargha-spiced-crispy-chicken-skewers.html">Lahori Chargha-Spiced Crispy Chicken Skewers</a></h2>
+            <p class="card-desc">Tangy yogurt-marinated chicken skewers crusted in roasted cumin, amchoor, and chaat masala, charred crisp with lemon.</p>
+            <div class="card-footer-meta">
+              <span>33 min &middot; 4 servings &middot; 380 kcal</span>
+              <a class="card-open-cue" href="lahori-chargha-spiced-crispy-chicken-skewers.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="saffron pistachio mango lassi float velvety alphonso mango and yogurt blended with saffron milk and cardamom, topped with cream, pistachios, and rose petals. drinks &amp; desserts south asian chilled alphonso mango pulp cold whole-milk plain yogurt chilled milk saffron threads, steeped in 1 tbsp warm milk freshly ground green cardamom raw honey or cane sugar vanilla or malai ice cream roasted pistachios, finely chopped">
+          <a class="card-media" href="saffron-pistachio-mango-lassi-float.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_saffron_mango_lassi_1796803533399.jpg" alt="Saffron Pistachio Mango Lassi Float" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="saffron-pistachio-mango-lassi-float.html">Saffron Pistachio Mango Lassi Float</a></h2>
+            <p class="card-desc">Velvety Alphonso mango and yogurt blended with saffron milk and cardamom, topped with cream, pistachios, and rose petals.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 2 servings &middot; 290 kcal</span>
+              <a class="card-open-cue" href="saffron-pistachio-mango-lassi-float.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="cranberry-rosemary baked feta rigatoni winter 2026 baked feta pasta roasted with blistered cranberries, rosemary, garlic, and honey, tossed with hot rigatoni. curries &amp; mains mediterranean fusion bronze-die rigatoni pasta solid block greek sheep-milk feta fresh or frozen whole cranberries garlic, smashed extra-virgin olive oil wildflower honey fresh rosemary, chopped crushed red pepper flakes reserved starchy pasta water">
+          <a class="card-media" href="cranberry-rosemary-baked-feta-rigatoni.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg" alt="Cranberry-Rosemary Baked Feta Rigatoni" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="cranberry-rosemary-baked-feta-rigatoni.html">Cranberry-Rosemary Baked Feta Rigatoni</a></h2>
+            <p class="card-desc">Winter 2026 baked feta pasta roasted with blistered cranberries, rosemary, garlic, and honey, tossed with hot rigatoni.</p>
+            <div class="card-footer-meta">
+              <span>40 min &middot; 4 servings &middot; 510 kcal</span>
+              <a class="card-open-cue" href="cranberry-rosemary-baked-feta-rigatoni.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="toasted hojicha brown sugar oat latte smoky roasted japanese hojicha tea whisked with dark brown sugar and steamed oat milk, finished with salted vanilla foam. drinks &amp; desserts japanese cafe finely milled hojicha roasted green tea powder hot water (175°f / 80°c) dark muscovado or brown sugar barista oat milk cold whipping cream pure vanilla extract flaky sea salt">
+          <a class="card-media" href="toasted-hojicha-brown-sugar-oat-latte.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_hojicha_oat_latte_1796804161246.jpg" alt="Toasted Hojicha Brown Sugar Oat Latte" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="toasted-hojicha-brown-sugar-oat-latte.html">Toasted Hojicha Brown Sugar Oat Latte</a></h2>
+            <p class="card-desc">Smoky roasted Japanese hojicha tea whisked with dark brown sugar and steamed oat milk, finished with salted vanilla foam.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 2 servings &middot; 195 kcal</span>
+              <a class="card-open-cue" href="toasted-hojicha-brown-sugar-oat-latte.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts" data-search="pistachio kunafa crack-shell chocolate tiramisu espresso ladyfingers layered with mascarpone, butter-toasted kataifi pistachio crunch, and a snappy dark chocolate shell. drinks &amp; desserts middle eastern fusion shredded kataifi pastry dough, finely chopped unsalted butter sweetened pistachio cream spread chilled mascarpone cheese cold heavy whipping cream powdered sugar brewed espresso, cooled savoiardi ladyfingers 70% dark chocolate, finely chopped refined coconut oil roasted green pistachios, crushed">
+          <a class="card-media" href="pistachio-kunafa-crack-shell-tiramisu.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg" alt="Pistachio Kunafa Crack-Shell Chocolate Tiramisu" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="pistachio-kunafa-crack-shell-tiramisu.html">Pistachio Kunafa Crack-Shell Chocolate Tiramisu</a></h2>
+            <p class="card-desc">Espresso ladyfingers layered with mascarpone, butter-toasted kataifi pistachio crunch, and a snappy dark chocolate shell.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 6 servings &middot; 470 kcal</span>
+              <a class="card-open-cue" href="pistachio-kunafa-crack-shell-tiramisu.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="hyderabadi dum chicken biryani fragrant aged basmati rice layered over spiced yogurt-marinated chicken, crispy fried onions, mint, and warm saffron milk. curries &amp; mains indian / south asian bone-in chicken thighs and drumsticks aged basmati rice, soaked 30 minutes and drained thick plain yogurt crispy fried shallots or onions, divided ginger-garlic paste garam masala kashmiri red chili powder fresh mint and cilantro leaves, chopped ghee warm milk steeped with 1 pinch saffron">
+          <a class="card-media" href="hyderabadi-dum-chicken-biryani.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg" alt="Hyderabadi Dum Chicken Biryani" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="hyderabadi-dum-chicken-biryani.html">Hyderabadi Dum Chicken Biryani</a></h2>
+            <p class="card-desc">Fragrant aged basmati rice layered over spiced yogurt-marinated chicken, crispy fried onions, mint, and warm saffron milk.</p>
+            <div class="card-footer-meta">
+              <span>75 min &middot; 6 servings &middot; 590 kcal</span>
+              <a class="card-open-cue" href="hyderabadi-dum-chicken-biryani.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy punjabi samosa chaat crushed flaky potato samosas smothered in warm spiced chickpeas, cool yogurt, mint chutney, tamarind glaze, and crunchy sev. street food &amp; sides indian street food hot crispy punjabi potato samosas cooked spiced chickpeas (chole), warmed whisked cold plain yogurt with a pinch of sugar green mint-cilantro chutney sweet tamarind-date chutney crunchy fine chickpea sev pomegranate arils finely diced red onion chaat masala">
+          <a class="card-media" href="crispy-punjabi-samosa-chaat.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg" alt="Crispy Punjabi Samosa Chaat" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-punjabi-samosa-chaat.html">Crispy Punjabi Samosa Chaat</a></h2>
+            <p class="card-desc">Crushed flaky potato samosas smothered in warm spiced chickpeas, cool yogurt, mint chutney, tamarind glaze, and crunchy sev.</p>
+            <div class="card-footer-meta">
+              <span>25 min &middot; 4 servings &middot; 440 kcal</span>
+              <a class="card-open-cue" href="crispy-punjabi-samosa-chaat.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="charred garlic butter paneer masala golden pan-seared paneer cubes folded into a velvety tomato-cashew butter gravy perfumed with roasted garlic and fenugreek. curries &amp; mains indian / south asian firm paneer, cut into 1-inch cubes unsalted butter, divided neutral cooking oil garlic, finely minced smooth crushed tomato puree (passata) raw cashews, soaked 15 min and blended smooth with 3 tbsp water kashmiri red chili powder garam masala dried kasuri methi leaves heavy cream">
+          <a class="card-media" href="charred-garlic-butter-paneer-masala.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg" alt="Charred Garlic Butter Paneer Masala" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="charred-garlic-butter-paneer-masala.html">Charred Garlic Butter Paneer Masala</a></h2>
+            <p class="card-desc">Golden pan-seared paneer cubes folded into a velvety tomato-cashew butter gravy perfumed with roasted garlic and fenugreek.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 4 servings &middot; 485 kcal</span>
+              <a class="card-open-cue" href="charred-garlic-butter-paneer-masala.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="spiced karak masala chai strong assam black tea simmered with crushed green cardamom, fresh ginger, cinnamon, and whole milk until velvety. drinks &amp; desserts south asian cold water whole milk (or oat barista blend) loose assam ctc black tea leaves green cardamom, lightly cracked fresh ginger, smashed cinnamon stick raw cane sugar or jaggery">
+          <a class="card-media" href="spiced-karak-masala-chai.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_masala_chai_cardamom_1796805008030.jpg" alt="Spiced Karak Masala Chai" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="spiced-karak-masala-chai.html">Spiced Karak Masala Chai</a></h2>
+            <p class="card-desc">Strong Assam black tea simmered with crushed green cardamom, fresh ginger, cinnamon, and whole milk until velvety.</p>
+            <div class="card-footer-meta">
+              <span>11 min &middot; 2 servings &middot; 140 kcal</span>
+              <a class="card-open-cue" href="spiced-karak-masala-chai.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy tandoori masala loaded fries crisp spiced potato fries tossed in smoky tandoori masala and finished with garlic yogurt crema, tamarind drizzle, and jalapenos. street food &amp; sides desi street food frozen crispy shoestring or thick-cut fries tandoori masala spice blend chaat masala thick greek yogurt garlic, finely grated sweet tamarind chutney finely diced red onion pickled jalapeno slices fresh cilantro leaves">
+          <a class="card-media" href="crispy-tandoori-masala-loaded-fries.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg" alt="Crispy Tandoori Masala Loaded Fries" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-tandoori-masala-loaded-fries.html">Crispy Tandoori Masala Loaded Fries</a></h2>
+            <p class="card-desc">Crisp spiced potato fries tossed in smoky tandoori masala and finished with garlic yogurt crema, tamarind drizzle, and jalapenos.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 460 kcal</span>
+              <a class="card-open-cue" href="crispy-tandoori-masala-loaded-fries.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts" data-search="warm gulab jamun cardamom cheesecake tart spiced biscuit crust filled with silky cardamom cheesecake and crowned with syrup-glazed gulab jamun, pistachios, and rose petals. drinks &amp; desserts indian fusion crushed digestive or graham biscuit crumbs melted unsalted butter cream cheese, softened granulated sugar eggs, room temperature freshly ground green cardamom syrup-soaked gulab jamun, halved chopped green pistachios and dried rose petals">
+          <a class="card-media" href="warm-gulab-jamun-cardamom-cheesecake-tart.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg" alt="Warm Gulab Jamun Cardamom Cheesecake Tart" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="warm-gulab-jamun-cardamom-cheesecake-tart.html">Warm Gulab Jamun Cardamom Cheesecake Tart</a></h2>
+            <p class="card-desc">Spiced biscuit crust filled with silky cardamom cheesecake and crowned with syrup-glazed gulab jamun, pistachios, and rose petals.</p>
+            <div class="card-footer-meta">
+              <span>55 min &middot; 8 servings &middot; 420 kcal</span>
+              <a class="card-open-cue" href="warm-gulab-jamun-cardamom-cheesecake-tart.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="slow-simmered beef nihari with ginger &amp; lemon melt-in-your-mouth beef shank simmered in toasted fennel, dry ginger, and garam masala gravy thickened with roasted wheat flour. curries &amp; mains pakistani / mughlai bone-in beef shank or chuck stew meat ghee or neutral oil yellow onion, thinly sliced ginger-garlic paste nihari masala (fennel, dry ginger, star anise, long pepper) whole wheat flour (atta), toasted dry until nutty warm beef stock or water julienned fresh ginger and sliced green chilies">
+          <a class="card-media" href="slow-simmered-beef-nihari.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg" alt="Slow-Simmered Beef Nihari with Ginger &amp; Lemon" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="slow-simmered-beef-nihari.html">Slow-Simmered Beef Nihari with Ginger &amp; Lemon</a></h2>
+            <p class="card-desc">Melt-in-your-mouth beef shank simmered in toasted fennel, dry ginger, and garam masala gravy thickened with roasted wheat flour.</p>
+            <div class="card-footer-meta">
+              <span>140 min &middot; 6 servings &middot; 560 kcal</span>
+              <a class="card-open-cue" href="slow-simmered-beef-nihari.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="creamy black dal makhani whole black urad lentils slow-cooked with kashmiri chili, ginger, tomato puree, cultured butter, and cream. curries &amp; mains pakistani / indian whole black urad dal, soaked overnight and drained unsalted butter, divided ginger-garlic paste smooth tomato puree kashmiri red chili powder garam masala heavy cream dried kasuri methi, crushed">
+          <a class="card-media" href="creamy-black-dal-makhani.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_black_dal_makhani_1796805450071.jpg" alt="Creamy Black Dal Makhani" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="creamy-black-dal-makhani.html">Creamy Black Dal Makhani</a></h2>
+            <p class="card-desc">Whole black urad lentils slow-cooked with Kashmiri chili, ginger, tomato puree, cultured butter, and cream.</p>
+            <div class="card-footer-meta">
+              <span>60 min &middot; 4 servings &middot; 410 kcal</span>
+              <a class="card-open-cue" href="creamy-black-dal-makhani.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="peshawari charsi mutton karahi minimalist pakistani frontier karahi made with tender lamb or mutton, sweet roma tomatoes, ginger, black pepper, and green chilies. curries &amp; mains pakistani bone-in goat or lamb shoulder, cut into bite-size pieces ghee or neutral oil ripe roma tomatoes, halved freshly minced garlic freshly cracked black pepper kosher salt serrano or green finger chilies, slit julienned fresh ginger">
+          <a class="card-media" href="peshawari-charsi-mutton-karahi.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" alt="Peshawari Charsi Mutton Karahi" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="peshawari-charsi-mutton-karahi.html">Peshawari Charsi Mutton Karahi</a></h2>
+            <p class="card-desc">Minimalist Pakistani frontier karahi made with tender lamb or mutton, sweet Roma tomatoes, ginger, black pepper, and green chilies.</p>
+            <div class="card-footer-meta">
+              <span>55 min &middot; 4 servings &middot; 575 kcal</span>
+              <a class="card-open-cue" href="peshawari-charsi-mutton-karahi.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="smoky aloo gobhi with toasted cumin &amp; amchoor crisp roasted cauliflower florets and golden potato cubes tossed in cumin, turmeric, ginger, and tangy dried mango powder. curries &amp; mains pakistani / indian head cauliflower, cut into bite-size florets yukon gold potatoes, cut into 3/4-inch cubes mustard or neutral oil whole cumin seeds ground turmeric ground coriander amchoor (dried mango powder) julienned ginger and fresh cilantro">
+          <a class="card-media" href="smoky-aloo-gobhi-toasted-cumin.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg" alt="Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="smoky-aloo-gobhi-toasted-cumin.html">Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</a></h2>
+            <p class="card-desc">Crisp roasted cauliflower florets and golden potato cubes tossed in cumin, turmeric, ginger, and tangy dried mango powder.</p>
+            <div class="card-footer-meta">
+              <span>37 min &middot; 4 servings &middot; 270 kcal</span>
+              <a class="card-open-cue" href="smoky-aloo-gobhi-toasted-cumin.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="kashmiri rogan josh lamb curry aromatic braised lamb in a deep crimson kashmiri chili, fennel, cardamom, and yogurt gravy infused with saffron. curries &amp; mains kashmiri / indian boneless lamb shoulder, cut into 1.5-inch cubes ghee or mustard oil green cardamom and 1 black cardamom kashmiri red chili powder ground fennel seed ground dry ginger whisked plain whole-milk yogurt warm water with 1 pinch saffron">
+          <a class="card-media" href="kashmiri-rogan-josh-lamb-curry.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg" alt="Kashmiri Rogan Josh Lamb Curry" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="kashmiri-rogan-josh-lamb-curry.html">Kashmiri Rogan Josh Lamb Curry</a></h2>
+            <p class="card-desc">Aromatic braised lamb in a deep crimson Kashmiri chili, fennel, cardamom, and yogurt gravy infused with saffron.</p>
+            <div class="card-footer-meta">
+              <span>90 min &middot; 4 servings &middot; 520 kcal</span>
+              <a class="card-open-cue" href="kashmiri-rogan-josh-lamb-curry.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="palak paneer with charred garlic tadka bright emerald spinach pureed with ginger and green chili, simmered with paneer cubes and topped with sizzling garlic ghee. curries &amp; mains pakistani / indian fresh baby spinach paneer, cubed onion, finely chopped garlic, divided (3 minced, 2 sliced) finely grated ginger ground cumin ghee, divided heavy cream">
+          <a class="card-media" href="palak-paneer-charred-garlic-tadka.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_palak_paneer_tadka_1796806777142.jpg" alt="Palak Paneer with Charred Garlic Tadka" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="palak-paneer-charred-garlic-tadka.html">Palak Paneer with Charred Garlic Tadka</a></h2>
+            <p class="card-desc">Bright emerald spinach pureed with ginger and green chili, simmered with paneer cubes and topped with sizzling garlic ghee.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 4 servings &middot; 370 kcal</span>
+              <a class="card-open-cue" href="palak-paneer-charred-garlic-tadka.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="lahori chana masala with pickled red onions tender chickpeas simmered in dark roasted cumin, black pepper, amchoor, and caramelized onion gravy topped with pickled onions. curries &amp; mains pakistani 15-oz chickpeas, drained and liquid reserved ghee or cooking oil red onion, finely diced ginger-garlic paste roasted ground cumin ground coriander amchoor (dried mango powder) crushed black pepper">
+          <a class="card-media" href="lahori-chana-masala-pickled-onions.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg" alt="Lahori Chana Masala with Pickled Red Onions" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="lahori-chana-masala-pickled-onions.html">Lahori Chana Masala with Pickled Red Onions</a></h2>
+            <p class="card-desc">Tender chickpeas simmered in dark roasted cumin, black pepper, amchoor, and caramelized onion gravy topped with pickled onions.</p>
+            <div class="card-footer-meta">
+              <span>25 min &middot; 4 servings &middot; 320 kcal</span>
+              <a class="card-open-cue" href="lahori-chana-masala-pickled-onions.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains|Street Food &amp; Sides" data-search="seekh kebab skillet bake with mint raita juicy spiced minced lamb or beef seekh logs seared in a cast-iron skillet with blistered peppers, onions, and cooling mint raita. curries &amp; mains pakistani / indian ground lamb or 85% lean ground beef ginger-garlic paste ground cumin crushed coriander seeds garam masala finely chopped cilantro and mint red onion and 1 bell pepper, sliced yogurt whisked with 1 tbsp mint chutney">
+          <a class="card-media" href="seekh-kebab-skillet-bake-mint-raita.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg" alt="Seekh Kebab Skillet Bake with Mint Raita" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="seekh-kebab-skillet-bake-mint-raita.html">Seekh Kebab Skillet Bake with Mint Raita</a></h2>
+            <p class="card-desc">Juicy spiced minced lamb or beef seekh logs seared in a cast-iron skillet with blistered peppers, onions, and cooling mint raita.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 410 kcal</span>
+              <a class="card-open-cue" href="seekh-kebab-skillet-bake-mint-raita.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="saffron mutton yakhni pulao delicate basmati rice cooked in fragrant whole-spice mutton bone broth with caramelized onions and saffron. curries &amp; mains pakistani / mughlai bone-in lamb or mutton pieces aged basmati rice, soaked 30 min whole coriander seeds and 1 tbsp fennel seeds (for broth) onions, thinly sliced ghee ginger-garlic paste strained hot mutton broth (yakhni) saffron steeped in 2 tbsp warm milk">
+          <a class="card-media" href="saffron-mutton-yakhni-pulao.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg" alt="Saffron Mutton Yakhni Pulao" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="saffron-mutton-yakhni-pulao.html">Saffron Mutton Yakhni Pulao</a></h2>
+            <p class="card-desc">Delicate basmati rice cooked in fragrant whole-spice mutton bone broth with caramelized onions and saffron.</p>
+            <div class="card-footer-meta">
+              <span>80 min &middot; 6 servings &middot; 545 kcal</span>
+              <a class="card-open-cue" href="saffron-mutton-yakhni-pulao.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals" data-search="15-minute crispy hot-honey halloumi rice bowls golden pan-seared halloumi slices glazed in chili hot honey over warm jasmine rice, crisp cucumber, and avocado. 15-minute meals mediterranean fusion halloumi cheese, sliced 1/3-inch thick steamed jasmine or basmati rice, warmed chili hot honey olive oil diced persian cucumber avocado, sliced fresh lime juice and toasted sesame seeds">
+          <a class="card-media" href="15-minute-crispy-hot-honey-halloumi-bowls.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg" alt="15-Minute Crispy Hot-Honey Halloumi Rice Bowls" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-crispy-hot-honey-halloumi-bowls.html">15-Minute Crispy Hot-Honey Halloumi Rice Bowls</a></h2>
+            <p class="card-desc">Golden pan-seared halloumi slices glazed in chili hot honey over warm jasmine rice, crisp cucumber, and avocado.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 2 servings &middot; 510 kcal</span>
+              <a class="card-open-cue" href="15-minute-crispy-hot-honey-halloumi-bowls.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains" data-search="10-minute garlic tadka masoor dal fast-cooking split red lentils simmered with turmeric and finished with sizzling cumin, sliced garlic, and red chili ghee. 15-minute meals south asian split red lentils (masoor dal), rinsed water ground turmeric kosher salt ghee or butter whole cumin seeds garlic, thinly sliced dried red chilies">
+          <a class="card-media" href="10-minute-garlic-tadka-masoor-dal.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_black_dal_makhani_1796805450071.jpg" alt="10-Minute Garlic Tadka Masoor Dal" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="10-minute-garlic-tadka-masoor-dal.html">10-Minute Garlic Tadka Masoor Dal</a></h2>
+            <p class="card-desc">Fast-cooking split red lentils simmered with turmeric and finished with sizzling cumin, sliced garlic, and red chili ghee.</p>
+            <div class="card-footer-meta">
+              <span>12 min &middot; 3 servings &middot; 260 kcal</span>
+              <a class="card-open-cue" href="10-minute-garlic-tadka-masoor-dal.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals" data-search="15-minute ginger-scallion chicken lettuce cups savory seared ground chicken glazed with soy, fresh ginger, garlic, and scallions, scooped into crisp butter lettuce leaves. 15-minute meals asian fusion ground chicken sesame or neutral oil freshly grated ginger garlic, minced low-sodium soy sauce hoisin or oyster sauce scallions, thinly sliced crisp butter or romaine lettuce leaves">
+          <a class="card-media" href="15-minute-ginger-scallion-chicken-lettuce-cups.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg" alt="15-Minute Ginger-Scallion Chicken Lettuce Cups" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-ginger-scallion-chicken-lettuce-cups.html">15-Minute Ginger-Scallion Chicken Lettuce Cups</a></h2>
+            <p class="card-desc">Savory seared ground chicken glazed with soy, fresh ginger, garlic, and scallions, scooped into crisp butter lettuce leaves.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 3 servings &middot; 310 kcal</span>
+              <a class="card-open-cue" href="15-minute-ginger-scallion-chicken-lettuce-cups.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals" data-search="12-minute creamy gochujang &amp; butter udon thick, bouncy udon noodles emulsified in melted butter, sweet-spicy gochujang, garlic, heavy cream, and toasted nori. 15-minute meals korean fusion vacuum-packed fresh udon noodles unsalted butter korean gochujang chili paste garlic, minced heavy cream soy sauce noodle cooking water sliced scallions and sesame seeds">
+          <a class="card-media" href="12-minute-creamy-gochujang-butter-udon.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg" alt="12-Minute Creamy Gochujang &amp; Butter Udon" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="12-minute-creamy-gochujang-butter-udon.html">12-Minute Creamy Gochujang &amp; Butter Udon</a></h2>
+            <p class="card-desc">Thick, bouncy udon noodles emulsified in melted butter, sweet-spicy gochujang, garlic, heavy cream, and toasted nori.</p>
+            <div class="card-footer-meta">
+              <span>12 min &middot; 2 servings &middot; 490 kcal</span>
+              <a class="card-open-cue" href="12-minute-creamy-gochujang-butter-udon.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="15-minute crispy masala egg bhurji toast soft-scrambled spiced desi eggs with tomatoes, green chili, and cilantro piled onto buttery crisp toasted sourdough. 15-minute meals indian cafe eggs, lightly beaten salted butter, divided finely diced red onion finely diced roma tomato serrano chili, minced ground cumin and 0.25 tsp turmeric slices crusty sourdough bread chopped fresh cilantro">
+          <a class="card-media" href="15-minute-crispy-masala-egg-bhurji-toast.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg" alt="15-Minute Crispy Masala Egg Bhurji Toast" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-crispy-masala-egg-bhurji-toast.html">15-Minute Crispy Masala Egg Bhurji Toast</a></h2>
+            <p class="card-desc">Soft-scrambled spiced Desi eggs with tomatoes, green chili, and cilantro piled onto buttery crisp toasted sourdough.</p>
+            <div class="card-footer-meta">
+              <span>13 min &middot; 2 servings &middot; 360 kcal</span>
+              <a class="card-open-cue" href="15-minute-crispy-masala-egg-bhurji-toast.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains" data-search="15-minute lemon herb tandoori shrimp skillet jumbo shrimp marinated in tandoori spices and seared hot in garlic butter, finished with bright lemon juice and cilantro. 15-minute meals indo-coastal peeled deveined jumbo shrimp, patted dry unsalted butter or ghee tandoori masala spice kashmiri chili powder garlic, minced fresh lemon juice chopped cilantro">
+          <a class="card-media" href="15-minute-lemon-herb-tandoori-shrimp.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_garlic_shrimp_skillet_1796806776827.jpg" alt="15-Minute Lemon Herb Tandoori Shrimp Skillet" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-lemon-herb-tandoori-shrimp.html">15-Minute Lemon Herb Tandoori Shrimp Skillet</a></h2>
+            <p class="card-desc">Jumbo shrimp marinated in tandoori spices and seared hot in garlic butter, finished with bright lemon juice and cilantro.</p>
+            <div class="card-footer-meta">
+              <span>13 min &middot; 3 servings &middot; 255 kcal</span>
+              <a class="card-open-cue" href="15-minute-lemon-herb-tandoori-shrimp.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="10-minute whipped feta &amp; roasted red pepper flatbread warm blistered naan smeared with garlicky whipped feta, sweet roasted red peppers, za&#39;atar, and pomegranate molasses. 15-minute meals mediterranean stone-baked garlic naan or pita flatbreads feta cheese greek yogurt sliced jarred roasted red peppers extra-virgin olive oil za&#39;atar spice blend pomegranate molasses or balsamic glaze">
+          <a class="card-media" href="10-minute-whipped-feta-red-pepper-flatbread.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg" alt="10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="10-minute-whipped-feta-red-pepper-flatbread.html">10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</a></h2>
+            <p class="card-desc">Warm blistered naan smeared with garlicky whipped feta, sweet roasted red peppers, za&#39;atar, and pomegranate molasses.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 2 servings &middot; 390 kcal</span>
+              <a class="card-open-cue" href="10-minute-whipped-feta-red-pepper-flatbread.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals" data-search="15-minute chili crisp cucumber salad with crispy tofu smashed chilled persian cucumbers and pan-crisped tofu cubes tossed in black vinegar, soy, toasted sesame, and chili crisp. 15-minute meals asian fusion extra-firm tofu, pressed and cubed persian cucumbers, smashed and chopped crunchy chili crisp oil soy sauce rice vinegar or black vinegar cornstarch neutral oil for searing">
+          <a class="card-media" href="15-minute-chili-crisp-cucumber-tofu-salad.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg" alt="15-Minute Chili Crisp Cucumber Salad with Crispy Tofu" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-chili-crisp-cucumber-tofu-salad.html">15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</a></h2>
+            <p class="card-desc">Smashed chilled Persian cucumbers and pan-crisped tofu cubes tossed in black vinegar, soy, toasted sesame, and chili crisp.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 2 servings &middot; 325 kcal</span>
+              <a class="card-open-cue" href="15-minute-chili-crisp-cucumber-tofu-salad.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="15-minute garlic butter naan margherita pizza crisp garlic naan crusts topped with crushed san marzano tomatoes, fresh mozzarella pearls, basil, and chili flakes. 15-minute meals fusion pizza oven-baked garlic naan breads crushed canned tomatoes seasoned with 1 pinch salt fresh mozzarella, torn into bite-size pieces melted garlic butter fresh basil leaves crushed red pepper flakes">
+          <a class="card-media" href="15-minute-garlic-butter-naan-margherita.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg" alt="15-Minute Garlic Butter Naan Margherita Pizza" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-garlic-butter-naan-margherita.html">15-Minute Garlic Butter Naan Margherita Pizza</a></h2>
+            <p class="card-desc">Crisp garlic naan crusts topped with crushed San Marzano tomatoes, fresh mozzarella pearls, basil, and chili flakes.</p>
+            <div class="card-footer-meta">
+              <span>13 min &middot; 2 servings &middot; 440 kcal</span>
+              <a class="card-open-cue" href="15-minute-garlic-butter-naan-margherita.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy aloo tikki burger with tamarind slaw golden herb-spiced mashed potato and pea patties fried crisp, tucked inside toasted buns with tangy cabbage slaw and mint mayo. street food &amp; sides indian street food boiled russet potatoes, cooled and mashed steamed green peas, lightly crushed panko or fine breadcrumbs, plus extra for coating chaat masala and 0.5 tsp chili powder toasted brioche burger buns shredded red cabbage tossed with 2 tbsp tamarind glaze mint chutney mixed with 2 tbsp mayo">
+          <a class="card-media" href="crispy-aloo-tikki-burger-tamarind-slaw.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg" alt="Crispy Aloo Tikki Burger with Tamarind Slaw" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-aloo-tikki-burger-tamarind-slaw.html">Crispy Aloo Tikki Burger with Tamarind Slaw</a></h2>
+            <p class="card-desc">Golden herb-spiced mashed potato and pea patties fried crisp, tucked inside toasted buns with tangy cabbage slaw and mint mayo.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 420 kcal</span>
+              <a class="card-open-cue" href="crispy-aloo-tikki-burger-tamarind-slaw.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals" data-search="mumbai masala cheese toastie buttered white bread grilled golden around spiced masala mashed potato, green chutney, sliced cucumber, tomato, and sharp cheddar. street food &amp; sides indian street food soft sandwich bread softened salted butter green cilantro-mint chutney warm spiced turmeric-mustard mashed potato grated sharp cheddar cheese slices cucumber, tomato, and red onion chaat masala">
+          <a class="card-media" href="mumbai-masala-cheese-toastie.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg" alt="Mumbai Masala Cheese Toastie" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="mumbai-masala-cheese-toastie.html">Mumbai Masala Cheese Toastie</a></h2>
+            <p class="card-desc">Buttered white bread grilled golden around spiced masala mashed potato, green chutney, sliced cucumber, tomato, and sharp cheddar.</p>
+            <div class="card-footer-meta">
+              <span>18 min &middot; 2 servings &middot; 450 kcal</span>
+              <a class="card-open-cue" href="mumbai-masala-cheese-toastie.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals" data-search="crispy pani puri shots with spiced mint water hollow crispy semolina shells stuffed with spiced potato-chickpea mash and dunked in chilled tangy mint-tamarind pani. street food &amp; sides indian street food crispy hollow puri shells fresh mint and cilantro leaves packed green serrano chili and 0.5-inch ginger tamarind paste black salt (kala namak) and 1 tsp roasted cumin ice-cold water diced boiled potato mixed with chickpeas and chaat masala">
+          <a class="card-media" href="crispy-pani-puri-spiced-mint-water.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_pani_puri_shots_1796805450800.jpg" alt="Crispy Pani Puri Shots with Spiced Mint Water" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-pani-puri-spiced-mint-water.html">Crispy Pani Puri Shots with Spiced Mint Water</a></h2>
+            <p class="card-desc">Hollow crispy semolina shells stuffed with spiced potato-chickpea mash and dunked in chilled tangy mint-tamarind pani.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 4 servings &middot; 210 kcal</span>
+              <a class="card-open-cue" href="crispy-pani-puri-spiced-mint-water.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="chicken tikka kathi roll in flaky paratha charred spiced chicken tikka strips wrapped inside egg-griddled flaky parathas with crisp red onions, lime, and green chutney. street food &amp; sides indian street food boneless chicken thighs, cut into strips thick yogurt with 1 tbsp tikka spice and 1 tbsp lemon juice flaky lachha parathas eggs, lightly beaten thinly sliced red onions tossed in lime juice green mint chutney">
+          <a class="card-media" href="chicken-tikka-kathi-roll.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg" alt="Chicken Tikka Kathi Roll in Flaky Paratha" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="chicken-tikka-kathi-roll.html">Chicken Tikka Kathi Roll in Flaky Paratha</a></h2>
+            <p class="card-desc">Charred spiced chicken tikka strips wrapped inside egg-griddled flaky parathas with crisp red onions, lime, and green chutney.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 510 kcal</span>
+              <a class="card-open-cue" href="chicken-tikka-kathi-roll.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy hot-honey smashed potato party platter boiled baby potatoes smashed crisp, roasted golden with parmesan, and piled over sour cream with hot honey and pomegranate. street food &amp; sides modern street food baby yukon gold potatoes, scrubbed olive oil kosher salt and 0.5 tsp garlic powder grated parmigiano-reggiano thick sour cream or labneh chili hot honey pomegranate arils and snipped chives">
+          <a class="card-media" href="crispy-hot-honey-smashed-potato-platter.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg" alt="Crispy Hot-Honey Smashed Potato Party Platter" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-hot-honey-smashed-potato-platter.html">Crispy Hot-Honey Smashed Potato Party Platter</a></h2>
+            <p class="card-desc">Boiled baby potatoes smashed crisp, roasted golden with Parmesan, and piled over sour cream with hot honey and pomegranate.</p>
+            <div class="card-footer-meta">
+              <span>50 min &middot; 4 servings &middot; 390 kcal</span>
+              <a class="card-open-cue" href="crispy-hot-honey-smashed-potato-platter.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals" data-search="street-style paneer bhurji pav crumbled paneer sautéed in butter with onions, tomatoes, pav bhaji masala, and green chili, served beside toasted dinner rolls. street food &amp; sides indian street food paneer, crumbled fine by hand unsalted butter, divided onion and 1 tomato, finely chopped pav bhaji masala ground turmeric ladi pav or slider rolls, halved chopped cilantro and lemon wedges">
+          <a class="card-media" href="street-style-paneer-bhurji-pav.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg" alt="Street-Style Paneer Bhurji Pav" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="street-style-paneer-bhurji-pav.html">Street-Style Paneer Bhurji Pav</a></h2>
+            <p class="card-desc">Crumbled paneer sautéed in butter with onions, tomatoes, pav bhaji masala, and green chili, served beside toasted dinner rolls.</p>
+            <div class="card-footer-meta">
+              <span>20 min &middot; 3 servings &middot; 430 kcal</span>
+              <a class="card-open-cue" href="street-style-paneer-bhurji-pav.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides|15-Minute Meals" data-search="crunchy bhel puri with puffed rice &amp; mango airy puffed rice and crushed papdi tossed with diced tomato, onion, crisp mango, fine sev, mint chutney, and tamarind glaze. street food &amp; sides indian street food crisp puffed rice (murmura) crushed crunchy papdi or puri chips finely diced firm green mango or apple seeded diced tomato and red onion tamarind-date chutney spicy green mint chutney fine crunchy sev and cilantro">
+          <a class="card-media" href="crunchy-bhel-puri-puffed-rice.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg" alt="Crunchy Bhel Puri with Puffed Rice &amp; Mango" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crunchy-bhel-puri-puffed-rice.html">Crunchy Bhel Puri with Puffed Rice &amp; Mango</a></h2>
+            <p class="card-desc">Airy puffed rice and crushed papdi tossed with diced tomato, onion, crisp mango, fine sev, mint chutney, and tamarind glaze.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 4 servings &middot; 245 kcal</span>
+              <a class="card-open-cue" href="crunchy-bhel-puri-puffed-rice.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy korean-desi fried chicken bao buns fluffy steamed bao buns stuffed with crunchy spiced chicken tenders tossed in gochujang-tamarind glaze and pickled cucumbers. street food &amp; sides korean-desi fusion steamed folded lotus leaf bao buns boneless chicken strips cornstarch seasoned with 1 tsp kashmiri chili and salt gochujang mixed with 2 tbsp tamarind glaze and 1 tbsp honey quick-pickled sliced cucumbers toasted sesame seeds and cilantro">
+          <a class="card-media" href="korean-desi-fried-chicken-bao.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg" alt="Crispy Korean-Desi Fried Chicken Bao Buns" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="korean-desi-fried-chicken-bao.html">Crispy Korean-Desi Fried Chicken Bao Buns</a></h2>
+            <p class="card-desc">Fluffy steamed bao buns stuffed with crunchy spiced chicken tenders tossed in gochujang-tamarind glaze and pickled cucumbers.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 470 kcal</span>
+              <a class="card-open-cue" href="korean-desi-fried-chicken-bao.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="crispy rice paper tteokbokki with chili crisp chewy rolled rice paper cylinders pan-seared crisp and glazed in sweet-spicy gochujang, chili crisp, and melted mozzarella. 15-minute meals korean fusion round rice paper wrappers gochujang chili paste crunchy chili crisp oil soy sauce and 1 tbsp honey water shredded low-moisture mozzarella sliced scallions and sesame seeds">
+          <a class="card-media" href="crispy-rice-paper-tteokbokki-chili-crisp.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg" alt="Crispy Rice Paper Tteokbokki with Chili Crisp" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="crispy-rice-paper-tteokbokki-chili-crisp.html">Crispy Rice Paper Tteokbokki with Chili Crisp</a></h2>
+            <p class="card-desc">Chewy rolled rice paper cylinders pan-seared crisp and glazed in sweet-spicy gochujang, chili crisp, and melted mozzarella.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 2 servings &middot; 380 kcal</span>
+              <a class="card-open-cue" href="crispy-rice-paper-tteokbokki-chili-crisp.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="whipped ricotta &amp; hot-honey charred carrots cumin-roasted baby carrots caramelized in hot honey and plated over lemon-whipped ricotta with toasted pistachios. street food &amp; sides mediterranean fusion slender baby carrots, halved lengthwise olive oil ground cumin and 0.5 tsp kosher salt chili hot honey whole-milk ricotta cheese fresh lemon zest toasted pistachios, chopped">
+          <a class="card-media" href="whipped-ricotta-hot-honey-carrots.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg" alt="Whipped Ricotta &amp; Hot-Honey Charred Carrots" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="whipped-ricotta-hot-honey-carrots.html">Whipped Ricotta &amp; Hot-Honey Charred Carrots</a></h2>
+            <p class="card-desc">Cumin-roasted baby carrots caramelized in hot honey and plated over lemon-whipped ricotta with toasted pistachios.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 4 servings &middot; 310 kcal</span>
+              <a class="card-open-cue" href="whipped-ricotta-hot-honey-carrots.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="miso brown-butter mushroom congee velvety jasmine rice porridge enriched with white miso and topped with crispy brown-butter shiitake mushrooms and soft-boiled eggs. curries &amp; mains east asian comfort jasmine rice, rinsed chicken or vegetable broth white miso paste sliced shiitake or cremini mushrooms unsalted butter jammy 7-minute boiled eggs, halved sliced scallions and chili oil">
+          <a class="card-media" href="miso-brown-butter-mushroom-congee.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_miso_mushroom_congee_1796806778562.jpg" alt="Miso Brown-Butter Mushroom Congee" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="miso-brown-butter-mushroom-congee.html">Miso Brown-Butter Mushroom Congee</a></h2>
+            <p class="card-desc">Velvety jasmine rice porridge enriched with white miso and topped with crispy brown-butter shiitake mushrooms and soft-boiled eggs.</p>
+            <div class="card-footer-meta">
+              <span>45 min &middot; 4 servings &middot; 340 kcal</span>
+              <a class="card-open-cue" href="miso-brown-butter-mushroom-congee.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Street Food &amp; Sides" data-search="crispy smashed taco quesadillas with green chutney spiced ground beef pressed ultra-thin onto flour tortillas, seared crisp in a hot skillet with melted cheddar, onions, and mint chutney. 15-minute meals desi-mex fusion 85% lean ground beef or lamb flour street-taco tortillas cumin, coriander, and chili blend shredded sharp cheddar or monterey jack finely diced red onion green mint-cilantro chutney crema">
+          <a class="card-media" href="crispy-smashed-taco-quesadillas-chutney.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg" alt="Crispy Smashed Taco Quesadillas with Green Chutney" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="crispy-smashed-taco-quesadillas-chutney.html">Crispy Smashed Taco Quesadillas with Green Chutney</a></h2>
+            <p class="card-desc">Spiced ground beef pressed ultra-thin onto flour tortillas, seared crisp in a hot skillet with melted cheddar, onions, and mint chutney.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 3 servings &middot; 440 kcal</span>
+              <a class="card-open-cue" href="crispy-smashed-taco-quesadillas-chutney.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="roasted tomato &amp; coconut curry dumpling bake frozen potstickers baked directly in a rich coconut red curry and cherry tomato broth until silky underneath and golden on top. curries &amp; mains thai-asian fusion frozen chicken or vegetable dumplings 13.5-oz full-fat coconut milk red curry paste cherry tomatoes soy sauce and 1 tsp brown sugar crunchy chili crisp oil fresh cilantro and lime wedges">
+          <a class="card-media" href="roasted-tomato-coconut-curry-dumpling-bake.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg" alt="Roasted Tomato &amp; Coconut Curry Dumpling Bake" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="roasted-tomato-coconut-curry-dumpling-bake.html">Roasted Tomato &amp; Coconut Curry Dumpling Bake</a></h2>
+            <p class="card-desc">Frozen potstickers baked directly in a rich coconut red curry and cherry tomato broth until silky underneath and golden on top.</p>
+            <div class="card-footer-meta">
+              <span>27 min &middot; 3 servings &middot; 450 kcal</span>
+              <a class="card-open-cue" href="roasted-tomato-coconut-curry-dumpling-bake.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="snow globe rosemary &amp; cranberry winter spritz sparkling zero-proof winter spritz poured over a frozen rosemary-and-cranberry ice dome with spiced pear syrup and ginger beer. drinks &amp; desserts seasonal mocktail fresh rosemary, trimmed fresh cranberries chilled 100% cranberry juice spiced pear or cinnamon simple syrup fresh blood orange or lemon juice chilled dry ginger beer fresh blood orange slices">
+          <a class="card-media" href="snow-globe-rosemary-cranberry-winter-spritz.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_cranberry_winter_spritz_1796806778449.jpg" alt="Snow Globe Rosemary &amp; Cranberry Winter Spritz" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="snow-globe-rosemary-cranberry-winter-spritz.html">Snow Globe Rosemary &amp; Cranberry Winter Spritz</a></h2>
+            <p class="card-desc">Sparkling zero-proof winter spritz poured over a frozen rosemary-and-cranberry ice dome with spiced pear syrup and ginger beer.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 2 servings &middot; 115 kcal</span>
+              <a class="card-open-cue" href="snow-globe-rosemary-cranberry-winter-spritz.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts" data-search="brown-butter cranberry orange swirl babka tender brioche braided around tart cranberry-orange jam, browned butter, and cardamom, glazed warm from the oven. drinks &amp; desserts bakery &amp; pastry all-purpose flour instant dry yeast granulated sugar warm whole milk eggs, room temperature browned unsalted butter, cooled fresh cranberries dark brown sugar and 1 tbsp orange zest ground cardamom">
+          <a class="card-media" href="brown-butter-cranberry-orange-babka.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg" alt="Brown-Butter Cranberry Orange Swirl Babka" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="brown-butter-cranberry-orange-babka.html">Brown-Butter Cranberry Orange Swirl Babka</a></h2>
+            <p class="card-desc">Tender brioche braided around tart cranberry-orange jam, browned butter, and cardamom, glazed warm from the oven.</p>
+            <div class="card-footer-meta">
+              <span>70 min &middot; 8 servings &middot; 365 kcal</span>
+              <a class="card-open-cue" href="brown-butter-cranberry-orange-babka.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts" data-search="salted pistachio &amp; rosewater kulfi pops no-churn caramelized condensed-milk kulfi scented with cardamom, saffron, rosewater, and toasted salted pistachios. drinks &amp; desserts south asian dessert 14-oz sweetened condensed milk 12-oz evaporated milk heavy cream ground green cardamom culinary rosewater roasted salted pistachios, finely chopped saffron threads">
+          <a class="card-media" href="salted-pistachio-rosewater-kulfi-pops.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg" alt="Salted Pistachio &amp; Rosewater Kulfi Pops" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="salted-pistachio-rosewater-kulfi-pops.html">Salted Pistachio &amp; Rosewater Kulfi Pops</a></h2>
+            <p class="card-desc">No-churn caramelized condensed-milk kulfi scented with cardamom, saffron, rosewater, and toasted salted pistachios.</p>
+            <div class="card-footer-meta">
+              <span>25 min &middot; 6 servings &middot; 240 kcal</span>
+              <a class="card-open-cue" href="salted-pistachio-rosewater-kulfi-pops.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="cardamom spiced dark hot chocolate with marshmallow foam rich 70% dark chocolate melted into whole milk with crushed cardamom and cinnamon, crowned with toasted marshmallow cream. drinks &amp; desserts cozy cafe drinks whole milk (or barista oat milk) 70% dark chocolate, finely chopped unsweetened cocoa powder ground green cardamom and 1 pinch cinnamon maple syrup or brown sugar whipped cream or marshmallow fluff cold foam flaky sea salt">
+          <a class="card-media" href="cardamom-spiced-dark-hot-chocolate.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/recipe_cardamom_dark_hot_chocolate_1796805451824.jpg" alt="Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="cardamom-spiced-dark-hot-chocolate.html">Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</a></h2>
+            <p class="card-desc">Rich 70% dark chocolate melted into whole milk with crushed cardamom and cinnamon, crowned with toasted marshmallow cream.</p>
+            <div class="card-footer-meta">
+              <span>10 min &middot; 2 servings &middot; 320 kcal</span>
+              <a class="card-open-cue" href="cardamom-spiced-dark-hot-chocolate.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains" data-search="crispy honey garlic salmon bites (20-minute skillet) bite-sized salmon cubes seared crisp in butter and tossed in a glossy honey, garlic, soy, and fresh lemon glaze. 15-minute meals american salmon honey garlic skillet 20 minute high protein weeknight dinner skinless center-cut salmon fillet, cut into 1-inch cubes cornstarch garlic powder, smoked paprika, and kosher salt blend avocado oil or neutral oil unsalted butter garlic, finely minced wildflower honey low-sodium soy sauce fresh lemon juice toasted sesame seeds and sliced scallions for garnish">
+          <a class="card-media" href="crispy-honey-garlic-salmon-bites.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/honey_garlic_salmon_1797151399805.jpg" alt="Crispy Honey Garlic Salmon Bites (20-Minute Skillet)" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="crispy-honey-garlic-salmon-bites.html">Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</a></h2>
+            <p class="card-desc">Bite-sized salmon cubes seared crisp in butter and tossed in a glossy honey, garlic, soy, and fresh lemon glaze.</p>
+            <div class="card-footer-meta">
+              <span>20 min &middot; 4 servings &middot; 390 kcal</span>
+              <a class="card-open-cue" href="crispy-honey-garlic-salmon-bites.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="creamy tuscan marry me chicken golden pan-seared chicken cutlets simmered in a rich sun-dried tomato, garlic, parmesan, and basil cream sauce with spinach. curries &amp; mains european/italian creamy chicken chicken marry me chicken skillet parmesan main course boneless skinless chicken breasts, halved horizontally into thin cutlets all-purpose flour or gluten-free blend olive oil (plus 1 tbsp oil from sun-dried tomato jar) garlic, minced oil-packed sun-dried tomatoes, chopped low-sodium chicken broth heavy cream freshly grated parmigiano reggiano baby spinach and torn fresh basil leaves italian oregano and crushed red pepper flakes">
+          <a class="card-media" href="creamy-tuscan-marry-me-chicken.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/tuscan_marry_chicken_1797151398832.jpg" alt="Creamy Tuscan Marry Me Chicken" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="creamy-tuscan-marry-me-chicken.html">Creamy Tuscan Marry Me Chicken</a></h2>
+            <p class="card-desc">Golden pan-seared chicken cutlets simmered in a rich sun-dried tomato, garlic, parmesan, and basil cream sauce with spinach.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 510 kcal</span>
+              <a class="card-open-cue" href="creamy-tuscan-marry-me-chicken.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Curries &amp; Mains" data-categories="Curries &amp; Mains" data-search="brown butter sage pumpkin ravioli tender pumpkin-filled pasta tossed in nutty browned butter with crispy fried sage leaves, toasted hazelnuts, and shaved parmigiano. curries &amp; mains european/italian pasta ravioli brown butter pumpkin sage main course fresh refrigerated or frozen pumpkin ravioli unsalted european-style butter fresh sage, whole roasted hazelnuts or walnuts, roughly chopped starchy pasta cooking water freshly grated nutmeg and black pepper fresh lemon juice shaved parmigiano reggiano">
+          <a class="card-media" href="brown-butter-sage-pumpkin-ravioli.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/sage_pumpkin_ravioli_1797151401681.jpg" alt="Brown Butter Sage Pumpkin Ravioli" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Curries &amp; Mains</span>
+            <h2 class="card-title"><a href="brown-butter-sage-pumpkin-ravioli.html">Brown Butter Sage Pumpkin Ravioli</a></h2>
+            <p class="card-desc">Tender pumpkin-filled pasta tossed in nutty browned butter with crispy fried sage leaves, toasted hazelnuts, and shaved Parmigiano.</p>
+            <div class="card-footer-meta">
+              <span>18 min &middot; 4 servings &middot; 470 kcal</span>
+              <a class="card-open-cue" href="brown-butter-sage-pumpkin-ravioli.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy smashed potatoes with garlic herb aioli boiled baby gold potatoes pressed flat with crisp lacy oven-baked edges, sea salt, rosemary, and a bright garlic herb aioli. street food &amp; sides american crispy potatoes potatoes aioli roasted appetizer side dish baby yukon gold potatoes, uniform size extra-virgin olive oil unsalted butter, melted fresh rosemary and flat-leaf parsley, finely chopped flaky sea salt and cracked black pepper thick mayonnaise garlic, finely grated into a paste fresh lemon juice and dijon mustard">
+          <a class="card-media" href="crispy-smashed-potatoes-garlic-herb-aioli.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/garlic_smashed_potatoes_1797151401415.jpg" alt="Crispy Smashed Potatoes with Garlic Herb Aioli" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-smashed-potatoes-garlic-herb-aioli.html">Crispy Smashed Potatoes with Garlic Herb Aioli</a></h2>
+            <p class="card-desc">Boiled baby gold potatoes pressed flat with crisp lacy oven-baked edges, sea salt, rosemary, and a bright garlic herb aioli.</p>
+            <div class="card-footer-meta">
+              <span>50 min &middot; 4 servings &middot; 340 kcal</span>
+              <a class="card-open-cue" href="crispy-smashed-potatoes-garlic-herb-aioli.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts" data-search="no-bake biscoff lotus cheesecake cups layered caramelized speculoos biscuit crust, silky vanilla cream cheese mousse, melted biscoff spread, and crisp whipped topping. drinks &amp; desserts european/italian biscoff cheesecake no-bake dessert lotus lotus biscoff caramelized cookies (18 crushed, 6 whole for garnish) unsalted butter, melted full-fat block cream cheese, softened smooth lotus biscoff cookie butter spread, divided powdered confectioners sugar pure vanilla extract and a pinch of fine salt cold heavy whipping cream">
+          <a class="card-media" href="no-bake-biscoff-cheesecake-cups.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/biscoff_cheesecake_cups_1797151403166.jpg" alt="No-Bake Biscoff Lotus Cheesecake Cups" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="no-bake-biscoff-cheesecake-cups.html">No-Bake Biscoff Lotus Cheesecake Cups</a></h2>
+            <p class="card-desc">Layered caramelized speculoos biscuit crust, silky vanilla cream cheese mousse, melted Biscoff spread, and crisp whipped topping.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 6 servings &middot; 440 kcal</span>
+              <a class="card-open-cue" href="no-bake-biscoff-cheesecake-cups.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="15-Minute Meals" data-categories="15-Minute Meals|Curries &amp; Mains" data-search="15-minute creamy garlic parmesan pasta al dente fettuccine ribbons glossed in toasted garlic butter, savory chicken broth, heavy cream, parmigiano reggiano, and black pepper. 15-minute meals italian pasta garlic parmesan 15 minute italian fettuccine weeknight fettuccine or linguine pasta unsalted butter garlic, finely minced chicken or vegetable broth heavy cream freshly grated parmigiano reggiano, plus curls for serving cracked black pepper and kosher salt fresh flat-leaf parsley, finely chopped">
+          <a class="card-media" href="15-minute-creamy-garlic-parmesan-pasta.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/creamy_garlic_parmesan_pasta_1797152461142.jpg" alt="15-Minute Creamy Garlic Parmesan Pasta" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">15-Minute Meals</span>
+            <h2 class="card-title"><a href="15-minute-creamy-garlic-parmesan-pasta.html">15-Minute Creamy Garlic Parmesan Pasta</a></h2>
+            <p class="card-desc">Al dente fettuccine ribbons glossed in toasted garlic butter, savory chicken broth, heavy cream, Parmigiano Reggiano, and black pepper.</p>
+            <div class="card-footer-meta">
+              <span>15 min &middot; 4 servings &middot; 520 kcal</span>
+              <a class="card-open-cue" href="15-minute-creamy-garlic-parmesan-pasta.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="crispy korean fried chicken bites ultra-crunchy double-fried chicken thigh bites coated in a sticky sweet-spicy gochujang, honey, soy, and toasted garlic glaze. street food &amp; sides korean korean fried chicken gochujang street food crispy honey garlic boneless skinless chicken thighs, cut into 1-inch bite pieces potato starch or cornstarch garlic powder, ground ginger, and kosher salt gochujang korean chili paste honey soy sauce rice vinegar and toasted sesame oil garlic, minced toasted sesame seeds and sliced green scallions">
+          <a class="card-media" href="crispy-korean-fried-chicken-bites.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/korean_fried_chicken_bites_1797152461434.jpg" alt="Crispy Korean Fried Chicken Bites" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="crispy-korean-fried-chicken-bites.html">Crispy Korean Fried Chicken Bites</a></h2>
+            <p class="card-desc">Ultra-crunchy double-fried chicken thigh bites coated in a sticky sweet-spicy gochujang, honey, soy, and toasted garlic glaze.</p>
+            <div class="card-footer-meta">
+              <span>30 min &middot; 4 servings &middot; 460 kcal</span>
+              <a class="card-open-cue" href="crispy-korean-fried-chicken-bites.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="loaded philly cheesesteak sliders buttery garlic-herb brioche sliders layered with seared shaved ribeye steak, caramelized onions, sweet bell peppers, and melted provolone. street food &amp; sides american philly cheesesteak sliders beef provolone comfort food party soft brioche or hawaiian slider buns, halved horizontally thinly shaved ribeye steak or sirloin sweet yellow onion, thinly sliced green bell pepper, thinly sliced sharp provolone cheese unsalted butter, divided worcestershire sauce garlic, minced with 1 tbsp fresh chopped parsley">
+          <a class="card-media" href="loaded-philly-cheesesteak-sliders.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/philly_cheesesteak_sliders_1797152462401.jpg" alt="Loaded Philly Cheesesteak Sliders" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="loaded-philly-cheesesteak-sliders.html">Loaded Philly Cheesesteak Sliders</a></h2>
+            <p class="card-desc">Buttery garlic-herb brioche sliders layered with seared shaved ribeye steak, caramelized onions, sweet bell peppers, and melted provolone.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 6 servings &middot; 485 kcal</span>
+              <a class="card-open-cue" href="loaded-philly-cheesesteak-sliders.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Street Food &amp; Sides" data-categories="Street Food &amp; Sides" data-search="caramelized onion &amp; gruyère smash burgers double lacy-edged smashed beef patties melted under nutty aged gruyère cheese, mahogany caramelized onions, arugula, and whole-grain dijon aioli. street food &amp; sides american / french smash burger gruyere caramelized onions burger beef street food 80/20 ground chuck beef, divided into 8 loose 2.5-oz balls yellow onions, thinly sliced unsalted butter and 1 tsp balsamic vinegar aged gruyère cheese, thinly sliced sesame brioche burger buns, butter-toasted mayonnaise and 1.5 tbsp whole-grain dijon mustard baby arugula leaves kosher salt and freshly cracked black pepper">
+          <a class="card-media" href="caramelized-onion-gruyere-smash-burgers.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/onion_gruyere_smash_burgers_1797152463023.jpg" alt="Caramelized Onion &amp; Gruyère Smash Burgers" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Street Food &amp; Sides</span>
+            <h2 class="card-title"><a href="caramelized-onion-gruyere-smash-burgers.html">Caramelized Onion &amp; Gruyère Smash Burgers</a></h2>
+            <p class="card-desc">Double lacy-edged smashed beef patties melted under nutty aged Gruyère cheese, mahogany caramelized onions, arugula, and whole-grain Dijon aioli.</p>
+            <div class="card-footer-meta">
+              <span>35 min &middot; 4 servings &middot; 610 kcal</span>
+              <a class="card-open-cue" href="caramelized-onion-gruyere-smash-burgers.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="dir-card" data-category="Drinks &amp; Desserts" data-categories="Drinks &amp; Desserts|15-Minute Meals" data-search="warm chocolate lava mug cake rich single-serve dark cocoa sponge baked in two minutes around a molten melted chocolate truffle core with flaky sea salt. drinks &amp; desserts dessert mug cake chocolate lava cake dessert 5 minute single serve all-purpose flour unsweetened dutch-process cocoa powder granulated sugar or fine brown sugar baking powder and 1 pinch fine kosher salt whole milk (or oat milk) melted unsalted butter or neutral oil pure vanilla extract 70% dark chocolate truffles or squares (about 0.75 oz)">
+          <a class="card-media" href="warm-chocolate-lava-mug-cake.html" tabindex="-1" aria-hidden="true">
+            <img src="../src/assets/images/chocolate_lava_mug_cake_1797152465067.jpg" alt="Warm Chocolate Lava Mug Cake" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <span class="cat-badge">Drinks &amp; Desserts</span>
+            <h2 class="card-title"><a href="warm-chocolate-lava-mug-cake.html">Warm Chocolate Lava Mug Cake</a></h2>
+            <p class="card-desc">Rich single-serve dark cocoa sponge baked in two minutes around a molten melted chocolate truffle core with flaky sea salt.</p>
+            <div class="card-footer-meta">
+              <span>5 min &middot; 1 servings &middot; 410 kcal</span>
+              <a class="card-open-cue" href="warm-chocolate-lava-mug-cake.html">Cook Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="dir-empty" hidden>
+        <h3>No matching recipes found</h3>
+        <p>Try another ingredient or reset your category filter.</p>
+        <button type="button" class="btn-reset" id="dir-reset-btn">Show All 60 Recipes</button>
+      </div>
     </main>
     <script>
       var c = document.getElementById("canonical-link");
@@ -153,47 +932,66 @@
 
       (function () {
         var bar = document.getElementById("dir-category-bar");
+        var searchInput = document.getElementById("dir-search-input");
+        var searchClear = document.getElementById("dir-search-clear");
         var countEl = document.getElementById("dir-count");
-        var sections = Array.prototype.slice.call(document.querySelectorAll(".cat-section"));
-        var items = Array.prototype.slice.call(document.querySelectorAll(".dir-recipe-item"));
+        var emptyEl = document.getElementById("dir-empty");
+        var resetBtn = document.getElementById("dir-reset-btn");
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".dir-card"));
         if (!bar || !countEl) return;
 
-        function applyFilter(selected) {
+        var activeCat = "All";
+
+        function applyFilters() {
+          var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+          if (searchClear) searchClear.classList.toggle("visible", q.length > 0);
+
           var buttons = bar.querySelectorAll(".cat-btn");
           for (var i = 0; i < buttons.length; i++) {
-            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === selected ? "true" : "false");
+            buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-category") === activeCat ? "true" : "false");
           }
 
-          var totalVisible = 0;
-          for (var s = 0; s < sections.length; s++) {
-            var sec = sections[s];
-            var secCat = sec.getAttribute("data-section-category");
-            var secItems = sec.querySelectorAll(".dir-recipe-item");
-            var secVisible = 0;
-            for (var j = 0; j < secItems.length; j++) {
-              var li = secItems[j];
-              var cats = (li.getAttribute("data-categories") || li.getAttribute("data-category") || "").split("|");
-              var show = selected === "All" || cats.indexOf(selected) !== -1 || secCat === selected;
-              li.hidden = !show;
-              if (show) {
-                secVisible++;
-                totalVisible++;
-              }
-            }
-            sec.hidden = secVisible === 0;
-            var badge = sec.querySelector(".section-badge");
-            if (badge) badge.textContent = secVisible + (secVisible === 1 ? " recipe" : " recipes");
+          var visible = 0;
+          for (var j = 0; j < cards.length; j++) {
+            var card = cards[j];
+            var cats = (card.getAttribute("data-categories") || card.getAttribute("data-category") || "").split("|");
+            var matchesCat = activeCat === "All" || cats.indexOf(activeCat) !== -1;
+            var matchesSearch = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+            var show = matchesCat && matchesSearch;
+            card.hidden = !show;
+            if (show) visible++;
           }
-          countEl.textContent = totalVisible + (totalVisible === 1 ? " recipe" : " recipes");
+
+          countEl.textContent = visible + (visible === 1 ? " recipe" : " recipes");
+          if (emptyEl) emptyEl.hidden = visible > 0;
         }
 
         bar.addEventListener("click", function (e) {
           var btn = e.target.closest(".cat-btn");
           if (!btn) return;
-          applyFilter(btn.getAttribute("data-category") || "All");
+          activeCat = btn.getAttribute("data-category") || "All";
+          applyFilters();
         });
 
-        applyFilter("All");
+        if (searchInput) {
+          searchInput.addEventListener("input", applyFilters);
+        }
+        if (searchClear && searchInput) {
+          searchClear.addEventListener("click", function () {
+            searchInput.value = "";
+            applyFilters();
+            searchInput.focus();
+          });
+        }
+        if (resetBtn && searchInput) {
+          resetBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            activeCat = "All";
+            applyFilters();
+          });
+        }
+
+        applyFilters();
       })();
     </script>
     <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>

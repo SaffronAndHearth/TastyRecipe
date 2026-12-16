@@ -1446,6 +1446,60 @@
         text-underline-offset: 3px;
       }
 
+      .footer-directory {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .footer-dir-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 640px) {
+        .footer-dir-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 980px) {
+        .footer-dir-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 24px;
+        }
+      }
+
+      .footer-dir-cat {
+        margin: 0 0 8px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .footer-dir-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .footer-dir-list a {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--ink-secondary);
+        text-decoration: none;
+      }
+
+      .footer-dir-list a:hover {
+        color: var(--accent-terracotta);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
       .footer-bottom {
         margin-top: 32px;
         padding-top: 20px;
@@ -1740,6 +1794,94 @@
             </ul>
           </div>
         </div>
+
+        <section class="footer-directory" aria-label="Browse All Recipes">
+          <h3 class="footer-heading">Browse All Recipes</h3>
+          <div class="footer-dir-grid">
+            <!-- FOOTER_DIRECTORY_START -->
+            <div class="footer-dir-col">
+              <h4 class="footer-dir-cat">15-Minute Meals (15)</h4>
+              <ul class="footer-dir-list">
+                <li><a href="recipes/crispy-chili-crisp-smash-parathas.html">Crispy Chili-Crisp Smash Parathas with Jammy Egg</a></li>
+                <li><a href="recipes/15-minute-garlic-chili-oil-hand-cut-noodles.html">15-Minute Garlic Chili Oil Hand-Cut Noodles</a></li>
+                <li><a href="recipes/15-minute-crispy-hot-honey-halloumi-bowls.html">15-Minute Crispy Hot-Honey Halloumi Rice Bowls</a></li>
+                <li><a href="recipes/10-minute-garlic-tadka-masoor-dal.html">10-Minute Garlic Tadka Masoor Dal</a></li>
+                <li><a href="recipes/15-minute-ginger-scallion-chicken-lettuce-cups.html">15-Minute Ginger-Scallion Chicken Lettuce Cups</a></li>
+                <li><a href="recipes/12-minute-creamy-gochujang-butter-udon.html">12-Minute Creamy Gochujang &amp; Butter Udon</a></li>
+                <li><a href="recipes/15-minute-crispy-masala-egg-bhurji-toast.html">15-Minute Crispy Masala Egg Bhurji Toast</a></li>
+                <li><a href="recipes/15-minute-lemon-herb-tandoori-shrimp.html">15-Minute Lemon Herb Tandoori Shrimp Skillet</a></li>
+                <li><a href="recipes/10-minute-whipped-feta-red-pepper-flatbread.html">10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</a></li>
+                <li><a href="recipes/15-minute-chili-crisp-cucumber-tofu-salad.html">15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</a></li>
+                <li><a href="recipes/15-minute-garlic-butter-naan-margherita.html">15-Minute Garlic Butter Naan Margherita Pizza</a></li>
+                <li><a href="recipes/crispy-rice-paper-tteokbokki-chili-crisp.html">Crispy Rice Paper Tteokbokki with Chili Crisp</a></li>
+                <li><a href="recipes/crispy-smashed-taco-quesadillas-chutney.html">Crispy Smashed Taco Quesadillas with Green Chutney</a></li>
+                <li><a href="recipes/crispy-honey-garlic-salmon-bites.html">Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</a></li>
+                <li><a href="recipes/15-minute-creamy-garlic-parmesan-pasta.html">15-Minute Creamy Garlic Parmesan Pasta</a></li>
+              </ul>
+            </div>
+            <div class="footer-dir-col">
+              <h4 class="footer-dir-cat">Curries &amp; Mains (18)</h4>
+              <ul class="footer-dir-list">
+                <li><a href="recipes/smoky-charcoal-butter-chicken-karahi.html">Smoky Charcoal Butter Chicken Karahi</a></li>
+                <li><a href="recipes/lahori-chargha-spiced-crispy-chicken-skewers.html">Lahori Chargha-Spiced Crispy Chicken Skewers</a></li>
+                <li><a href="recipes/cranberry-rosemary-baked-feta-rigatoni.html">Cranberry-Rosemary Baked Feta Rigatoni</a></li>
+                <li><a href="recipes/hyderabadi-dum-chicken-biryani.html">Hyderabadi Dum Chicken Biryani</a></li>
+                <li><a href="recipes/charred-garlic-butter-paneer-masala.html">Charred Garlic Butter Paneer Masala</a></li>
+                <li><a href="recipes/slow-simmered-beef-nihari.html">Slow-Simmered Beef Nihari with Ginger &amp; Lemon</a></li>
+                <li><a href="recipes/creamy-black-dal-makhani.html">Creamy Black Dal Makhani</a></li>
+                <li><a href="recipes/peshawari-charsi-mutton-karahi.html">Peshawari Charsi Mutton Karahi</a></li>
+                <li><a href="recipes/smoky-aloo-gobhi-toasted-cumin.html">Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</a></li>
+                <li><a href="recipes/kashmiri-rogan-josh-lamb-curry.html">Kashmiri Rogan Josh Lamb Curry</a></li>
+                <li><a href="recipes/palak-paneer-charred-garlic-tadka.html">Palak Paneer with Charred Garlic Tadka</a></li>
+                <li><a href="recipes/lahori-chana-masala-pickled-onions.html">Lahori Chana Masala with Pickled Red Onions</a></li>
+                <li><a href="recipes/seekh-kebab-skillet-bake-mint-raita.html">Seekh Kebab Skillet Bake with Mint Raita</a></li>
+                <li><a href="recipes/saffron-mutton-yakhni-pulao.html">Saffron Mutton Yakhni Pulao</a></li>
+                <li><a href="recipes/miso-brown-butter-mushroom-congee.html">Miso Brown-Butter Mushroom Congee</a></li>
+                <li><a href="recipes/roasted-tomato-coconut-curry-dumpling-bake.html">Roasted Tomato &amp; Coconut Curry Dumpling Bake</a></li>
+                <li><a href="recipes/creamy-tuscan-marry-me-chicken.html">Creamy Tuscan Marry Me Chicken</a></li>
+                <li><a href="recipes/brown-butter-sage-pumpkin-ravioli.html">Brown Butter Sage Pumpkin Ravioli</a></li>
+              </ul>
+            </div>
+            <div class="footer-dir-col">
+              <h4 class="footer-dir-cat">Street Food &amp; Sides (16)</h4>
+              <ul class="footer-dir-list">
+                <li><a href="recipes/karachi-bun-kebab-green-tamarind-chutney.html">Karachi Bun Kebab with Green Tamarind Chutney</a></li>
+                <li><a href="recipes/crispy-punjabi-samosa-chaat.html">Crispy Punjabi Samosa Chaat</a></li>
+                <li><a href="recipes/crispy-tandoori-masala-loaded-fries.html">Crispy Tandoori Masala Loaded Fries</a></li>
+                <li><a href="recipes/crispy-aloo-tikki-burger-tamarind-slaw.html">Crispy Aloo Tikki Burger with Tamarind Slaw</a></li>
+                <li><a href="recipes/mumbai-masala-cheese-toastie.html">Mumbai Masala Cheese Toastie</a></li>
+                <li><a href="recipes/crispy-pani-puri-spiced-mint-water.html">Crispy Pani Puri Shots with Spiced Mint Water</a></li>
+                <li><a href="recipes/chicken-tikka-kathi-roll.html">Chicken Tikka Kathi Roll in Flaky Paratha</a></li>
+                <li><a href="recipes/crispy-hot-honey-smashed-potato-platter.html">Crispy Hot-Honey Smashed Potato Party Platter</a></li>
+                <li><a href="recipes/street-style-paneer-bhurji-pav.html">Street-Style Paneer Bhurji Pav</a></li>
+                <li><a href="recipes/crunchy-bhel-puri-puffed-rice.html">Crunchy Bhel Puri with Puffed Rice &amp; Mango</a></li>
+                <li><a href="recipes/korean-desi-fried-chicken-bao.html">Crispy Korean-Desi Fried Chicken Bao Buns</a></li>
+                <li><a href="recipes/whipped-ricotta-hot-honey-carrots.html">Whipped Ricotta &amp; Hot-Honey Charred Carrots</a></li>
+                <li><a href="recipes/crispy-smashed-potatoes-garlic-herb-aioli.html">Crispy Smashed Potatoes with Garlic Herb Aioli</a></li>
+                <li><a href="recipes/crispy-korean-fried-chicken-bites.html">Crispy Korean Fried Chicken Bites</a></li>
+                <li><a href="recipes/loaded-philly-cheesesteak-sliders.html">Loaded Philly Cheesesteak Sliders</a></li>
+                <li><a href="recipes/caramelized-onion-gruyere-smash-burgers.html">Caramelized Onion &amp; Gruyère Smash Burgers</a></li>
+              </ul>
+            </div>
+            <div class="footer-dir-col">
+              <h4 class="footer-dir-cat">Drinks &amp; Desserts (11)</h4>
+              <ul class="footer-dir-list">
+                <li><a href="recipes/saffron-pistachio-mango-lassi-float.html">Saffron Pistachio Mango Lassi Float</a></li>
+                <li><a href="recipes/toasted-hojicha-brown-sugar-oat-latte.html">Toasted Hojicha Brown Sugar Oat Latte</a></li>
+                <li><a href="recipes/pistachio-kunafa-crack-shell-tiramisu.html">Pistachio Kunafa Crack-Shell Chocolate Tiramisu</a></li>
+                <li><a href="recipes/spiced-karak-masala-chai.html">Spiced Karak Masala Chai</a></li>
+                <li><a href="recipes/warm-gulab-jamun-cardamom-cheesecake-tart.html">Warm Gulab Jamun Cardamom Cheesecake Tart</a></li>
+                <li><a href="recipes/snow-globe-rosemary-cranberry-winter-spritz.html">Snow Globe Rosemary &amp; Cranberry Winter Spritz</a></li>
+                <li><a href="recipes/brown-butter-cranberry-orange-babka.html">Brown-Butter Cranberry Orange Swirl Babka</a></li>
+                <li><a href="recipes/salted-pistachio-rosewater-kulfi-pops.html">Salted Pistachio &amp; Rosewater Kulfi Pops</a></li>
+                <li><a href="recipes/cardamom-spiced-dark-hot-chocolate.html">Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</a></li>
+                <li><a href="recipes/no-bake-biscoff-cheesecake-cups.html">No-Bake Biscoff Lotus Cheesecake Cups</a></li>
+                <li><a href="recipes/warm-chocolate-lava-mug-cake.html">Warm Chocolate Lava Mug Cake</a></li>
+              </ul>
+            </div>
+            <!-- FOOTER_DIRECTORY_END -->
+          </div>
+        </section>
 
         <div class="footer-bottom">
           <span>&copy; 2026 Saffron &amp; Hearth. All recipes kitchen-tested for home cooks.</span>
