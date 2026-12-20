@@ -81,7 +81,7 @@
           '<div><span class="stat-label">Calories</span><span class="stat-value">' + recipe.calories + ' kcal</span></div>' +
         '</div>' +
         '<div class="recipe-hero-img-wrap">' +
-          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title) + '" referrerpolicy="no-referrer" />' +
+          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title + (summary ? " – " + summary : "")) + '" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />' +
         '</div>' +
         '<section aria-labelledby="ingredients-heading">' +
           '<div class="ingredients-header">' +
@@ -133,8 +133,6 @@
         '<nav class="footer-links" aria-label="Footer navigation">' +
           '<a href="../index.html">Home</a>' +
           '<a href="index.html">All 60 Recipe Guides</a>' +
-          '<a href="../index.html#about">About</a>' +
-          '<a href="../index.html#privacy">Privacy</a>' +
         '</nav>' +
       '</div>' +
     '</footer>';

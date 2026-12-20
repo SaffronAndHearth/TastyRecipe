@@ -1,5 +1,5 @@
 /**
- * Saffron & Hearth — External Recipes Database (50 Kitchen-Tested Dishes)
+ * Saffron & Hearth — External Recipes Database (65 Kitchen-Tested Dishes)
  * Add new recipes by adding a comma after the last object and pasting new objects.
  *
  * Schema:
@@ -654,7 +654,7 @@ const RECIPES = [
     cookTime: "45 min",
     servings: 4,
     calories: 575,
-    image: "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg",
+    image: "src/assets/images/peshawari_charsi_mutton_karahi_1797782128674.jpg",
     summary:
       "Minimalist Pakistani frontier karahi made with tender lamb or mutton, sweet Roma tomatoes, ginger, black pepper, and green chilies.",
     ingredients: [
@@ -724,7 +724,7 @@ const RECIPES = [
     cookTime: "75 min",
     servings: 4,
     calories: 520,
-    image: "src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg",
+    image: "src/assets/images/kashmiri_rogan_josh_curry_1797783194043.jpg",
     summary:
       "Aromatic braised lamb in a deep crimson Kashmiri chili, fennel, cardamom, and yogurt gravy infused with saffron.",
     ingredients: [
@@ -794,7 +794,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 320,
-    image: "src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
+    image: "src/assets/images/lahori_chana_masala_onions_1797782892398.jpg",
     summary:
       "Tender chickpeas simmered in dark roasted cumin, black pepper, amchoor, and caramelized onion gravy topped with pickled onions.",
     ingredients: [
@@ -829,7 +829,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 410,
-    image: "src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
+    image: "src/assets/images/seekh_kebab_skillet_bake_1797782890843.jpg",
     summary:
       "Juicy spiced minced lamb or beef seekh logs seared in a cast-iron skillet with blistered peppers, onions, and cooling mint raita.",
     ingredients: [
@@ -864,7 +864,7 @@ const RECIPES = [
     cookTime: "60 min",
     servings: 6,
     calories: 545,
-    image: "src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg",
+    image: "src/assets/images/saffron_mutton_yakhni_pulao_1797782127960.jpg",
     summary:
       "Delicate basmati rice cooked in fragrant whole-spice mutton bone broth with caramelized onions and saffron.",
     ingredients: [
@@ -933,7 +933,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 260,
-    image: "src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
+    image: "src/assets/images/garlic_tadka_masoor_dal_1797783192163.jpg",
     summary:
       "Fast-cooking split red lentils simmered with turmeric and finished with sizzling cumin, sliced garlic, and red chili ghee.",
     ingredients: [
@@ -968,7 +968,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 310,
-    image: "src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
+    image: "src/assets/images/ginger_scallion_lettuce_cups_1797782892836.jpg",
     summary:
       "Savory seared ground chicken glazed with soy, fresh ginger, garlic, and scallions, scooped into crisp butter lettuce leaves.",
     ingredients: [
@@ -1003,7 +1003,7 @@ const RECIPES = [
     cookTime: "9 min",
     servings: 2,
     calories: 490,
-    image: "src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
+    image: "src/assets/images/creamy_gochujang_butter_udon_1797782129419.jpg",
     summary:
       "Thick, bouncy udon noodles emulsified in melted butter, sweet-spicy gochujang, garlic, heavy cream, and toasted nori.",
     ingredients: [
@@ -1038,7 +1038,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 360,
-    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/masala_egg_bhurji_toast_1797782888765.jpg",
     summary:
       "Soft-scrambled spiced Desi eggs with tomatoes, green chili, and cilantro piled onto buttery crisp toasted sourdough.",
     ingredients: [
@@ -1140,7 +1140,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 325,
-    image: "src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
+    image: "src/assets/images/chili_crisp_cucumber_tofu_1797783194830.jpg",
     summary:
       "Smashed chilled Persian cucumbers and pan-crisped tofu cubes tossed in black vinegar, soy, toasted sesame, and chili crisp.",
     ingredients: [
@@ -1173,7 +1173,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 440,
-    image: "src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg",
+    image: "src/assets/images/garlic_butter_naan_margherita_1797783192569.jpg",
     summary:
       "Crisp garlic naan crusts topped with crushed San Marzano tomatoes, fresh mozzarella pearls, basil, and chili flakes.",
     ingredients: [
@@ -1206,7 +1206,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 420,
-    image: "src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
+    image: "src/assets/images/crispy_aloo_tikki_burger_1797782130176.jpg",
     summary:
       "Golden herb-spiced mashed potato and pea patties fried crisp, tucked inside toasted buns with tangy cabbage slaw and mint mayo.",
     ingredients: [
@@ -1239,7 +1239,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 450,
-    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/mumbai_masala_cheese_toastie_1797782891807.jpg",
     summary:
       "Buttered white bread grilled golden around spiced masala mashed potato, green chutney, sliced cucumber, tomato, and sharp cheddar.",
     ingredients: [
@@ -1337,7 +1337,7 @@ const RECIPES = [
     cookTime: "35 min",
     servings: 4,
     calories: 390,
-    image: "src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg",
+    image: "src/assets/images/hot_honey_smashed_potatoes_1797783194812.jpg",
     summary:
       "Boiled baby potatoes smashed crisp, roasted golden with Parmesan, and piled over sour cream with hot honey and pomegranate.",
     ingredients: [
@@ -1371,7 +1371,7 @@ const RECIPES = [
     cookTime: "12 min",
     servings: 3,
     calories: 430,
-    image: "src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
+    image: "src/assets/images/street_paneer_bhurji_pav_1797783195959.jpg",
     summary:
       "Crumbled paneer sautéed in butter with onions, tomatoes, pav bhaji masala, and green chili, served beside toasted dinner rolls.",
     ingredients: [
@@ -1404,7 +1404,7 @@ const RECIPES = [
     cookTime: "0 min",
     servings: 4,
     calories: 245,
-    image: "src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
+    image: "src/assets/images/crunchy_bhel_puri_mango_1797783432456.jpg",
     summary:
       "Airy puffed rice and crushed papdi tossed with diced tomato, onion, crisp mango, fine sev, mint chutney, and tamarind glaze.",
     ingredients: [
@@ -1437,7 +1437,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 470,
-    image: "src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg",
+    image: "src/assets/images/korean_desi_chicken_bao_1797782129184.jpg",
     summary:
       "Fluffy steamed bao buns stuffed with crunchy spiced chicken tenders tossed in gochujang-tamarind glaze and pickled cucumbers.",
     ingredients: [
@@ -1469,7 +1469,7 @@ const RECIPES = [
     cookTime: "7 min",
     servings: 2,
     calories: 380,
-    image: "src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
+    image: "src/assets/images/crispy_rice_paper_tteokbokki_1797783432653.jpg",
     summary:
       "Chewy rolled rice paper cylinders pan-seared crisp and glazed in sweet-spicy gochujang, chili crisp, and melted mozzarella.",
     ingredients: [
@@ -1503,7 +1503,7 @@ const RECIPES = [
     cookTime: "25 min",
     servings: 4,
     calories: 310,
-    image: "src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg",
+    image: "src/assets/images/whipped_ricotta_hot_honey_carrots_1797783433970.jpg",
     summary:
       "Cumin-roasted baby carrots caramelized in hot honey and plated over lemon-whipped ricotta with toasted pistachios.",
     ingredients: [
@@ -1570,7 +1570,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 440,
-    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/smashed_taco_quesadillas_chutney_1797782890209.jpg",
     summary:
       "Spiced ground beef pressed ultra-thin onto flour tortillas, seared crisp in a hot skillet with melted cheddar, onions, and mint chutney.",
     ingredients: [
@@ -1603,7 +1603,7 @@ const RECIPES = [
     cookTime: "22 min",
     servings: 3,
     calories: 450,
-    image: "src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
+    image: "src/assets/images/coconut_curry_dumpling_bake_1797783432964.jpg",
     summary:
       "Frozen potstickers baked directly in a rich coconut red curry and cherry tomato broth until silky underneath and golden on top.",
     ingredients: [
@@ -1670,7 +1670,7 @@ const RECIPES = [
     cookTime: "40 min",
     servings: 8,
     calories: 365,
-    image: "src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg",
+    image: "src/assets/images/cranberry_orange_swirl_babka_1797783435022.jpg",
     summary:
       "Tender brioche braided around tart cranberry-orange jam, browned butter, and cardamom, glazed warm from the oven.",
     ingredients: [
@@ -1706,7 +1706,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 6,
     calories: 240,
-    image: "src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg",
+    image: "src/assets/images/pistachio_rosewater_kulfi_pops_1797782129105.jpg",
     summary:
       "No-churn caramelized condensed-milk kulfi scented with cardamom, saffron, rosewater, and toasted salted pistachios.",
     ingredients: [
@@ -2143,6 +2143,198 @@ const RECIPES = [
       "Swap: Tuck a spoonful of Lotus Biscoff cookie butter or peanut butter into the center instead of dark chocolate squares.",
       "Storage: Best eaten warm straight from the mug within 10 minutes; dry mug mixes can be portioned into jars up to 3 months ahead.",
       "Pairings: Top with a melting scoop of vanilla bean ice cream or enjoy beside spiced karak chai or espresso."
+    ]
+  },
+  {
+    id: 61,
+    slug: "crispy-birria-beef-tacos-consomme",
+    title: "Crispy Birria Beef Tacos with Consommé",
+    category: "Curries & Mains",
+    categories: ["Curries & Mains", "Street Food & Sides"],
+    featured: false,
+    prepTime: "20 min",
+    cookTime: "120 min",
+    servings: 6,
+    calories: 560,
+    image: "src/assets/images/birria_beef_tacos_consomme_1797784434347.jpg",
+    tags: ["birria tacos", "quesabirria", "beef tacos", "consomme", "mexican", "viral recipe"],
+    summary:
+      "Slow-braised guajillo-chile beef tucked into consommé-dipped corn tortillas with melted Oaxaca cheese, white onion, cilantro, and warm dipping broth.",
+    ingredients: [
+      { amount: 2.5, unit: "lb", item: "boneless beef chuck roast, cut into 3-inch chunks" },
+      { amount: 4, unit: "whole", item: "dried guajillo chilies, stemmed and seeded" },
+      { amount: 2, unit: "whole", item: "dried ancho chilies, stemmed and seeded" },
+      { amount: 3, unit: "medium", item: "Roma tomatoes, halved" },
+      { amount: 1, unit: "medium", item: "white onion, divided (half charred, half finely diced)" },
+      { amount: 4, unit: "cloves", item: "garlic, peeled" },
+      { amount: 1, unit: "tsp", item: "Mexican oregano and 0.5 tsp ground cinnamon" },
+      { amount: 4, unit: "cups", item: "beef broth" },
+      { amount: 12, unit: "pieces", item: "white corn tortillas" },
+      { amount: 2, unit: "cups", item: "shredded Oaxaca or Monterey Jack cheese" },
+      { amount: 0.5, unit: "cup", item: "fresh cilantro leaves, chopped, plus 2 limes cut into wedges" }
+    ],
+    steps: [
+      "Toast seeded guajillo and ancho chilies in a dry pot over medium heat for 45 seconds, then cover with hot water for 10 minutes until soft.",
+      "Blend soaked chilies, tomatoes, half the onion, garlic, oregano, cinnamon, 1 tsp salt, and 1 cup soaking liquid until completely smooth.",
+      "Sear salted beef chuck in a Dutch oven with 1 tbsp oil over medium-high heat for 6 minutes until deeply browned. Pour in chili sauce and beef broth.",
+      "Cover and simmer gently over low heat for 1 hour 45 minutes until beef shreds easily with forks. Shred meat and skim the bright red top oil into a shallow bowl.",
+      "Dip each corn tortilla into the skimmed chili oil, lay on a hot greased skillet over medium heat, fill with shredded beef and cheese, fold, and griddle 2 minutes per side until crisp.",
+      "Serve hot topped with diced white onion and cilantro alongside bowls of warm consommé broth and fresh lime wedges for dipping."
+    ],
+    tips: [
+      "Skimming the crimson chili oil off the simmering consommé is the secret to blistered, restaurant-style red taco shells.",
+      "Use a blend of Oaxaca and Monterey Jack cheese for maximum melted cheese pull."
+    ]
+  },
+  {
+    id: 62,
+    slug: "15-minute-spicy-vodka-rigatoni",
+    title: "15-Minute Spicy Alla Vodka Rigatoni",
+    category: "15-Minute Meals",
+    categories: ["15-Minute Meals", "Curries & Mains"],
+    featured: false,
+    prepTime: "5 min",
+    cookTime: "15 min",
+    servings: 4,
+    calories: 520,
+    image: "src/assets/images/spicy_vodka_rigatoni_pasta_1797784435955.jpg",
+    tags: ["spicy vodka pasta", "rigatoni", "italian", "creamy pasta", "weeknight dinner"],
+    summary:
+      "Ridged rigatoni coated in a glossy caramelized tomato paste, Calabrian chili, garlic, heavy cream, and Parmigiano-Reggiano sauce.",
+    ingredients: [
+      { amount: 12, unit: "oz", item: "bronze-die rigatoni pasta" },
+      { amount: 3, unit: "tbsp", item: "unsalted butter, divided" },
+      { amount: 2, unit: "tbsp", item: "extra-virgin olive oil" },
+      { amount: 1, unit: "large", item: "shallot, finely minced" },
+      { amount: 4, unit: "cloves", item: "garlic, finely minced" },
+      { amount: 0.5, unit: "cup", item: "double-concentrated tomato paste" },
+      { amount: 1, unit: "tsp", item: "crushed Calabrian chili flakes (or red pepper flakes)" },
+      { amount: 2, unit: "tbsp", item: "vodka (or broth plus 1 tsp lemon juice for alcohol-free)" },
+      { amount: 0.75, unit: "cup", item: "heavy cream, room temperature" },
+      { amount: 0.75, unit: "cup", item: "finely grated Parmigiano-Reggiano, plus fresh basil" }
+    ],
+    steps: [
+      "Boil rigatoni in well-salted water over high heat until just shy of al dente (about 10 minutes). Reserve 1 cup starchy pasta water before draining.",
+      "Melt 2 tbsp butter with olive oil in a wide skillet over medium heat. Sauté shallot and garlic 3 minutes until soft and fragrant.",
+      "Stir in tomato paste and chili flakes, cooking steadily for 4 minutes until brick-red and deeply caramelized.",
+      "Deglaze with vodka (or broth and lemon juice) for 60 seconds, lower heat to low, and whisk in heavy cream until velvety coral-orange.",
+      "Fold in hot rigatoni, 1/2 cup pasta water, remaining 1 tbsp cold butter, and Parmigiano, tossing vigorously until glossy. Garnish with torn basil and extra cheese."
+    ],
+    tips: [
+      "Caramelizing the tomato paste until it turns dark brick-red unlocks rich roasted sweetness without simmering for hours.",
+      "For an alcohol-free version, swap vodka for vegetable broth brightened with 1 teaspoon fresh lemon juice."
+    ]
+  },
+  {
+    id: 63,
+    slug: "crispy-bang-bang-shrimp",
+    title: "Crispy Bang Bang Shrimp",
+    category: "Street Food & Sides",
+    categories: ["Street Food & Sides", "15-Minute Meals"],
+    featured: false,
+    prepTime: "10 min",
+    cookTime: "10 min",
+    servings: 4,
+    calories: 390,
+    image: "src/assets/images/crispy_bang_bang_shrimp_1797784436136.jpg",
+    tags: ["bang bang shrimp", "shrimp appetizer", "sweet chili", "crispy", "party food"],
+    summary:
+      "Golden cornstarch-crusted shrimp tossed in creamy sweet chili sriracha mayo glaze, bright scallions, toasted sesame, and fresh lime.",
+    ingredients: [
+      { amount: 1.25, unit: "lb", item: "large peeled and deveined raw shrimp, tails off" },
+      { amount: 0.5, unit: "cup", item: "buttermilk or cold milk" },
+      { amount: 0.75, unit: "cup", item: "cornstarch" },
+      { amount: 0.5, unit: "tsp", item: "garlic powder and 0.5 tsp paprika" },
+      { amount: 0.5, unit: "cup", item: "mayonnaise" },
+      { amount: 0.25, unit: "cup", item: "Thai sweet chili sauce" },
+      { amount: 1.5, unit: "tbsp", item: "sriracha hot sauce" },
+      { amount: 1, unit: "tbsp", item: "fresh lime juice and 1 tsp honey" },
+      { amount: 3, unit: "stalks", item: "green scallions, thinly sliced" },
+      { amount: 1, unit: "tbsp", item: "toasted white and black sesame seeds" }
+    ],
+    steps: [
+      "Whisk mayonnaise, sweet chili sauce, sriracha, lime juice, and honey in a mixing bowl until smooth; chill until serving.",
+      "Toss shrimp in buttermilk with a pinch of salt. Combine cornstarch, garlic powder, paprika, and 1/2 tsp salt in a wide shallow bowl.",
+      "Lift shrimp from buttermilk, dredge evenly in seasoned cornstarch, and shake off excess.",
+      "Shallow-fry shrimp in 1/2 inch hot neutral oil (365°F / 185°C) for 2–3 minutes per batch until golden and shattering crisp; drain on a wire rack.",
+      "Gently fold warm shrimp into the chilled bang bang sauce just before plating, then scatter with sliced scallions, sesame seeds, and lime wedges."
+    ],
+    tips: [
+      "Using pure cornstarch instead of wheat flour produces an airy, ultra-crisp coating that stays crunchy even after saucing.",
+      "Toss the shrimp in sauce the moment before serving so the crust never softens."
+    ]
+  },
+  {
+    id: 64,
+    slug: "classic-burnt-basque-cheesecake",
+    title: "Classic Burnt Basque Cheesecake",
+    category: "Drinks & Desserts",
+    categories: ["Drinks & Desserts"],
+    featured: false,
+    prepTime: "15 min",
+    cookTime: "50 min",
+    servings: 8,
+    calories: 440,
+    image: "src/assets/images/burnt_basque_cheesecake_slice_1797784436824.jpg",
+    tags: ["basque cheesecake", "burnt cheesecake", "dessert", "vanilla", "gluten friendly"],
+    summary:
+      "Crustless San Sebastián-style cheesecake baked hot until deeply caramelized outside with a silky, custard-soft vanilla bean center.",
+    ingredients: [
+      { amount: 24, unit: "oz", item: "full-fat cream cheese, completely softened at room temp" },
+      { amount: 1, unit: "cup", item: "granulated cane sugar" },
+      { amount: 4, unit: "large", item: "eggs, room temperature" },
+      { amount: 1.25, unit: "cups", item: "heavy whipping cream, room temperature" },
+      { amount: 2, unit: "tbsp", item: "all-purpose flour (or 1:1 gluten-free blend)" },
+      { amount: 2, unit: "tsp", item: "vanilla bean paste or pure vanilla extract" },
+      { amount: 0.5, unit: "tsp", item: "fine sea salt" }
+    ],
+    steps: [
+      "Preheat oven to 400°F (205°C). Line an 8-inch springform pan with two overlapping crumpled sheets of parchment paper extending 2 inches above the rim.",
+      "Beat softened cream cheese and sugar on medium-low speed for 2 minutes until completely silky and lump-free.",
+      "Add eggs one at a time, mixing gently after each. Slowly pour in heavy cream, vanilla bean paste, and sea salt until smooth.",
+      "Sift flour directly over the batter and fold in just until combined.",
+      "Pour into the lined pan, tap gently twice to pop surface bubbles, and bake 45–50 minutes until deeply mahogany on top with a pronounced jiggly center.",
+      "Cool completely on a wire rack for 2 hours, then chill at least 4 hours (or enjoy at cool room temperature) before slicing with a warm knife."
+    ],
+    tips: [
+      "All dairy and eggs must be truly room temperature so the batter blends smoothly without lumps or cracks.",
+      "Pull the cake while the center still wobbles like gelatin—it sets into creamy custard perfection as it cools."
+    ]
+  },
+  {
+    id: 65,
+    slug: "iced-brown-sugar-shaken-espresso",
+    title: "Iced Brown Sugar Shaken Espresso",
+    category: "Drinks & Desserts",
+    categories: ["Drinks & Desserts", "15-Minute Meals"],
+    featured: false,
+    prepTime: "5 min",
+    cookTime: "2 min",
+    servings: 1,
+    calories: 145,
+    image: "src/assets/images/brown_sugar_shaken_espresso_1797784435559.jpg",
+    tags: ["shaken espresso", "iced coffee", "brown sugar", "oat milk", "cafe drink"],
+    summary:
+      "Rich double-shot espresso shaken hard over ice with dark brown sugar and cinnamon for caramel microfoam, topped with cold creamy oat milk.",
+    ingredients: [
+      { amount: 2, unit: "shots", item: "freshly pulled blonde or medium-roast espresso (or 0.25 cup strong coffee)" },
+      { amount: 1.5, unit: "tbsp", item: "dark brown sugar (packed)" },
+      { amount: 0.25, unit: "tsp", item: "ground Ceylon cinnamon, plus extra for dusting" },
+      { amount: 0.25, unit: "tsp", item: "pure vanilla extract" },
+      { amount: 1, unit: "pinch", item: "fine flaky sea salt" },
+      { amount: 1, unit: "cup", item: "large clear ice cubes" },
+      { amount: 0.5, unit: "cup", item: "chilled barista oat milk" }
+    ],
+    steps: [
+      "Add hot freshly brewed espresso, dark brown sugar, cinnamon, vanilla extract, and sea salt to a cocktail shaker or sturdy mason jar with a tight lid.",
+      "Swirl 10 seconds to dissolve the brown sugar completely while the espresso is hot.",
+      "Pack the shaker with ice cubes, seal tightly, and shake vigorously for 20 seconds until ice-cold and topped with thick amber foam.",
+      "Pour ice, espresso, and foam straight into a tall chilled glass, then slowly float chilled barista oat milk over the top so it swirls dramatically.",
+      "Finish with a light dusting of warm ground cinnamon and serve immediately."
+    ],
+    tips: [
+      "Dissolving brown sugar into hot espresso before adding ice stops grainy crystals from sinking to the bottom.",
+      "Shaking with plenty of ice cools the drink fast and builds dense coffee-shop microfoam without a frother."
     ]
   }
 ];
@@ -2587,6 +2779,26 @@ const SEO_ENHANCEMENTS = {
   "warm-chocolate-lava-mug-cake": {
     cuisine: "Dessert",
     metaDescription: "Make Warm Chocolate Lava Mug Cake in 2 minutes with rich Dutch cocoa batter, a melted dark chocolate truffle center, sea salt, and vanilla ice cream."
+  },
+  "crispy-birria-beef-tacos-consomme": {
+    cuisine: "Mexican",
+    metaDescription: "Make Crispy Birria Beef Tacos with Consommé featuring slow-braised guajillo-chile beef, melted Oaxaca cheese, crisp red corn tortillas, and rich dipping broth."
+  },
+  "15-minute-spicy-vodka-rigatoni": {
+    cuisine: "Italian",
+    metaDescription: "Cook 15-Minute Spicy Alla Vodka Rigatoni coated in velvety caramelized tomato paste, Calabrian chili, heavy cream, garlic, and Parmigiano-Reggiano."
+  },
+  "crispy-bang-bang-shrimp": {
+    cuisine: "Asian Fusion",
+    metaDescription: "Fry Crispy Bang Bang Shrimp with golden cornstarch crunch tossed in creamy sweet chili sriracha mayo glaze, scallions, toasted sesame seeds, and fresh lime."
+  },
+  "classic-burnt-basque-cheesecake": {
+    cuisine: "Spanish / Basque",
+    metaDescription: "Bake Classic Burnt Basque Cheesecake crustless at high heat for a deeply caramelized amber top and silky custard-soft vanilla bean center."
+  },
+  "iced-brown-sugar-shaken-espresso": {
+    cuisine: "Cafe Drink",
+    metaDescription: "Shake Iced Brown Sugar Shaken Espresso in 5 minutes with double-shot espresso, dark brown sugar, cinnamon microfoam, ice, and creamy cold oat milk."
   }
 };
 

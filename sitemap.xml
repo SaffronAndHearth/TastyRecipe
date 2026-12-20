@@ -1,375 +1,735 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg</image:loc>
+      <image:title>Saffron &amp; Hearth – Kitchen-Tested Recipes</image:title>
+      <image:caption>Smoky Charcoal Butter Chicken Karahi and 65 kitchen-tested recipes on Saffron &amp; Hearth</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/index.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/smoky-charcoal-butter-chicken-karahi.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg</image:loc>
+      <image:title>Smoky Charcoal Butter Chicken Karahi</image:title>
+      <image:caption>Seared chicken thighs simmered in a blistered tomato-butter gravy and finished with live dhungar charcoal smoke.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-chili-crisp-smash-parathas.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg</image:loc>
+      <image:title>Crispy Chili-Crisp Smash Parathas with Jammy Egg</image:title>
+      <image:caption>Flaky layered parathas pan-crisped in chili oil with blistered scallions, toasted sesame, and a soft-set yolk.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-garlic-chili-oil-hand-cut-noodles.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg</image:loc>
+      <image:title>15-Minute Garlic Chili Oil Hand-Cut Noodles</image:title>
+      <image:caption>Chewy wide wheat noodles tossed in a sizzling pour-over of garlic chili oil, black vinegar, and crisp shallots.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/karachi-bun-kebab-green-tamarind-chutney.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg</image:loc>
+      <image:title>Karachi Bun Kebab with Green Tamarind Chutney</image:title>
+      <image:caption>Spiced chana dal and beef shami patties dipped in frothy egg, griddled crisp, and layered on toasted buns with mint chutney.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/lahori-chargha-spiced-crispy-chicken-skewers.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg</image:loc>
+      <image:title>Lahori Chargha-Spiced Crispy Chicken Skewers</image:title>
+      <image:caption>Tangy yogurt-marinated chicken skewers crusted in roasted cumin, amchoor, and chaat masala, charred crisp with lemon.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/saffron-pistachio-mango-lassi-float.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_saffron_mango_lassi_1796803533399.jpg</image:loc>
+      <image:title>Saffron Pistachio Mango Lassi Float</image:title>
+      <image:caption>Velvety Alphonso mango and yogurt blended with saffron milk and cardamom, topped with cream, pistachios, and rose petals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/cranberry-rosemary-baked-feta-rigatoni.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg</image:loc>
+      <image:title>Cranberry-Rosemary Baked Feta Rigatoni</image:title>
+      <image:caption>Winter 2026 baked feta pasta roasted with blistered cranberries, rosemary, garlic, and honey, tossed with hot rigatoni.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/toasted-hojicha-brown-sugar-oat-latte.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_hojicha_oat_latte_1796804161246.jpg</image:loc>
+      <image:title>Toasted Hojicha Brown Sugar Oat Latte</image:title>
+      <image:caption>Smoky roasted Japanese hojicha tea whisked with dark brown sugar and steamed oat milk, finished with salted vanilla foam.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/pistachio-kunafa-crack-shell-tiramisu.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg</image:loc>
+      <image:title>Pistachio Kunafa Crack-Shell Chocolate Tiramisu</image:title>
+      <image:caption>Espresso ladyfingers layered with mascarpone, butter-toasted kataifi pistachio crunch, and a snappy dark chocolate shell.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/hyderabadi-dum-chicken-biryani.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg</image:loc>
+      <image:title>Hyderabadi Dum Chicken Biryani</image:title>
+      <image:caption>Fragrant aged basmati rice layered over spiced yogurt-marinated chicken, crispy fried onions, mint, and warm saffron milk.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-punjabi-samosa-chaat.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg</image:loc>
+      <image:title>Crispy Punjabi Samosa Chaat</image:title>
+      <image:caption>Crushed flaky potato samosas smothered in warm spiced chickpeas, cool yogurt, mint chutney, tamarind glaze, and crunchy sev.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/charred-garlic-butter-paneer-masala.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg</image:loc>
+      <image:title>Charred Garlic Butter Paneer Masala</image:title>
+      <image:caption>Golden pan-seared paneer cubes folded into a velvety tomato-cashew butter gravy perfumed with roasted garlic and fenugreek.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/spiced-karak-masala-chai.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_masala_chai_cardamom_1796805008030.jpg</image:loc>
+      <image:title>Spiced Karak Masala Chai</image:title>
+      <image:caption>Strong Assam black tea simmered with crushed green cardamom, fresh ginger, cinnamon, and whole milk until velvety.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-tandoori-masala-loaded-fries.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg</image:loc>
+      <image:title>Crispy Tandoori Masala Loaded Fries</image:title>
+      <image:caption>Crisp spiced potato fries tossed in smoky tandoori masala and finished with garlic yogurt crema, tamarind drizzle, and jalapenos.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/warm-gulab-jamun-cardamom-cheesecake-tart.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg</image:loc>
+      <image:title>Warm Gulab Jamun Cardamom Cheesecake Tart</image:title>
+      <image:caption>Spiced biscuit crust filled with silky cardamom cheesecake and crowned with syrup-glazed gulab jamun, pistachios, and rose petals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/slow-simmered-beef-nihari.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg</image:loc>
+      <image:title>Slow-Simmered Beef Nihari with Ginger &amp; Lemon</image:title>
+      <image:caption>Melt-in-your-mouth beef shank simmered in toasted fennel, dry ginger, and garam masala gravy thickened with roasted wheat flour.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/creamy-black-dal-makhani.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_black_dal_makhani_1796805450071.jpg</image:loc>
+      <image:title>Creamy Black Dal Makhani</image:title>
+      <image:caption>Whole black urad lentils slow-cooked with Kashmiri chili, ginger, tomato puree, cultured butter, and cream.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/peshawari-charsi-mutton-karahi.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/peshawari_charsi_mutton_karahi_1797782128674.jpg</image:loc>
+      <image:title>Peshawari Charsi Mutton Karahi</image:title>
+      <image:caption>Minimalist Pakistani frontier karahi made with tender lamb or mutton, sweet Roma tomatoes, ginger, black pepper, and green chilies.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/smoky-aloo-gobhi-toasted-cumin.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg</image:loc>
+      <image:title>Smoky Aloo Gobhi with Toasted Cumin &amp; Amchoor</image:title>
+      <image:caption>Crisp roasted cauliflower florets and golden potato cubes tossed in cumin, turmeric, ginger, and tangy dried mango powder.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/kashmiri-rogan-josh-lamb-curry.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/kashmiri_rogan_josh_curry_1797783194043.jpg</image:loc>
+      <image:title>Kashmiri Rogan Josh Lamb Curry</image:title>
+      <image:caption>Aromatic braised lamb in a deep crimson Kashmiri chili, fennel, cardamom, and yogurt gravy infused with saffron.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/palak-paneer-charred-garlic-tadka.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_palak_paneer_tadka_1796806777142.jpg</image:loc>
+      <image:title>Palak Paneer with Charred Garlic Tadka</image:title>
+      <image:caption>Bright emerald spinach pureed with ginger and green chili, simmered with paneer cubes and topped with sizzling garlic ghee.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/lahori-chana-masala-pickled-onions.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/lahori_chana_masala_onions_1797782892398.jpg</image:loc>
+      <image:title>Lahori Chana Masala with Pickled Red Onions</image:title>
+      <image:caption>Tender chickpeas simmered in dark roasted cumin, black pepper, amchoor, and caramelized onion gravy topped with pickled onions.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/seekh-kebab-skillet-bake-mint-raita.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/seekh_kebab_skillet_bake_1797782890843.jpg</image:loc>
+      <image:title>Seekh Kebab Skillet Bake with Mint Raita</image:title>
+      <image:caption>Juicy spiced minced lamb or beef seekh logs seared in a cast-iron skillet with blistered peppers, onions, and cooling mint raita.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/saffron-mutton-yakhni-pulao.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/saffron_mutton_yakhni_pulao_1797782127960.jpg</image:loc>
+      <image:title>Saffron Mutton Yakhni Pulao</image:title>
+      <image:caption>Delicate basmati rice cooked in fragrant whole-spice mutton bone broth with caramelized onions and saffron.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-crispy-hot-honey-halloumi-bowls.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg</image:loc>
+      <image:title>15-Minute Crispy Hot-Honey Halloumi Rice Bowls</image:title>
+      <image:caption>Golden pan-seared halloumi slices glazed in chili hot honey over warm jasmine rice, crisp cucumber, and avocado.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/10-minute-garlic-tadka-masoor-dal.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/garlic_tadka_masoor_dal_1797783192163.jpg</image:loc>
+      <image:title>10-Minute Garlic Tadka Masoor Dal</image:title>
+      <image:caption>Fast-cooking split red lentils simmered with turmeric and finished with sizzling cumin, sliced garlic, and red chili ghee.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-ginger-scallion-chicken-lettuce-cups.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/ginger_scallion_lettuce_cups_1797782892836.jpg</image:loc>
+      <image:title>15-Minute Ginger-Scallion Chicken Lettuce Cups</image:title>
+      <image:caption>Savory seared ground chicken glazed with soy, fresh ginger, garlic, and scallions, scooped into crisp butter lettuce leaves.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/12-minute-creamy-gochujang-butter-udon.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/creamy_gochujang_butter_udon_1797782129419.jpg</image:loc>
+      <image:title>12-Minute Creamy Gochujang &amp; Butter Udon</image:title>
+      <image:caption>Thick, bouncy udon noodles emulsified in melted butter, sweet-spicy gochujang, garlic, heavy cream, and toasted nori.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-crispy-masala-egg-bhurji-toast.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/masala_egg_bhurji_toast_1797782888765.jpg</image:loc>
+      <image:title>15-Minute Crispy Masala Egg Bhurji Toast</image:title>
+      <image:caption>Soft-scrambled spiced Desi eggs with tomatoes, green chili, and cilantro piled onto buttery crisp toasted sourdough.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-lemon-herb-tandoori-shrimp.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_garlic_shrimp_skillet_1796806776827.jpg</image:loc>
+      <image:title>15-Minute Lemon Herb Tandoori Shrimp Skillet</image:title>
+      <image:caption>Jumbo shrimp marinated in tandoori spices and seared hot in garlic butter, finished with bright lemon juice and cilantro.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/10-minute-whipped-feta-red-pepper-flatbread.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg</image:loc>
+      <image:title>10-Minute Whipped Feta &amp; Roasted Red Pepper Flatbread</image:title>
+      <image:caption>Warm blistered naan smeared with garlicky whipped feta, sweet roasted red peppers, za&#39;atar, and pomegranate molasses.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-chili-crisp-cucumber-tofu-salad.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/chili_crisp_cucumber_tofu_1797783194830.jpg</image:loc>
+      <image:title>15-Minute Chili Crisp Cucumber Salad with Crispy Tofu</image:title>
+      <image:caption>Smashed chilled Persian cucumbers and pan-crisped tofu cubes tossed in black vinegar, soy, toasted sesame, and chili crisp.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-garlic-butter-naan-margherita.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/garlic_butter_naan_margherita_1797783192569.jpg</image:loc>
+      <image:title>15-Minute Garlic Butter Naan Margherita Pizza</image:title>
+      <image:caption>Crisp garlic naan crusts topped with crushed San Marzano tomatoes, fresh mozzarella pearls, basil, and chili flakes.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-aloo-tikki-burger-tamarind-slaw.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/crispy_aloo_tikki_burger_1797782130176.jpg</image:loc>
+      <image:title>Crispy Aloo Tikki Burger with Tamarind Slaw</image:title>
+      <image:caption>Golden herb-spiced mashed potato and pea patties fried crisp, tucked inside toasted buns with tangy cabbage slaw and mint mayo.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/mumbai-masala-cheese-toastie.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/mumbai_masala_cheese_toastie_1797782891807.jpg</image:loc>
+      <image:title>Mumbai Masala Cheese Toastie</image:title>
+      <image:caption>Buttered white bread grilled golden around spiced masala mashed potato, green chutney, sliced cucumber, tomato, and sharp cheddar.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-pani-puri-spiced-mint-water.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_pani_puri_shots_1796805450800.jpg</image:loc>
+      <image:title>Crispy Pani Puri Shots with Spiced Mint Water</image:title>
+      <image:caption>Hollow crispy semolina shells stuffed with spiced potato-chickpea mash and dunked in chilled tangy mint-tamarind pani.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/chicken-tikka-kathi-roll.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg</image:loc>
+      <image:title>Chicken Tikka Kathi Roll in Flaky Paratha</image:title>
+      <image:caption>Charred spiced chicken tikka strips wrapped inside egg-griddled flaky parathas with crisp red onions, lime, and green chutney.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-hot-honey-smashed-potato-platter.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/hot_honey_smashed_potatoes_1797783194812.jpg</image:loc>
+      <image:title>Crispy Hot-Honey Smashed Potato Party Platter</image:title>
+      <image:caption>Boiled baby potatoes smashed crisp, roasted golden with Parmesan, and piled over sour cream with hot honey and pomegranate.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/street-style-paneer-bhurji-pav.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/street_paneer_bhurji_pav_1797783195959.jpg</image:loc>
+      <image:title>Street-Style Paneer Bhurji Pav</image:title>
+      <image:caption>Crumbled paneer sautéed in butter with onions, tomatoes, pav bhaji masala, and green chili, served beside toasted dinner rolls.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crunchy-bhel-puri-puffed-rice.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/crunchy_bhel_puri_mango_1797783432456.jpg</image:loc>
+      <image:title>Crunchy Bhel Puri with Puffed Rice &amp; Mango</image:title>
+      <image:caption>Airy puffed rice and crushed papdi tossed with diced tomato, onion, crisp mango, fine sev, mint chutney, and tamarind glaze.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/korean-desi-fried-chicken-bao.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/korean_desi_chicken_bao_1797782129184.jpg</image:loc>
+      <image:title>Crispy Korean-Desi Fried Chicken Bao Buns</image:title>
+      <image:caption>Fluffy steamed bao buns stuffed with crunchy spiced chicken tenders tossed in gochujang-tamarind glaze and pickled cucumbers.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-rice-paper-tteokbokki-chili-crisp.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/crispy_rice_paper_tteokbokki_1797783432653.jpg</image:loc>
+      <image:title>Crispy Rice Paper Tteokbokki with Chili Crisp</image:title>
+      <image:caption>Chewy rolled rice paper cylinders pan-seared crisp and glazed in sweet-spicy gochujang, chili crisp, and melted mozzarella.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/whipped-ricotta-hot-honey-carrots.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/whipped_ricotta_hot_honey_carrots_1797783433970.jpg</image:loc>
+      <image:title>Whipped Ricotta &amp; Hot-Honey Charred Carrots</image:title>
+      <image:caption>Cumin-roasted baby carrots caramelized in hot honey and plated over lemon-whipped ricotta with toasted pistachios.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/miso-brown-butter-mushroom-congee.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_miso_mushroom_congee_1796806778562.jpg</image:loc>
+      <image:title>Miso Brown-Butter Mushroom Congee</image:title>
+      <image:caption>Velvety jasmine rice porridge enriched with white miso and topped with crispy brown-butter shiitake mushrooms and soft-boiled eggs.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-smashed-taco-quesadillas-chutney.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/smashed_taco_quesadillas_chutney_1797782890209.jpg</image:loc>
+      <image:title>Crispy Smashed Taco Quesadillas with Green Chutney</image:title>
+      <image:caption>Spiced ground beef pressed ultra-thin onto flour tortillas, seared crisp in a hot skillet with melted cheddar, onions, and mint chutney.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/roasted-tomato-coconut-curry-dumpling-bake.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/coconut_curry_dumpling_bake_1797783432964.jpg</image:loc>
+      <image:title>Roasted Tomato &amp; Coconut Curry Dumpling Bake</image:title>
+      <image:caption>Frozen potstickers baked directly in a rich coconut red curry and cherry tomato broth until silky underneath and golden on top.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/snow-globe-rosemary-cranberry-winter-spritz.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_cranberry_winter_spritz_1796806778449.jpg</image:loc>
+      <image:title>Snow Globe Rosemary &amp; Cranberry Winter Spritz</image:title>
+      <image:caption>Sparkling zero-proof winter spritz poured over a frozen rosemary-and-cranberry ice dome with spiced pear syrup and ginger beer.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/brown-butter-cranberry-orange-babka.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/cranberry_orange_swirl_babka_1797783435022.jpg</image:loc>
+      <image:title>Brown-Butter Cranberry Orange Swirl Babka</image:title>
+      <image:caption>Tender brioche braided around tart cranberry-orange jam, browned butter, and cardamom, glazed warm from the oven.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/salted-pistachio-rosewater-kulfi-pops.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/pistachio_rosewater_kulfi_pops_1797782129105.jpg</image:loc>
+      <image:title>Salted Pistachio &amp; Rosewater Kulfi Pops</image:title>
+      <image:caption>No-churn caramelized condensed-milk kulfi scented with cardamom, saffron, rosewater, and toasted salted pistachios.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/cardamom-spiced-dark-hot-chocolate.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/recipe_cardamom_dark_hot_chocolate_1796805451824.jpg</image:loc>
+      <image:title>Cardamom Spiced Dark Hot Chocolate with Marshmallow Foam</image:title>
+      <image:caption>Rich 70% dark chocolate melted into whole milk with crushed cardamom and cinnamon, crowned with toasted marshmallow cream.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-honey-garlic-salmon-bites.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/honey_garlic_salmon_1797151399805.jpg</image:loc>
+      <image:title>Crispy Honey Garlic Salmon Bites (20-Minute Skillet)</image:title>
+      <image:caption>Bite-sized salmon cubes seared crisp in butter and tossed in a glossy honey, garlic, soy, and fresh lemon glaze.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/creamy-tuscan-marry-me-chicken.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/tuscan_marry_chicken_1797151398832.jpg</image:loc>
+      <image:title>Creamy Tuscan Marry Me Chicken</image:title>
+      <image:caption>Golden pan-seared chicken cutlets simmered in a rich sun-dried tomato, garlic, parmesan, and basil cream sauce with spinach.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/brown-butter-sage-pumpkin-ravioli.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/sage_pumpkin_ravioli_1797151401681.jpg</image:loc>
+      <image:title>Brown Butter Sage Pumpkin Ravioli</image:title>
+      <image:caption>Tender pumpkin-filled pasta tossed in nutty browned butter with crispy fried sage leaves, toasted hazelnuts, and shaved Parmigiano.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-smashed-potatoes-garlic-herb-aioli.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/garlic_smashed_potatoes_1797151401415.jpg</image:loc>
+      <image:title>Crispy Smashed Potatoes with Garlic Herb Aioli</image:title>
+      <image:caption>Boiled baby gold potatoes pressed flat with crisp lacy oven-baked edges, sea salt, rosemary, and a bright garlic herb aioli.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/no-bake-biscoff-cheesecake-cups.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/biscoff_cheesecake_cups_1797151403166.jpg</image:loc>
+      <image:title>No-Bake Biscoff Lotus Cheesecake Cups</image:title>
+      <image:caption>Layered caramelized speculoos biscuit crust, silky vanilla cream cheese mousse, melted Biscoff spread, and crisp whipped topping.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-creamy-garlic-parmesan-pasta.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/creamy_garlic_parmesan_pasta_1797152461142.jpg</image:loc>
+      <image:title>15-Minute Creamy Garlic Parmesan Pasta</image:title>
+      <image:caption>Al dente fettuccine ribbons glossed in toasted garlic butter, savory chicken broth, heavy cream, Parmigiano Reggiano, and black pepper.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-korean-fried-chicken-bites.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/korean_fried_chicken_bites_1797152461434.jpg</image:loc>
+      <image:title>Crispy Korean Fried Chicken Bites</image:title>
+      <image:caption>Ultra-crunchy double-fried chicken thigh bites coated in a sticky sweet-spicy gochujang, honey, soy, and toasted garlic glaze.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/loaded-philly-cheesesteak-sliders.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/philly_cheesesteak_sliders_1797152462401.jpg</image:loc>
+      <image:title>Loaded Philly Cheesesteak Sliders</image:title>
+      <image:caption>Buttery garlic-herb brioche sliders layered with seared shaved ribeye steak, caramelized onions, sweet bell peppers, and melted provolone.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/caramelized-onion-gruyere-smash-burgers.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/onion_gruyere_smash_burgers_1797152463023.jpg</image:loc>
+      <image:title>Caramelized Onion &amp; Gruyère Smash Burgers</image:title>
+      <image:caption>Double lacy-edged smashed beef patties melted under nutty aged Gruyère cheese, mahogany caramelized onions, arugula, and whole-grain Dijon aioli.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zainbro00.github.io/TastyRecipe/recipes/warm-chocolate-lava-mug-cake.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/chocolate_lava_mug_cake_1797152465067.jpg</image:loc>
+      <image:title>Warm Chocolate Lava Mug Cake</image:title>
+      <image:caption>Rich single-serve dark cocoa sponge baked in two minutes around a molten melted chocolate truffle core with flaky sea salt.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-birria-beef-tacos-consomme.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/birria_beef_tacos_consomme_1797784434347.jpg</image:loc>
+      <image:title>Crispy Birria Beef Tacos with Consommé</image:title>
+      <image:caption>Slow-braised guajillo-chile beef tucked into consommé-dipped corn tortillas with melted Oaxaca cheese, white onion, cilantro, and warm dipping broth.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/15-minute-spicy-vodka-rigatoni.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/spicy_vodka_rigatoni_pasta_1797784435955.jpg</image:loc>
+      <image:title>15-Minute Spicy Alla Vodka Rigatoni</image:title>
+      <image:caption>Ridged rigatoni coated in a glossy caramelized tomato paste, Calabrian chili, garlic, heavy cream, and Parmigiano-Reggiano sauce.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/crispy-bang-bang-shrimp.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/crispy_bang_bang_shrimp_1797784436136.jpg</image:loc>
+      <image:title>Crispy Bang Bang Shrimp</image:title>
+      <image:caption>Golden cornstarch-crusted shrimp tossed in creamy sweet chili sriracha mayo glaze, bright scallions, toasted sesame, and fresh lime.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/classic-burnt-basque-cheesecake.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/burnt_basque_cheesecake_slice_1797784436824.jpg</image:loc>
+      <image:title>Classic Burnt Basque Cheesecake</image:title>
+      <image:caption>Crustless San Sebastián-style cheesecake baked hot until deeply caramelized outside with a silky, custard-soft vanilla bean center.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zainbro00.github.io/TastyRecipe/recipes/iced-brown-sugar-shaken-espresso.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://zainbro00.github.io/TastyRecipe/src/assets/images/brown_sugar_shaken_espresso_1797784435559.jpg</image:loc>
+      <image:title>Iced Brown Sugar Shaken Espresso</image:title>
+      <image:caption>Rich double-shot espresso shaken hard over ice with dark brown sugar and cinnamon for caramel microfoam, topped with cold creamy oat milk.</image:caption>
+    </image:image>
   </url>
 </urlset>

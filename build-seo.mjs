@@ -3,7 +3,7 @@ import path from "path";
 import vm from "vm";
 
 const SITE_URL = (process.env.SITE_URL || "https://zainbro00.github.io/TastyRecipe").replace(/\/+$/, "");
-const TODAY = "2026-12-16";
+const TODAY = "2026-12-20";
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -172,6 +172,10 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
     <title>${escapeHtml(recipe.title)} – Saffron &amp; Hearth</title>
     <meta name="description" content="${escapeHtml(metaDesc)}" />
+    <meta name="application-name" content="Saffron & Hearth" />
+    <meta name="apple-mobile-web-app-title" content="Saffron & Hearth" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="../site.webmanifest" />
     <link rel="canonical" id="canonical-link" href="${escapeHtml(pageUrl)}" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Saffron & Hearth" />
@@ -179,10 +183,12 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <meta property="og:title" content="${escapeHtml(recipe.title)} – Saffron & Hearth" />
     <meta property="og:description" content="${escapeHtml(metaDesc)}" />
     <meta property="og:image" content="${escapeHtml(ogImageUrl)}" />
+    <meta property="og:image:alt" content="${escapeHtml(recipe.title)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(recipe.title)} – Saffron & Hearth" />
     <meta name="twitter:description" content="${escapeHtml(metaDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(recipe.title)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -201,6 +207,9 @@ function buildRecipePageHtml(recipe, allRecipes) {
             <div><span class="stat-label">Cook Time</span><span class="stat-value">${escapeHtml(recipe.cookTime)}</span></div>
             <div><span class="stat-label">Servings</span><span class="stat-value">${baseServings} servings</span></div>
             <div><span class="stat-label">Calories</span><span class="stat-value">${recipe.calories} kcal</span></div>
+          </div>
+          <div class="recipe-hero-img-wrap">
+            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${summary}`)}" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
           </div>
           <section aria-labelledby="ingredients-heading">
             <h2 class="subhead" id="ingredients-heading">Ingredients Checklist</h2>
@@ -239,7 +248,6 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <script>window.RECIPE_SLUG = ${JSON.stringify(recipe.slug)};</script>
     <script src="../recipes.js"></script>
     <script src="recipe-page.js"></script>
-    <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>
   </body>
 </html>
 `;
@@ -254,9 +262,14 @@ function buildDirectoryHtml(recipes) {
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
     <title>All ${recipes.length} Recipe Guides (A–Z) – Saffron &amp; Hearth</title>
     <meta name="description" content="Browse all ${recipes.length} kitchen-tested 15-minute meals, curries & mains, street food & sides, and drinks & desserts on Saffron & Hearth." />
+    <meta name="application-name" content="Saffron & Hearth" />
+    <meta name="apple-mobile-web-app-title" content="Saffron & Hearth" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="../site.webmanifest" />
     <link rel="canonical" id="canonical-link" href="${escapeHtml(SITE_URL + "/recipes/index.html")}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saffron & Hearth" />
+    <meta property="og:url" content="${escapeHtml(SITE_URL + "/recipes/index.html")}" />
     <meta property="og:title" content="All ${recipes.length} Recipe Guides – Saffron & Hearth" />
     <meta property="og:description" content="Browse all ${recipes.length} kitchen-tested recipes with serving scaling and step-by-step cooking guides." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -264,50 +277,67 @@ function buildDirectoryHtml(recipes) {
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       *, *::before, *::after { box-sizing: border-box; }
-      body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; }
-      .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 18px 64px; }
-      h1, h2, h3 { font-family: "Fraunces", serif; }
-      .top-link { display: inline-block; margin-bottom: 14px; color: #b84314; font-weight: 600; text-decoration: none; font-size: 0.94rem; }
-      .top-link:hover { text-decoration: underline; }
+      body { margin: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #faf8f4; color: #1c1917; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      .site-bar { position: sticky; top: 0; z-index: 30; background: rgba(250, 248, 244, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #e4ddd0; }
+      .site-bar-inner { max-width: 1160px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #1c1917; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.015em; }
+      .top-link { color: #b84314; font-weight: 600; text-decoration: none; font-size: 0.875rem; white-space: nowrap; }
+      .top-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 32px 18px 68px; }
+      h1, h2, h3 { font-family: "Fraunces", Georgia, serif; }
       .dir-header-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
-      .dir-header-row h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
-      .dir-count { font-size: 0.95rem; font-weight: 700; color: #b84314; }
-      .dir-lead { margin: 8px 0 18px; color: #57534e; max-width: 68ch; }
-      .controls-bar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
-      .search-wrap { position: relative; max-width: 480px; width: 100%; }
-      .search-input { width: 100%; padding: 11px 40px 11px 14px; border: 1px solid #d6cec0; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.95rem; color: #1c1917; }
+      .dir-header-row h1 { margin: 0; font-size: clamp(1.85rem, 3.4vw, 2.55rem); line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+      .dir-count { font-size: 0.9rem; font-weight: 700; color: #b84314; font-variant-numeric: tabular-nums; }
+      .dir-lead { margin: 10px 0 22px; color: #57534e; max-width: 64ch; font-size: 1rem; }
+      .controls-bar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #e4ddd0; }
+      .search-wrap { position: relative; max-width: 460px; width: 100%; }
+      .search-input { width: 100%; padding: 11px 40px 11px 14px; border: 1px solid #d6cec0; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.95rem; color: #1c1917; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04); transition: border-color 160ms ease, box-shadow 160ms ease; }
       .search-input:focus { outline: none; border-color: #b84314; box-shadow: 0 0 0 3px rgba(184, 67, 20, 0.12); }
       .search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #78716c; font-size: 1.15rem; cursor: pointer; display: none; padding: 4px 6px; line-height: 1; }
       .search-clear.visible { display: inline-block; }
       .category-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-      .cat-btn { appearance: none; border: 1px solid #e4ddd0; background: #fff; color: #44403c; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
-      .cat-btn:hover { border-color: #b84314; color: #b84314; }
-      .cat-btn[aria-pressed="true"] { background: #b84314; border-color: #b84314; color: #fff; }
-      .dir-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      .cat-btn { appearance: none; border: 1px solid transparent; background: transparent; color: #57534e; font-family: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+      .cat-btn:hover { background: #f0ebe0; color: #1c1917; }
+      .cat-btn[aria-pressed="true"] { background: #b84314; color: #fff; }
+      .dir-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
       @media (min-width: 640px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (min-width: 980px) { .dir-grid { grid-template-columns: repeat(3, 1fr); } }
-      .dir-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-      .dir-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06); }
+      @media (min-width: 980px) { .dir-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+      .dir-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4ddd0; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -16px rgba(28, 25, 23, 0.12); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease; }
+      .dir-card:hover { transform: translateY(-3px); border-color: #cfc5b4; box-shadow: 0 18px 36px -18px rgba(28, 25, 23, 0.18); }
       .dir-card[hidden] { display: none; }
       .card-media { aspect-ratio: 4 / 3; background: #f3efe7; overflow: hidden; display: block; }
-      .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-      .cat-badge { align-self: flex-start; display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #b84314; background: #fdf3ee; border: 1px solid #f4d6c7; border-radius: 6px; margin-bottom: 8px; }
-      .card-title { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.3; }
+      .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+      .dir-card:hover .card-media img { transform: scale(1.04); }
+      .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+      .cat-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #b84314; margin-bottom: 8px; }
+      .card-title { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.26; letter-spacing: -0.015em; text-wrap: balance; }
       .card-title a { color: #1c1917; text-decoration: none; }
-      .card-title a:hover { color: #b84314; text-decoration: underline; }
-      .card-desc { margin: 0 0 14px; font-size: 0.88rem; color: #57534e; line-height: 1.5; flex: 1; }
-      .card-footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #f3efe7; font-size: 0.78rem; color: #78716c; }
+      .card-title a:hover { color: #b84314; }
+      .card-desc { margin: 0 0 14px; font-size: 0.88rem; color: #57534e; line-height: 1.55; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .card-footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #f3efe7; font-size: 0.78rem; color: #78716c; font-variant-numeric: tabular-nums; }
       .card-open-cue { color: #b84314; font-weight: 700; text-decoration: none; white-space: nowrap; }
-      .card-open-cue:hover { text-decoration: underline; }
-      .empty-state { margin-top: 28px; padding: 28px 20px; text-align: center; background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; }
+      .card-open-cue:hover { text-decoration: underline; text-underline-offset: 2px; }
+      .empty-state { margin-top: 28px; padding: 36px 20px; text-align: center; background: #fff; border: 1px solid #e4ddd0; border-radius: 14px; }
       .empty-state[hidden] { display: none; }
-      .btn-reset { appearance: none; border: none; background: #b84314; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
+      .btn-reset { appearance: none; border: none; background: #b84314; color: #fff; font-family: inherit; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+      .btn-reset:hover { background: #96330c; }
     </style>
   </head>
   <body>
+    <header class="site-bar">
+      <div class="site-bar-inner">
+        <a href="../index.html" class="brand-link">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#B84314" />
+            <path d="M16 6.5C16 6.5 22.5 11.8 22.5 17.5C22.5 21.366 19.5899 24.5 16 24.5C12.4101 24.5 9.5 21.366 9.5 17.5C9.5 11.8 16 6.5 16 6.5Z" fill="#FAF8F4" />
+            <path d="M16 12.5C16 12.5 19 15.2 19 18C19 19.6569 17.6569 21 16 21C14.3431 21 13 19.6569 13 18C13 15.2 16 12.5 16 12.5Z" fill="#B84314" />
+          </svg>
+          <span>Saffron &amp; Hearth</span>
+        </a>
+        <a class="top-link" href="../index.html">&larr; Back to Home</a>
+      </div>
+    </header>
     <main class="wrap">
-      <a class="top-link" href="../index.html">&larr; Back to Saffron &amp; Hearth Home</a>
       <div class="dir-header-row">
         <h1>All ${recipes.length} Kitchen-Tested Recipe Guides</h1>
         <span class="dir-count" id="dir-count">${recipes.length} recipes</span>
@@ -344,8 +374,8 @@ function buildDirectoryHtml(recipes) {
               .join(" ")
               .toLowerCase();
             return `<article class="dir-card" data-category="${escapeHtml(r.category)}" data-categories="${escapeHtml(cats.join("|"))}" data-search="${escapeHtml(searchBlob)}">
-          <a class="card-media" href="${escapeHtml(r.slug)}.html" tabindex="-1" aria-hidden="true">
-            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(r.title)}" loading="lazy" />
+          <a class="card-media" href="${escapeHtml(r.slug)}.html" tabindex="-1">
+            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${r.title} – ${r.category}`)}" width="1200" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </a>
           <div class="card-body">
             <span class="cat-badge">${escapeHtml(r.category)}</span>
@@ -434,32 +464,58 @@ function buildDirectoryHtml(recipes) {
         applyFilters();
       })();
     </script>
-    <script data-cfasync="false" src="https://abscloud.org/1/d4d569524be64c1a449cfa99bcecdc96"></script>
   </body>
 </html>
 `;
 }
 
 function buildSitemapXml(recipes) {
+  const heroImage = `${SITE_URL}/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg`;
   const urls = [
-    { loc: `${SITE_URL}/`, priority: "1.0", changefreq: "daily" },
+    {
+      loc: `${SITE_URL}/`,
+      priority: "1.0",
+      changefreq: "daily",
+      image: {
+        loc: heroImage,
+        title: "Saffron & Hearth – Kitchen-Tested Recipes",
+        caption: `Smoky Charcoal Butter Chicken Karahi and ${recipes.length} kitchen-tested recipes on Saffron & Hearth`
+      }
+    },
     { loc: `${SITE_URL}/recipes/index.html`, priority: "0.9", changefreq: "weekly" },
-    ...recipes.map((r) => ({
-      loc: `${SITE_URL}/recipes/${r.slug}.html`,
-      priority: "0.8",
-      changefreq: "monthly"
-    }))
+    ...recipes.map((r) => {
+      const rawImage = String(r.image || "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg").replace(/^\//, "");
+      return {
+        loc: `${SITE_URL}/recipes/${r.slug}.html`,
+        priority: "0.8",
+        changefreq: "monthly",
+        image: {
+          loc: `${SITE_URL}/${rawImage}`,
+          title: r.title,
+          caption: r.summary || r.description || `${r.title} recipe`
+        }
+      };
+    })
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${escapeHtml(u.loc)}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${
+      u.image
+        ? `
+    <image:image>
+      <image:loc>${escapeHtml(u.image.loc)}</image:loc>
+      <image:title>${escapeHtml(u.image.title)}</image:title>
+      <image:caption>${escapeHtml(u.image.caption)}</image:caption>
+    </image:image>`
+        : ""
+    }
   </url>`
   )
   .join("\n")}
@@ -468,11 +524,13 @@ ${urls
 }
 
 function buildSitemapTxt(recipes) {
-  return [
-    `${SITE_URL}/`,
-    `${SITE_URL}/recipes/index.html`,
-    ...recipes.map((r) => `${SITE_URL}/recipes/${r.slug}.html`)
-  ].join("\n");
+  return (
+    [
+      `${SITE_URL}/`,
+      `${SITE_URL}/recipes/index.html`,
+      ...recipes.map((r) => `${SITE_URL}/recipes/${r.slug}.html`)
+    ].join("\n") + "\n"
+  );
 }
 
 function buildRobotsTxt() {
