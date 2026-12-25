@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://zainbro00.github.io/TastyRecipe/sitemap.xml
-Sitemap: https://zainbro00.github.io/TastyRecipe/sitemap.txt
+Sitemap: https://saffronandhearth.github.io/TastyRecipe/sitemap.xml
+Sitemap: https://saffronandhearth.github.io/TastyRecipe/sitemap.txt

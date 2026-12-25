@@ -2,8 +2,8 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 
-const SITE_URL = (process.env.SITE_URL || "https://zainbro00.github.io/TastyRecipe").replace(/\/+$/, "");
-const TODAY = "2026-12-20";
+const SITE_URL = (process.env.SITE_URL || "https://saffronandhearth.github.io/TastyRecipe").replace(/\/+$/, "");
+const TODAY = "2026-12-25";
 
 function escapeHtml(str) {
   return String(str ?? "")
