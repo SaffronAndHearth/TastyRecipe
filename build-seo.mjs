@@ -121,9 +121,50 @@ function buildKeywords(recipe) {
   return final.join(", ");
 }
 
+function buildSeoTitle(recipe) {
+  const prepMins = parseMinutes(recipe.prepTime);
+  const cookMins = parseMinutes(recipe.cookTime);
+  const totalMins = prepMins + cookMins;
+  const rawTitle = String(recipe.title || "").trim();
+  const hasMin = /\b\d+\s*-?\s*(?:min|minute)/i.test(rawTitle);
+  const hasRecipe = /\brecipe\b/i.test(rawTitle);
+
+  let tag = "";
+  if (cookMins === 0 && prepMins > 0) {
+    tag = hasMin ? "(No-Cook Recipe)" : `(${prepMins}-Min No-Cook Recipe)`;
+  } else if (totalMins > 0 && totalMins <= 30) {
+    tag = hasMin ? "(Easy Recipe)" : `(Easy ${totalMins}-Min Recipe)`;
+  } else if (!hasRecipe) {
+    tag = totalMins > 0 ? `(Easy Recipe)` : "Recipe";
+  }
+
+  const full = tag ? `${rawTitle} ${tag}` : rawTitle;
+  return full.length > 62 ? `${rawTitle}${hasRecipe ? "" : " Recipe"}` : full;
+}
+
+function buildSeoDescription(recipe) {
+  const summary = String(recipe.summary || recipe.description || `${recipe.title} recipe from Saffron & Hearth.`).trim();
+  const prepMins = parseMinutes(recipe.prepTime);
+  const cookMins = parseMinutes(recipe.cookTime);
+  const totalMins = prepMins + cookMins;
+  const servings = Number(recipe.baseServings ?? recipe.servings ?? 2);
+  const timePrefix =
+    cookMins === 0 && prepMins > 0
+      ? `No-cook in ${prepMins} min`
+      : totalMins > 0
+      ? `Ready in ${totalMins} min`
+      : "";
+  const lead = timePrefix ? `${timePrefix} (${servings} servings). ` : `Makes ${servings} servings. `;
+  const combined = `${lead}${summary} Easy step-by-step recipe with serving scaler.`;
+  if (combined.length <= 160) return combined;
+  const compact = `${lead}${summary}`;
+  return compact.length <= 160 ? compact : compact.slice(0, 157).replace(/\s+\S*$/, "") + "...";
+}
+
 function buildRecipePageHtml(recipe, allRecipes) {
   const summary = recipe.summary || recipe.description || `${recipe.title} recipe from Saffron & Hearth.`;
-  const metaDesc = recipe.metaDescription || summary;
+  const seoTitle = buildSeoTitle(recipe);
+  const metaDesc = buildSeoDescription(recipe);
   const prepMins = parseMinutes(recipe.prepTime);
   const cookMins = parseMinutes(recipe.cookTime);
   const totalMins = prepMins + cookMins;
@@ -170,7 +211,7 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="zrIqn23mZKj9YG2aHui8Z1N_5IoJ_pTjkCPuTD2dj3M" />
-    <title>${escapeHtml(recipe.title)} – Saffron &amp; Hearth</title>
+    <title>${escapeHtml(seoTitle)} – Saffron &amp; Hearth</title>
     <meta name="description" content="${escapeHtml(metaDesc)}" />
     <meta name="application-name" content="Saffron & Hearth" />
     <meta name="apple-mobile-web-app-title" content="Saffron & Hearth" />
@@ -180,12 +221,12 @@ function buildRecipePageHtml(recipe, allRecipes) {
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Saffron & Hearth" />
     <meta property="og:url" id="og-url-meta" content="${escapeHtml(pageUrl)}" />
-    <meta property="og:title" content="${escapeHtml(recipe.title)} – Saffron & Hearth" />
+    <meta property="og:title" content="${escapeHtml(seoTitle)} – Saffron & Hearth" />
     <meta property="og:description" content="${escapeHtml(metaDesc)}" />
     <meta property="og:image" content="${escapeHtml(ogImageUrl)}" />
     <meta property="og:image:alt" content="${escapeHtml(recipe.title)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtml(recipe.title)} – Saffron & Hearth" />
+    <meta name="twitter:title" content="${escapeHtml(seoTitle)} – Saffron & Hearth" />
     <meta name="twitter:description" content="${escapeHtml(metaDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(recipe.title)}" />
@@ -209,7 +250,7 @@ function buildRecipePageHtml(recipe, allRecipes) {
             <div><span class="stat-label">Calories</span><span class="stat-value">${recipe.calories} kcal</span></div>
           </div>
           <div class="recipe-hero-img-wrap">
-            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${summary}`)}" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
+            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${summary}`)}" width="960" height="720" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
           </div>
           <section aria-labelledby="ingredients-heading">
             <h2 class="subhead" id="ingredients-heading">Ingredients Checklist</h2>
@@ -375,7 +416,7 @@ function buildDirectoryHtml(recipes) {
               .toLowerCase();
             return `<article class="dir-card" data-category="${escapeHtml(r.category)}" data-categories="${escapeHtml(cats.join("|"))}" data-search="${escapeHtml(searchBlob)}">
           <a class="card-media" href="${escapeHtml(r.slug)}.html" tabindex="-1">
-            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${r.title} – ${r.category}`)}" width="1200" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <img src="../${escapeHtml(rawImage)}" alt="${escapeHtml(`${r.title} – ${r.category}`)}" width="960" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </a>
           <div class="card-body">
             <span class="cat-badge">${escapeHtml(r.category)}</span>
@@ -583,7 +624,7 @@ function buildHeroStaticHtml(recipes) {
   const summary = featured.summary || featured.description || "";
   const servings = Number(featured.baseServings ?? featured.servings ?? 2);
   return `          <div class="hero-media">
-            <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${featured.title} – ${summary}`)}" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
+            <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${featured.title} – ${summary}`)}" width="960" height="720" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
           </div>
           <div class="hero-content">
             <span class="kicker-line">Featured &middot; ${escapeHtml(featured.category)}</span>
@@ -618,7 +659,7 @@ function buildGridStaticHtml(recipes) {
       const cats = Array.isArray(recipe.categories) ? recipe.categories : [recipe.category];
       return `            <article class="recipe-card" tabindex="0" role="button" aria-label="Open recipe: ${escapeHtml(recipe.title)}" data-open-recipe="${escapeHtml(recipe.slug)}" data-category="${escapeHtml(recipe.category)}" data-categories="${escapeHtml(cats.join("|"))}">
               <div class="card-media">
-                <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${recipe.category}`)}" width="1200" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${recipe.category}`)}" width="960" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               </div>
               <div class="card-body">
                 <span class="card-kicker">${escapeHtml(recipe.category)}</span>

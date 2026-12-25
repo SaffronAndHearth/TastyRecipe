@@ -81,7 +81,7 @@
           '<div><span class="stat-label">Calories</span><span class="stat-value">' + recipe.calories + ' kcal</span></div>' +
         '</div>' +
         '<div class="recipe-hero-img-wrap">' +
-          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title + (summary ? " – " + summary : "")) + '" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />' +
+          '<img src="' + esc(relImage) + '" alt="' + esc(recipe.title + (summary ? " – " + summary : "")) + '" width="960" height="720" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />' +
         '</div>' +
         '<section aria-labelledby="ingredients-heading">' +
           '<div class="ingredients-header">' +
