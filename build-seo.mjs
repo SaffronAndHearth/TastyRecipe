@@ -566,18 +566,93 @@ function buildFooterDirectoryHtml(recipes) {
     .join("\n");
 }
 
-function syncIndexFooterDirectory(recipes) {
-  if (!fs.existsSync("index.html")) return;
-  const html = fs.readFileSync("index.html", "utf8");
-  const startMarker = "<!-- FOOTER_DIRECTORY_START -->";
-  const endMarker = "<!-- FOOTER_DIRECTORY_END -->";
+function getInitialHomeRecipes(recipes) {
+  const brandNew = recipes.filter((r) => Number(r.id) >= 56);
+  const prevNew = recipes.filter((r) => Number(r.id) >= 51 && Number(r.id) < 56);
+  const rest = recipes.filter((r) => Number(r.id) < 51);
+  return [...rest.slice(0, 3), ...brandNew, ...prevNew, ...rest.slice(3)];
+}
+
+function buildHeroStaticHtml(recipes) {
+  const featured = recipes.find((r) => r.featured) || recipes[0];
+  if (!featured) return "";
+  const prepMins = parseMinutes(featured.prepTime);
+  const cookMins = parseMinutes(featured.cookTime);
+  const totalTime = `${prepMins + cookMins} min total`;
+  const rawImage = String(featured.image || "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg").replace(/^\//, "");
+  const summary = featured.summary || featured.description || "";
+  const servings = Number(featured.baseServings ?? featured.servings ?? 2);
+  return `          <div class="hero-media">
+            <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${featured.title} – ${summary}`)}" width="1200" height="900" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" />
+          </div>
+          <div class="hero-content">
+            <span class="kicker-line">Featured &middot; ${escapeHtml(featured.category)}</span>
+            <h1 class="hero-title">${escapeHtml(featured.title)}</h1>
+            <p class="hero-desc">${escapeHtml(summary)}</p>
+            <div class="meta-row">
+              <span>Prep ${escapeHtml(featured.prepTime)}</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Cook ${escapeHtml(featured.cookTime)}</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>${escapeHtml(totalTime)}</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>${featured.calories} kcal</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>${servings} servings</span>
+            </div>
+            <div class="hero-actions">
+              <a href="recipes/${escapeHtml(featured.slug)}.html" class="btn-primary" data-open-recipe="${escapeHtml(featured.slug)}">View Cooking Guide</a>
+              <a href="recipes/${escapeHtml(featured.slug)}.html#steps-heading" class="btn-secondary" data-open-recipe="${escapeHtml(featured.slug)}" data-scroll-steps="true">Jump to Steps</a>
+            </div>
+          </div>`;
+}
+
+function buildGridStaticHtml(recipes) {
+  const topSix = getInitialHomeRecipes(recipes).slice(0, 6);
+  return topSix
+    .map((recipe) => {
+      const totalMin = parseMinutes(recipe.prepTime) + parseMinutes(recipe.cookTime);
+      const rawImage = String(recipe.image || "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg").replace(/^\//, "");
+      const summary = recipe.summary || recipe.description || "";
+      const servings = Number(recipe.baseServings ?? recipe.servings ?? 2);
+      const cats = Array.isArray(recipe.categories) ? recipe.categories : [recipe.category];
+      return `            <article class="recipe-card" tabindex="0" role="button" aria-label="Open recipe: ${escapeHtml(recipe.title)}" data-open-recipe="${escapeHtml(recipe.slug)}" data-category="${escapeHtml(recipe.category)}" data-categories="${escapeHtml(cats.join("|"))}">
+              <div class="card-media">
+                <img class="dish-photo" src="${escapeHtml(rawImage)}" alt="${escapeHtml(`${recipe.title} – ${recipe.category}`)}" width="1200" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-body">
+                <span class="card-kicker">${escapeHtml(recipe.category)}</span>
+                <h3 class="card-title">${escapeHtml(recipe.title)}</h3>
+                <p class="card-desc">${escapeHtml(summary)}</p>
+                <div class="card-footer-meta">
+                  <span>${totalMin} min &middot; ${servings} servings &middot; ${recipe.calories} kcal</span>
+                  <a href="recipes/${escapeHtml(recipe.slug)}.html" class="card-open-cue" data-open-recipe="${escapeHtml(recipe.slug)}">Cook Guide &rarr;</a>
+                </div>
+              </div>
+            </article>`;
+    })
+    .join("\n");
+}
+
+function replaceMarkerBlock(html, startMarker, endMarker, innerHtml) {
   const startIdx = html.indexOf(startMarker);
   const endIdx = html.indexOf(endMarker);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return;
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return html;
+  const replacement = `${startMarker}\n${innerHtml}\n          ${endMarker}`;
+  return html.slice(0, startIdx) + replacement + html.slice(endIdx + endMarker.length);
+}
 
-  const replacement = `${startMarker}\n${buildFooterDirectoryHtml(recipes)}\n            ${endMarker}`;
-  const updated = html.slice(0, startIdx) + replacement + html.slice(endIdx + endMarker.length);
-  writeIfChanged("index.html", updated);
+function syncIndexFooterDirectory(recipes) {
+  if (!fs.existsSync("index.html")) return;
+  let html = fs.readFileSync("index.html", "utf8");
+  html = replaceMarkerBlock(html, "<!-- HERO_STATIC_START -->", "<!-- HERO_STATIC_END -->", buildHeroStaticHtml(recipes));
+  html = replaceMarkerBlock(html, "<!-- GRID_STATIC_START -->", "<!-- GRID_STATIC_END -->", buildGridStaticHtml(recipes));
+  html = replaceMarkerBlock(html, "<!-- FOOTER_DIRECTORY_START -->", "<!-- FOOTER_DIRECTORY_END -->", buildFooterDirectoryHtml(recipes));
+  html = html.replace(
+    /<span class="section-count" id="grid-count">[^<]*<\/span>/,
+    `<span class="section-count" id="grid-count">${recipes.length} recipes</span>`
+  );
+  writeIfChanged("index.html", html);
 }
 
 const recipes = loadRecipes();
